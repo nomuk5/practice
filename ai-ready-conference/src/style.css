@@ -516,3 +516,11 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .ses.party .mono{color:#C8D0FF}
 .ses.party h4{font-size:clamp(22px,2.2vw,30px)}
 .ses.party .ses-note{opacity:.95;font-size:13.5px}
+
+/* 長い申込ボタン文言に合わせ、ヘッダーのナビは1100px以下でメニューに格納 */
+@media (max-width:1100px){
+  .nav,.hd .btn{display:none}
+  .menu{display:block}
+}
+.phy-ph svg{width:100%;height:100%}
+.ses.party .ses-note{max-width:48em;line-height:1.8}

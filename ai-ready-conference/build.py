@@ -14,8 +14,17 @@ private = root / "private"
 dist.mkdir(exist_ok=True)
 private.mkdir(exist_ok=True)
 
+import json
+cfg = json.loads((src / "config.json").read_text(encoding="utf-8"))
+HOST = cfg["host"]
+HOST_ABBR = ("（" + cfg["abbr"] + "）") if cfg.get("showAbbr") else ""
+
+def tok(s):
+    return s.replace("{{HOST}}", HOST).replace("{{HOST_ABBR}}", HOST_ABBR)
+
+
 css = (src / "style.css").read_text(encoding="utf-8")
-body = (src / "body.html").read_text(encoding="utf-8")
+body = tok((src / "body.html").read_text(encoding="utf-8"))
 data = (src / "data.js").read_text(encoding="utf-8")
 app = (src / "app.js").read_text(encoding="utf-8")
 
@@ -29,7 +38,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 head = (f'<title>{TITLE}</title>\n'
         '<meta name="claude:viewport-fit-sides" content="cover">\n'
         '<meta name="robots" content="noindex,nofollow">\n'
-        '<meta name="description" content="企業向け生成AIカンファレンス 生成AI Ready Conference 2027。運営主体：一般社団法人生成AI活用能力認定協会（AIRA）。2027年2月3日（水）オンライン開催（招待制の会場・交流会あり）。">\n'
+        f'<meta name="description" content="企業向け生成AIカンファレンス 生成AI Ready Conference 2027。主催：{HOST}{HOST_ABBR}。2027年2月3日（水）オンライン配信＋一部現地開催（オンライン視聴は無料・現地観覧は招待制）。">\n'
         f'{FONTS}\n<style>\n{css}\n</style>\n')
 tail = f'\n<script>\n{data}\n{app}\n</script>\n'
 
@@ -42,7 +51,7 @@ tail = f'\n<script>\n{data}\n{app}\n</script>\n'
 shutil.copytree(root / "assets", dist / "assets", dirs_exist_ok=True)
 
 # ---- private page for the Sumitomo meeting (kept out of dist/)
-pv_body = (src / "sumitomo.html").read_text(encoding="utf-8")
+pv_body = tok((src / "sumitomo.html").read_text(encoding="utf-8"))
 pv_css = css + "\n" + (src / "private.css").read_text(encoding="utf-8")
 pv_js = r"""
 (function(){
@@ -50,7 +59,9 @@ pv_js = r"""
   function card(s){
     return '<div class="pv-s"><div class="ph'+(s.photo?' real':'')+'">'+(s.photo?'<img src="../'+s.photo+'" alt="'+s.name+'">':'')+'</div><div><span class="badge mono">登壇予定</span><b>'+s.name+'</b><span>'+s.org+'</span></div></div>';
   }
+  SP.forEach(function(s){ if(s.pub==='nophoto'||s.pub==='hold')s.photo=null; });
   document.getElementById('pvSp').innerHTML=SP.map(card).join('');
+  if(window.bindSite)window.bindSite();
 })();
 """
 (private / "sumitomo.html").write_text(

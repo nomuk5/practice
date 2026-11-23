@@ -8,7 +8,10 @@
 - `src/sumitomo.html` / `src/private.css` … 商談用ページ（一般公開しない）
 - `build.py` … ビルド
 - `assets/speakers/` … 登壇者写真　`assets/logos/` … DMMのAI関連サービスのロゴ（ビジネスAI／学び放題）　`assets/key-visual.png` … メインビジュアル
-- `CONFIRMATION.md` … **商談前に確認が必要な情報**
+- `src/config.json` … 主催の正式表記／「AIRA」略称の表示切替（`showAbbr`）
+- `assets/eventory/` … Eventory用の素材（ロゴ・メール用画像・正方形の登壇者写真・円形プレビュー）
+- `CONFIRMATION.md` … **商談前・本番前に確認が必要な情報**
+- `EVENTORY_HANDOFF.md` … **Eventoryへの引き継ぎメモ（11/30キックオフ用）**
 
 ## ビルドと閲覧
 ```bash
@@ -17,6 +20,11 @@ python3 build.py
 - 一般向けサイト: `dist/index.html`（ブラウザで開く）。`dist/artifact.html` は Artifact 公開用の断片
 - 商談用ページ: `private/sumitomo.html`（ローカルで開く）。ナビには載せておらず、`dist/` や Artifact の公開物には含まれません
 - 写真は `../assets/…` を相対参照するため、リポジトリのフォルダ構成のまま開いてください
+
+## 掲載可否・協賛ロゴの切り替え
+- 登壇者の対外掲載: `src/data.js` の `pub`（`ok`／`nophoto`＝写真未回収でプレースホルダー／`hold`＝「登壇者調整中」表示）
+- 協賛ロゴ: `SPONSORS` の `confirmed` を `true` にしたものだけ表示（それ以外は「Coming soon」の枠）
+- 主催名の「AIRA」: `src/config.json` の `showAbbr` を `true`
 
 ## 登壇状況の更新方法
 `src/data.js` の `status` を変更して `python3 build.py` を実行すると、登壇者一覧・特集・プロフィール・プログラム・所属企業欄の表示が一括で変わります。承諾を確認できた方のみ `confirmed` にしてください。

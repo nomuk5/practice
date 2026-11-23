@@ -3,7 +3,12 @@
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var SP=window.SPEAKERS, PG=window.PROGRAM, BIOS=window.BIOS||{};
-var byId={}; SP.forEach(function(s){var b=BIOS[s.id]||{};if(b.role)s.role=b.role;s.hl=b.hl||'';s.bio=b.bio||[];byId[s.id]=s});
+var byId={}; SP.forEach(function(s){var b=BIOS[s.id]||{};if(b.role)s.role=b.role;s.hl=b.hl||'';s.bio=b.bio||[];
+  var pub=s.pub||'ok';
+  if(pub==='nophoto'||pub==='hold')s.photo=null;   /* 写真未回収／掲載未確認 → プレースホルダー */
+  if(pub==='hold'){s.name='登壇者調整中';s.org='';s.role='';s.alias='';s.en='';s.hl='';s.bio=[];}   /* 掲載未確認 → 氏名・所属を出さない */
+  byId[s.id]=s});
+if(window.bindSite)window.bindSite();
 
 /* ---------- deterministic generated portrait (used until real photos are supplied) ---------- */
 function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -69,6 +74,10 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
 
 /* ---------- Physical AI feature: show the featured speaker's own session (from the program data) ---------- */
 (function(){
+  var ph=$('#phyPh'), og=byId.ogata, cap=$('#phyCap'), btn=$('#phyBtn');
+  if(ph&&og)ph.innerHTML=photoHTML(og)+badge(og);
+  if(cap&&og)cap.innerHTML='<span class="org">'+og.org+'</span><span class="nm">'+og.name+'</span><span class="rl">'+(og.role||'')+'</span><span class="phy-ses" id="phySes"></span><span class="more mono">Profile +</span>';
+  if(btn&&og)btn.setAttribute('aria-label',og.name+' のプロフィールを開く');
   var el=$('#phySes'), s=byId.ogata, id=s&&s.session; if(!el||!id||!sessions[id])return;
   el.innerHTML='<span class="mono">'+timeOf(id)+'</span>'+sessions[id].title;
 })();
@@ -88,6 +97,20 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
       out+='<li><span class="mono">'+p.t+'</span><span>'+x.title+(pend?'<em class="pnd">登壇者調整中</em>':'')+'</span></li>';}});
     ul.innerHTML=out;
   });
+})();
+
+/* ---------- sponsors: confirmed logos only; the rest stay as "Coming soon" slots ---------- */
+(function(){
+  var list=(window.SPONSORS||[]).filter(function(x){return x.confirmed});
+  function fill(sel,tier,n,big){
+    var el=$(sel); if(!el)return;
+    var items=list.filter(function(x){return x.tier===tier}).slice(0,n), h='';
+    items.forEach(function(x){h+='<div class="stile'+(big?' big':'')+'"><span class="chip-s">協賛予定</span><img src="'+x.logo+'" alt="'+x.name+'" style="--h:'+(x.h||40)+'px"></div>'});
+    for(var i=items.length;i<n;i++)h+='<div class="stile'+(big?' big':'')+' soon"><span class="mono">'+(big?'Special Sponsor':'Sponsor')+'</span><b>Coming soon</b>'+(big?'<small>特別協賛の枠があります</small>':'')+'</div>';
+    el.innerHTML=h;
+  }
+  fill('#slotsSpecial','special',2,true);
+  fill('#slotsStd','std',4,false);
 })();
 
 /* ---------- program ---------- */

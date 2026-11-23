@@ -1,7 +1,7 @@
 <title>生成AI Ready Conference 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="企業向け生成AIカンファレンス 生成AI Ready Conference 2027。運営主体：一般社団法人生成AI活用能力認定協会（AIRA）。2027年2月3日（水）オンライン開催（招待制の会場・交流会あり）。">
+<meta name="description" content="企業向け生成AIカンファレンス 生成AI Ready Conference 2027。主催：一般社団法人 生成AI活用能力認定協会。2027年2月3日（水）オンライン配信＋一部現地開催（オンライン視聴は無料・現地観覧は招待制）。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
 /* Layout concept: Swiss-poster grid. Saturated cobalt hero with a rising "readiness" bar field,
@@ -523,6 +523,14 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .ses.party h4{font-size:clamp(22px,2.2vw,30px)}
 .ses.party .ses-note{opacity:.95;font-size:13.5px}
 
+/* 長い申込ボタン文言に合わせ、ヘッダーのナビは1100px以下でメニューに格納 */
+@media (max-width:1100px){
+  .nav,.hd .btn{display:none}
+  .menu{display:block}
+}
+.phy-ph svg{width:100%;height:100%}
+.ses.party .ses-note{max-width:48em;line-height:1.8}
+
 </style>
 <div class="sample mono"><b>SAMPLE DESIGN</b>　掲載内容は予定です。申込フォームは送信されません。</div>
 
@@ -532,13 +540,13 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
     <nav class="nav" aria-label="メイン">
       <a href="#about">開催概要</a><a href="#themes">テーマ</a><a href="#speakers">登壇者</a><a href="#program">プログラム</a><a href="#sponsors">協賛</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn w" href="#register">参加を申し込む</a>
+    <a class="btn w" href="#register">無料でオンライン視聴に申し込む</a>
     <button class="menu" id="menu" aria-label="メニュー" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
 </header>
 <div class="drawer" id="drawer">
   <a href="#about">開催概要<small>Overview</small></a><a href="#themes">テーマ<small>Themes</small></a><a href="#speakers">登壇者<small>Speakers</small></a><a href="#program">プログラム<small>Program</small></a><a href="#sponsors">協賛<small>Sponsors</small></a><a href="#faq">FAQ</a>
-  <a class="btn w" href="#register">参加を申し込む</a>
+  <a class="btn w" href="#register">無料でオンライン視聴に申し込む</a>
 </div>
 
 <main id="top">
@@ -552,16 +560,17 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
         <p class="h-lead">AIを経営成果につなぐ、<br>組織と人材の意思決定。</p>
         <p class="h-sub">全社AI活用、組織変革、人材育成、産業への実装。企業の変革を担う実践者が、取り組みと意思決定を語るカンファレンス。</p>
         <div class="h-cta">
-          <a class="btn w" href="#register">参加を申し込む <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+          <a class="btn w" href="#register">無料でオンライン視聴に申し込む <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
           <a class="btn o" href="#program">プログラムを見る</a>
         </div>
       </div>
       <aside class="h-info" aria-label="開催情報">
         <div class="d">2027<span>.</span>02<span>.</span>03<small class="mono">WED</small></div>
         <dl>
-          <dt>開催</dt><dd>2027年2月3日（水）12:00 – 17:55<br>オンライン配信（LIVE配信＋事前収録）<br>観客あり（招待制）・交流会 18:00–20:00（24F）</dd>
+          <dt>開催</dt><dd>2027年2月3日（水）<span data-bind="timeRange">10:45 – 17:55（案）</span><br>オンライン配信＋一部現地開催</dd>
+          <dt>参加</dt><dd>オンライン視聴は無料<br>現地観覧は招待制</dd>
           <dt>視聴対象</dt><dd>経営層／事業責任者／AI・DX推進／人事・人材開発</dd>
-          <dt>運営主体</dt><dd>一般社団法人生成AI活用能力認定協会（AIRA）</dd>
+          <dt>主催</dt><dd>一般社団法人 生成AI活用能力認定協会</dd>
         </dl>
       </aside>
     </div>
@@ -581,12 +590,13 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
         <p class="statement">生成AIは、導入の段階を越えました。成果を分けるのは、経営がどう投資を判断し、全社へどう広げ、<em>人と組織をどう変えるか</em>です。</p>
         <p class="about-p">生成AI Ready Conference 2027は、企業の変革を担う実践者が、取り組みと意思決定を語るカンファレンスです。大企業の全社展開・組織変革から、成長企業の現場導入まで、規模の異なる組織の判断をトラック別に取り上げます。</p>
         <dl class="ov">
-          <div><dt>日程・時間</dt><dd>2027年2月3日（水）12:00 – 17:55<small>交流会は 18:00 – 20:00。</small></dd></div>
-          <div><dt>形式</dt><dd>オンライン配信（LIVE配信＋事前収録）。アーカイブ視聴は予定</dd></div>
-          <div><dt>会場・観客</dt><dd>観客あり（招待制）。24Fの2か所で実施<small>ご招待の対象・方法は、決まり次第ご案内します。</small></dd></div>
-          <div><dt>交流会</dt><dd>交流会あり。18:00 – 20:00、24F セミナー5-Bエリアで実施<small>参加対象は、決まり次第ご案内します。</small></dd></div>
+          <div><dt>日程・時間</dt><dd>2027年2月3日（水）<span data-bind="timeRange">10:45 – 17:55（案）</span><small>時間は予定です。</small></dd></div>
+          <div><dt>開催形式</dt><dd>オンライン配信＋一部現地開催</dd></div>
+          <div><dt>オンライン視聴</dt><dd>無料。お申し込み後、登録メールアドレスに視聴方法をご案内します。</dd></div>
+          <div><dt>現地観覧</dt><dd>招待制。対象者へ個別にご案内します。</dd></div>
+          <div><dt>交流会</dt><dd>招待制。登壇者・一部招待者向け／本編終了後に実施予定<small>18:00ごろを目安に、途中からの合流も可能です。開始・終了時刻、会場、受付方法は、対象者へ個別にご案内します。</small></dd></div>
           <div><dt>主な視聴対象</dt><dd>経営層、事業責任者、AI・DX推進、人事・人材開発の責任者・担当者</dd></div>
-          <div><dt>運営主体</dt><dd>一般社団法人生成AI活用能力認定協会（AIRA）</dd></div>
+          <div><dt>主催</dt><dd>一般社団法人 生成AI活用能力認定協会</dd></div>
         </dl>
       </div>
     </div>
@@ -601,7 +611,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
       <article class="theme">
         <div class="th-h"><span class="mono">Management &amp; Investment</span><h3 class="jp">経営・投資判断</h3></div>
         <p class="th-p">AIへの投資をどう判断し、経営成果につなげるか。選定・発注の判断軸から、経営としての意思決定までを扱います。</p>
-        <div class="th-s"><span class="mono">関連セッション</span><ul data-ses="k2,common"></ul><p class="plan"><span class="mono">企画案</span>AIを経営成果につなぐ戦略・体制・意思決定（登壇者未定）</p></div>
+        <div class="th-s"><span class="mono">関連セッション</span><ul data-ses="k1,k2,common"></ul><p class="plan"><span class="mono">企画案</span>AIを経営成果につなぐ戦略・体制・意思決定（登壇者未定）</p></div>
       </article>
       <article class="theme">
         <div class="th-h"><span class="mono">Company-wide Adoption</span><h3 class="jp">全社展開・現場定着</h3></div>
@@ -615,7 +625,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
       </article>
       <article class="theme">
         <div class="th-h"><span class="mono">Industry Implementation</span><h3 class="jp">産業・事業への実装</h3></div>
-        <p class="th-p">AIが画面の外へ広がる中で、産業の現場と事業は何が変わるか。Physical AIを軸に取り上げます。</p>
+        <p class="th-p">AIが画面の外へ広がる中で、産業の現場と事業は何が変わるか。フィジカルAIを軸に取り上げます。</p>
         <div class="th-s"><span class="mono">関連セッション</span><ul data-ses="closing"></ul></div>
       </article>
     </div>
@@ -639,11 +649,11 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 <section class="phy" id="physical">
   <div class="wrap phy-grid">
     <div class="phy-tx">
-      <p class="mono">Featured session　注目セッション　Closing Session　16:40 – 17:20</p>
+      <p class="mono">Featured session　注目セッション　基調講演　<span data-bind="closingTime">16:40 – 17:20（予定）</span></p>
       <h2 class="disp">PHYSICAL<br>AI</h2>
-      <p class="phy-jp">産業・事業への実装</p>
+      <p class="phy-jp">フィジカルAI／産業・事業への実装</p>
       <p class="phy-lead">AIは、画面の外へ。<br>産業の現場が変わる。</p>
-      <p class="phy-p">言語モデルや深層学習の進化が、ロボットと実世界の現場に届き始めています。共通クロージングでは、ヒューマノイドと汎用ロボット研究の第一人者である尾形氏が登壇を予定しています。製造・物流・インフラといった産業の現場で何が変わり、事業としてどう向き合うべきかを取り上げます。</p>
+      <p class="phy-p">言語モデルや深層学習の進化が、ロボットと実世界の現場に届き始めています。<span data-bind="phyLead">ヒューマノイドと汎用ロボット研究の第一人者である尾形氏が、フィジカルAIの研究の現在地と、社会実装に向けた課題を語る、単独の基調講演です（題目は仮）。</span></p>
       <ul class="phy-list">
         <li><span class="mono">Field</span>製造・物流・インフラなど、現場を持つ産業</li>
         <li><span class="mono">Shift</span>生成AIの基盤技術が、ロボットの認知と行動学習へ広がる</li>
@@ -651,11 +661,10 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
       </ul>
     </div>
     <div class="phy-side">
-      <button class="phy-card" type="button" data-open="ogata" aria-label="尾形 哲也 のプロフィールを開く">
-        <span class="phy-ph"><img src="assets/speakers/ogata.jpg" alt="尾形 哲也"><span class="badge mono">登壇予定</span></span>
-        <span class="phy-cap"><span class="org">早稲田大学</span><span class="nm">尾形 哲也</span><span class="rl">基幹理工学部 教授／AIロボット研究所 所長</span><span class="phy-ses" id="phySes"></span><span class="more mono">Profile +</span></span>
+      <button class="phy-card" type="button" data-open="ogata" id="phyBtn" aria-label="登壇者のプロフィールを開く">
+        <span class="phy-ph" id="phyPh"></span>
+        <span class="phy-cap" id="phyCap"></span>
       </button>
-      <div class="phy-guest"><span class="mono">× Industry guest　対談ゲスト</span>産業の現場・事業投資の視点から語るゲストを調整中です。</div>
     </div>
   </div>
 </section>
@@ -673,7 +682,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 <section class="sec" id="program">
   <div class="wrap">
     <div class="sec-h"><span class="mono">Program<b>プログラム</b></span><h2 class="sec-title disp">PROGRAM</h2></div>
-    <p class="sec-lead dk">セッション内容は予定です。登壇者が決まっていない枠には「登壇者調整中」と表示しています。</p>
+    <p class="sec-lead dk">時間・題目・登壇者は予定です。登壇者が決まっていない枠には「登壇者調整中」と表示しています。</p>
     <div class="pg-head mono"><div>JST</div><div>Common / <span class="e">Enterprise　大企業向け</span></div><div class="e">Growth　成長企業向け</div></div>
     <div class="pg" id="pg"></div>
   </div>
@@ -682,19 +691,11 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 <section class="sec on-dark" id="sponsors">
   <div class="wrap">
     <div class="sec-h"><span class="mono">Sponsors<b>協賛</b></span><h2 class="sec-title disp">SPONSORS</h2></div>
-    <p class="sec-lead">本カンファレンスの協賛企業です。協賛枠は順次追加します。</p>
+    <p class="sec-lead">協賛企業は、確認でき次第、掲載します。</p>
     <p class="sp-tier mono">Special Sponsor　特別協賛</p>
-    <div class="slots s2">
-      <div class="stile big"><span class="chip-s">協賛予定</span><img src="assets/logos/dmm-com.svg" alt="DMM.com" style="--h:52px"></div>
-      <div class="stile big soon"><span class="mono">Special Sponsor</span><b>Coming soon</b><small>特別協賛の枠があります</small></div>
-    </div>
+    <div class="slots s2" id="slotsSpecial"></div>
     <p class="sp-tier mono">Sponsors　協賛</p>
-    <div class="slots s4">
-      <div class="stile"><span class="chip-s">協賛予定</span><img src="assets/logos/dmm-businessai.svg" alt="DMMビジネスAI" style="--h:40px"></div>
-      <div class="stile"><span class="chip-s">協賛予定</span><img src="assets/logos/dmm-genai-camp-manabihoudai.svg" alt="DMM 生成AI CAMP 学び放題" style="--h:30px"></div>
-      <div class="stile soon"><span class="mono">Sponsor</span><b>Coming soon</b></div>
-      <div class="stile soon"><span class="mono">Sponsor</span><b>Coming soon</b></div>
-    </div>
+    <div class="slots s4" id="slotsStd"></div>
     <p class="plan-note">掲載の企業・協賛区分は予定です。</p>
   </div>
 </section>
@@ -704,11 +705,11 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
     <div class="sec-h"><span class="mono">FAQ<b>よくある質問</b></span><h2 class="sec-title disp" style="font-size:clamp(40px,6vw,88px)">FAQ</h2></div>
     <div class="faq">
       <details class="q"><summary>どのような方が対象ですか？</summary><p>経営層、事業責任者、AI・DX推進部門、人事・人材開発部門の責任者・担当者の方を想定しています。企業規模に応じて、Enterprise（大企業向け）トラック、Growth（成長企業向け）トラックを選んでご視聴いただけます。</p></details>
-      <details class="q"><summary>視聴方法を教えてください。</summary><p>オンライン配信です。お申し込みいただいた方に、視聴用のURLをメールでご案内します。事前収録の講演とLIVE配信を組み合わせて実施します。</p></details>
-      <details class="q"><summary>「登壇予定」とは何ですか？</summary><p>登壇を予定している方・セッションです。登壇者、テーマ、時間枠は、今後変更になる場合があります。</p></details>
-      <details class="q"><summary>運営主体はどこですか？</summary><p>運営主体は、一般社団法人生成AI活用能力認定協会（AIRA）です。</p></details>
-      <details class="q"><summary>会場で参加できますか？</summary><p>観客あり（招待制）で実施します。会場は24Fの2か所です。交流会は18:00〜20:00に、24F セミナー5-Bエリアで実施します。ご招待の対象・方法は、決まり次第ご案内します。</p></details>
-      <details class="q"><summary>当日、都合が合わない時間帯があります。</summary><p>アーカイブ視聴を予定しています。詳細は申込者向けのご案内でお知らせします。</p></details>
+      <details class="q"><summary>オンライン視聴は無料ですか？</summary><p>無料です。お申し込み後、登録メールアドレスに視聴方法をご案内します。</p></details>
+      <details class="q"><summary>現地観覧・交流会に参加できますか？</summary><p>現地観覧と交流会は招待制です。対象の方へ、個別にご案内します。</p></details>
+      <details class="q"><summary>「登壇予定」とは何ですか？</summary><p>登壇を予定している方・セッションです。登壇者、題目、時間は、今後変更になる場合があります。</p></details>
+      <details class="q"><summary>主催はどこですか？</summary><p>主催は、一般社団法人 生成AI活用能力認定協会です。</p></details>
+      <details class="q"><summary>当日、都合が合わない時間帯があります。</summary><p>アーカイブの有無・公開期間は、決まり次第ご案内します。</p></details>
       <details class="q"><summary>トラックは途中で切り替えられますか？</summary><p>EnterpriseとGrowthは同時刻に並行して配信します。セッションごとに自由にお選びいただけます。</p></details>
     </div>
   </div>
@@ -719,15 +720,16 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
     <div>
       <span class="mono" style="color:#C8D0FF">Register　参加申込</span>
       <h2 class="sec-title disp" style="margin-top:14px">JOIN<br>US</h2>
-      <p class="reg-copy">参加のお申し込みはこちらから。お申し込みいただいた方に、視聴URLと当日のご案内をお送りします。</p>
+      <p class="reg-copy">オンライン視聴は無料です。お申し込み後、登録メールアドレスに視聴方法をご案内します。現地観覧・交流会は招待制で、対象者へ個別にご案内します。</p>
       <ul class="reg-list">
-        <li><span class="mono">Date</span>2027年2月3日（水）12:00 – 17:55（交流会 18:00 – 20:00）</li>
-        <li><span class="mono">Format</span>オンライン配信（会場の観客あり・招待制）</li>
-        <li><span class="mono">Fee</span>参加費・お申し込み条件は確定後に掲載</li>
+        <li><span class="mono">Date</span>2027年2月3日（水）<span data-bind="timeRange">10:45 – 17:55（案）</span></li>
+        <li><span class="mono">Format</span>オンライン配信＋一部現地開催</li>
+        <li><span class="mono">Fee</span>オンライン視聴は無料</li>
+        <li><span class="mono">On-site</span>現地観覧・交流会は招待制（対象者へ個別案内）</li>
       </ul>
     </div>
     <form class="form" id="form" novalidate>
-      <h3>参加申込</h3><p class="note">サンプルのため、入力内容は送信・保存されません。</p>
+      <h3>オンライン視聴のお申し込み（無料）</h3><p class="note">サンプルのため、入力内容は送信・保存されません。</p>
       <div class="fg">
         <div class="f"><label for="f-co">会社名<i>必須</i></label><input type="text" id="f-co" autocomplete="organization" required></div>
         <div class="f"><label for="f-dp">部署・役職</label><input type="text" id="f-dp" autocomplete="organization-title"></div>
@@ -743,7 +745,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
           <select id="f-rl"><option>経営・事業責任者</option><option>AI・DX推進</option><option>人事・人材開発</option><option>情報システム</option><option>その他</option></select></div>
         <label class="agree full f" style="flex-direction:row"><input type="checkbox" id="f-ag" required><span>個人情報の取り扱いに同意します。（プライバシーポリシーへのリンクが入ります）</span></label>
       </div>
-      <button class="btn b" type="submit">申し込む <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+      <button class="btn b" type="submit">無料でオンライン視聴に申し込む <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
       <p class="done" id="done" role="status">サンプルサイトのため、送信は行われていません。実運用では、ここで申込完了ページへ遷移します。</p>
     </form>
   </div>
@@ -756,9 +758,9 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
   <div class="wrap">
     <div class="ft-top">
       <div class="disp">生成AI<br>READY<br>CONFERENCE<br>2027</div>
-      <div class="ft-info"><b>運営主体　一般社団法人生成AI活用能力認定協会（AIRA）</b>2027年2月3日（水）オンライン開催（会場あり・招待制）</div>
+      <div class="ft-info"><b>主催　一般社団法人 生成AI活用能力認定協会</b>2027年2月3日（水）オンライン配信＋一部現地開催（現地観覧は招待制）</div>
     </div>
-    <div class="ft-bot mono"><span>© 2027 一般社団法人生成AI活用能力認定協会（AIRA）</span><span>Privacy Policy　/　Sample design</span></div>
+    <div class="ft-bot mono"><span>© 2027 一般社団法人 生成AI活用能力認定協会</span><span>Privacy Policy　/　Sample design</span></div>
   </div>
 </footer>
 
@@ -766,10 +768,12 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 /* ===== 生成AI Ready Conference 2027 — content data =====
    status: 'confirmed'=出演承諾を確認済み / 'expected'=承諾未確認。※画面上の表示は全員「登壇予定」に統一（ご指示）。内部管理用に値は保持。
    承諾の根拠は進行管理表の記録のみ。他イベントへの出演実績・過去の発表は根拠にしない。
+   pub: 対外掲載の状況。'ok'=掲載可（省略時） / 'nophoto'=掲載可・写真未回収（プレースホルダー表示） / 'hold'=掲載未確認（氏名・所属・写真を出さず「登壇者調整中」表示）。
+   ※ 承諾（status）と対外掲載の可否（pub）は別管理。
    photo: 'assets/speakers/xxx.jpg' を指定すると実写真に差し替わります（未指定は生成ポートレート）。
    verify: true の項目は肩書き・表記の最終確認が必要。 */
 window.SPEAKERS = [
-  { id:'ogata',   status:'expected' , name:'尾形 哲也', en:'Tetsuya Ogata', org:'早稲田大学', role:'', session:'closing', photo:'assets/speakers/ogata.jpg', verify:true },
+  { id:'ogata',   status:'expected' , name:'尾形 哲也', en:'Tetsuya Ogata', org:'早稲田大学', role:'', session:'closing', photo:'assets/speakers/ogata.jpg', pub:'nophoto', verify:true },
   { id:'oda',     status:'confirmed', name:'小田 健太郎', en:'Kentaro Oda', org:'Google Cloud', role:'', session:'common', photo:'assets/speakers/oda.jpg', verify:true },
   { id:'koshikawa',status:'expected', name:'越川 滋代', en:'Shigeyo Koshikawa', org:'LINEヤフー', role:'', session:'e3', photo:'assets/speakers/koshikawa.jpg', verify:true },
   { id:'narita',  status:'expected',  name:'成田 敏博', en:'Toshihiro Narita', org:'日清食品ホールディングス', role:'執行役員 CIO', session:'e2', photo:'assets/speakers/narita.jpg', verify:true },
@@ -785,8 +789,8 @@ window.SPEAKERS = [
 window.BIOS = {
   irube:{ role:'DMMビジネスAI 事業部長', hl:'DMMビジネスAI 事業部長',
     bio:['DMMビジネスAI 事業部長','DMMビジネスAIは、企業の生成AI導入を、研修・コンサルティング・BPOなどで支援する事業','Growth③「AI人材育成と現場定着の実践」を担当'] },
-  ogata:{ role:'基幹理工学部 教授／AIロボット研究所 所長', hl:'AIロボット協会 理事長／文部科学大臣表彰 科学技術賞',
-    bio:['早稲田大学 理工学術院 基幹理工学部 教授。次世代ロボット研究機構 AIロボット研究所 所長（2020年〜）','一般社団法人AIロボット協会 理事長（2025年〜）。産業技術総合研究所 人工知能研究センター 特定フェロー','深層学習・生成AIとロボットを組み合わせた「認知ロボティクス」の第一人者。内閣府ムーンショット型研究開発のAIロボット「AIREC」の開発に関わる','2021年 IEEE ICRA Best Paper Award（認知科学部門）、2023年 文部科学大臣表彰 科学技術賞（研究部門）','JST CREST「実環境知能システム」領域 研究総括（2025年〜）。国立情報学研究所 大規模言語モデル研究開発センター 客員教授'] },
+  ogata:{ role:'教授', hl:'文部科学大臣表彰 科学技術賞（2023年）',
+    bio:['早稲田大学 教授。深層学習・生成AIとロボットを組み合わせた「認知ロボティクス」の第一人者','内閣府ムーンショット型研究開発のAIロボット「AIREC」の開発に関わる','2021年 IEEE ICRA Best Paper Award（認知科学部門）、2023年 文部科学大臣表彰 科学技術賞（研究部門）'] },
   kamoi:{ role:'代表取締役 CEO', hl:'元アクセンチュア AIグループ／IPAデジタル人材育成事業 専門委員',
     bio:['株式会社Algomatic 代表取締役CEO。生成AIで「企業のOS」をつくり替える構想を率いる','慶應義塾大学大学院修了後、データサイエンティスト／AIエンジニアとしてアクセンチュアに入社','2024年5月にAlgomaticへ参画。2026年6月にCEOへ就任','IPA（情報処理推進機構）のデジタル人材育成事業に、専門委員として参加'] },
   oda:{ role:'事業開発部長（アジア太平洋地域統括）', hl:'Google Cloud アジア太平洋地域の事業開発を統括',
@@ -804,43 +808,73 @@ window.BIOS = {
   koshikawa:{ role:'AI推進ディビジョン', hl:'LINEヤフー全社の生成AI活用・人材育成を推進',
     bio:['LINEヤフー株式会社で、全社の生成AI活用推進を担当','社内向け生成AI教育プログラム「Generative AI Boot Camp」の構築に関与','生成AI推進担当者向けカンファレンス「Generative AI Business Day」に登壇'] }
 };
+/* 協賛。confirmed:true にしたものだけ、ロゴ付きで協賛欄に表示（未確認は「Coming soon」の枠のまま） */
+window.SPONSORS = [
+  { id:'dmm-com',        name:'DMM.com',                logo:'assets/logos/dmm-com.svg',                         tier:'special', h:52, confirmed:false },
+  { id:'dmm-businessai', name:'DMMビジネスAI',          logo:'assets/logos/dmm-businessai.svg',                  tier:'std',     h:40, confirmed:false },
+  { id:'dmm-manabi',     name:'DMM 生成AI CAMP 学び放題', logo:'assets/logos/dmm-genai-camp-manabihoudai.svg',     tier:'std',     h:30, confirmed:false }
+];
+
 /* kind: common | track ; time は開始-終了 */
 window.PROGRAM = [
-  { t:'12:00', e:'12:10', type:'break-less', id:'open', tag:'OPENING', title:'趣旨説明・本日の見どころ', who:['tbd:AIRA 理事による冒頭挨拶'] },
-  { t:'12:10', e:'12:45', id:'k1', tag:'KEYNOTE 1', title:'AI時代の企業経営・意思決定', who:['special'] },
-  { t:'12:45', e:'12:55', type:'break', title:'Break' },
-  { t:'12:55', e:'13:30', id:'k2', tag:'KEYNOTE 2', title:'AIを事業変革につなぐ、実装と発注の判断', who:['kamoi'] },
-  { t:'13:30', e:'13:40', type:'break', title:'Break' },
-  { t:'13:40', e:'14:15', id:'common', tag:'COMMON SESSION', title:'AIを選ぶ・任せるための判断軸', who:['oda'] },
-  { t:'14:15', e:'14:25', type:'break', title:'トラック切替' },
-  { t:'14:25', e:'15:00', type:'tracks',
+  { t:'10:45', e:'10:55', type:'break-less', id:'open', tag:'OPENING', title:'趣旨説明・本日の見どころ', who:['tbd:主催団体 理事による冒頭挨拶'] },
+  { t:'10:55', e:'11:40', id:'k1', tag:'KEYNOTE 1', title:'AI時代の企業経営・意思決定（仮題）', who:['special'] },
+  { t:'11:40', e:'11:55', type:'break', title:'休憩・転換' },
+  { t:'11:55', e:'12:25', id:'k2', tag:'KEYNOTE 2', title:'AIを事業変革につなぐ、実装と発注の判断', who:['kamoi'] },
+  { t:'12:25', e:'12:40', type:'break', title:'休憩・転換' },
+  { t:'12:40', e:'13:25', id:'common', tag:'COMMON SESSION', title:'AIを選ぶ・任せるための判断軸', who:['oda'] },
+  { t:'13:25', e:'13:40', type:'break', title:'休憩・2トラックへの切り替え' },
+  { t:'13:40', e:'14:25', type:'tracks',
     ent:{ id:'e1', tag:'ENTERPRISE 1', title:'AI導入の意思決定と、組織横断の推進', who:['ono'] },
     smb:{ id:'s1', tag:'GROWTH 1', title:'採用・人事領域のAI活用', who:['tachibana'] } },
-  { t:'15:00', e:'15:10', type:'break', title:'Break' },
-  { t:'15:10', e:'15:45', type:'tracks',
+  { t:'14:25', e:'14:40', type:'break', title:'休憩・転換' },
+  { t:'14:40', e:'15:25', type:'tracks',
     ent:{ id:'e2', tag:'ENTERPRISE 2', title:'全社AI活用と組織変革', who:['narita','ozawa'], pair:true },
     smb:{ id:'s2', tag:'GROWTH 2', title:'成長企業がAI導入で成果を出す方法', who:['chaen'] } },
-  { t:'15:45', e:'15:55', type:'break', title:'Break' },
-  { t:'15:55', e:'16:30', type:'tracks',
+  { t:'15:25', e:'15:40', type:'break', title:'休憩・転換' },
+  { t:'15:40', e:'16:25', type:'tracks',
     ent:{ id:'e3', tag:'ENTERPRISE 3', title:'AIを全社に根づかせる——現場展開と人材育成のリアル', who:['koshikawa','ozawa'], pair:true },
     smb:{ id:'s3', tag:'GROWTH 3', title:'AI人材育成と現場定着の実践', who:['irube'] } },
-  { t:'16:30', e:'16:40', type:'break', title:'全体へ再集合' },
-  { t:'16:40', e:'17:20', id:'closing', tag:'CLOSING SESSION', title:'Physical AIと、産業・現場の変革', who:['ogata','tbd:産業界ゲスト'], pair:true },
-  { t:'17:20', e:'17:25', type:'break', title:'Break' },
-  /* 追加枠: おざけん単身セッション（20分）。登壇は決定済み。テーマは調整中のため slotStatus で「登壇予定」と表示 */
-  { t:'17:25', e:'17:45', id:'solo', tag:'SPECIAL SESSION', title:'小澤 健祐（おざけん）単身セッション', who:['ozawa'], slotStatus:'登壇予定', note:'テーマは調整中' },
-  { t:'17:45', e:'17:55', id:'end', tag:'CLOSING', title:'総括・今後のご案内', who:['tbd:AI検定（仮称）に関する登壇'] },
-  { t:'17:55', e:'18:00', type:'break', title:'交流会会場へ移動' },
-  /* 交流会: 18:00–20:00、24F セミナー5-Bエリア */
-  { t:'18:00', e:'20:00', type:'party', id:'party', tag:'NETWORKING PARTY', title:'交流会', who:[], note:'会場：24F セミナー5-Bエリア' }
+  { t:'16:25', e:'16:40', type:'break', title:'休憩・共通セッションへの切り替え' },
+  /* 尾形氏: 16:40–17:20（予定）。他の時間割を組む際の基準。単独の基調講演（40分）。題目は仮 */
+  { t:'16:40', e:'17:20', id:'closing', tag:'KEYNOTE 3', title:'フィジカルAIの研究の現在地と、社会実装に向けた課題（仮）', who:['ogata'], note:'題目・紹介文は、本人確認後に確定します。' },
+  { t:'17:20', e:'17:35', type:'break', title:'休憩・転換' },
+  /* 短縮版の単独枠（10分・仮置き）。タイトル・登壇者表記は公開可否に合わせる */
+  { t:'17:35', e:'17:45', id:'solo', tag:'SPECIAL SESSION', title:'単独セッション（短縮版）', who:['ozawa'], slotStatus:'調整中', note:'タイトル・登壇者表記は調整中です。' },
+  { t:'17:45', e:'17:55', id:'end', tag:'CLOSING', title:'総括・今後のご案内', who:[], note:'検定のご案内は、総括内の5分案です（実施は確認待ち）。' },
+  /* 交流会: 招待制。18:00ごろを目安、途中合流可。時刻・会場・受付は個別案内（ページには載せない） */
+  { t:'18:00ごろ', e:'', type:'party', id:'party', tag:'NETWORKING PARTY', title:'交流会（招待制）', who:[], note:'登壇者・一部招待者向け／本編終了後に実施予定。18:00ごろを目安に、途中からの合流も可能です。開始・終了時刻、会場、受付方法は、対象者へ個別にご案内します。' }
 ];
+
+/* 時刻・題目などを、本データから画面の各所へ反映（開催概要・ファーストビュー・申込欄・注目セッション） */
+window.bindSite = function(){
+  var PG = window.PROGRAM, first = PG[0], last = null, i, closing = null;
+  for(i = PG.length - 1; i >= 0; i--){ if(PG[i].type !== 'party' && PG[i].e){ last = PG[i]; break; } }
+  PG.forEach(function(p){ if(p.id === 'closing') closing = p; });
+  var og = (window.SPEAKERS || []).filter(function(x){ return x.id === 'ogata'; })[0];
+  var hold = og && og.pub === 'hold';
+  var map = {
+    phyLead: hold ? 'フィジカルAIの研究の現在地と、社会実装に向けた課題を語る、単独の基調講演です（題目は仮）。'
+                  : 'ヒューマノイドと汎用ロボット研究の第一人者である尾形氏が、フィジカルAIの研究の現在地と、社会実装に向けた課題を語る、単独の基調講演です（題目は仮）。',
+    timeRange: first.t + ' – ' + last.e + '（案）',
+    closingTime: closing ? closing.t + ' – ' + closing.e + '（予定）' : ''
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bind]'), function(el){
+    var k = el.getAttribute('data-bind'); if(map[k] !== undefined) el.textContent = map[k];
+  });
+};
 
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var SP=window.SPEAKERS, PG=window.PROGRAM, BIOS=window.BIOS||{};
-var byId={}; SP.forEach(function(s){var b=BIOS[s.id]||{};if(b.role)s.role=b.role;s.hl=b.hl||'';s.bio=b.bio||[];byId[s.id]=s});
+var byId={}; SP.forEach(function(s){var b=BIOS[s.id]||{};if(b.role)s.role=b.role;s.hl=b.hl||'';s.bio=b.bio||[];
+  var pub=s.pub||'ok';
+  if(pub==='nophoto'||pub==='hold')s.photo=null;   /* 写真未回収／掲載未確認 → プレースホルダー */
+  if(pub==='hold'){s.name='登壇者調整中';s.org='';s.role='';s.alias='';s.en='';s.hl='';s.bio=[];}   /* 掲載未確認 → 氏名・所属を出さない */
+  byId[s.id]=s});
+if(window.bindSite)window.bindSite();
 
 /* ---------- deterministic generated portrait (used until real photos are supplied) ---------- */
 function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -906,6 +940,10 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
 
 /* ---------- Physical AI feature: show the featured speaker's own session (from the program data) ---------- */
 (function(){
+  var ph=$('#phyPh'), og=byId.ogata, cap=$('#phyCap'), btn=$('#phyBtn');
+  if(ph&&og)ph.innerHTML=photoHTML(og)+badge(og);
+  if(cap&&og)cap.innerHTML='<span class="org">'+og.org+'</span><span class="nm">'+og.name+'</span><span class="rl">'+(og.role||'')+'</span><span class="phy-ses" id="phySes"></span><span class="more mono">Profile +</span>';
+  if(btn&&og)btn.setAttribute('aria-label',og.name+' のプロフィールを開く');
   var el=$('#phySes'), s=byId.ogata, id=s&&s.session; if(!el||!id||!sessions[id])return;
   el.innerHTML='<span class="mono">'+timeOf(id)+'</span>'+sessions[id].title;
 })();
@@ -925,6 +963,20 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
       out+='<li><span class="mono">'+p.t+'</span><span>'+x.title+(pend?'<em class="pnd">登壇者調整中</em>':'')+'</span></li>';}});
     ul.innerHTML=out;
   });
+})();
+
+/* ---------- sponsors: confirmed logos only; the rest stay as "Coming soon" slots ---------- */
+(function(){
+  var list=(window.SPONSORS||[]).filter(function(x){return x.confirmed});
+  function fill(sel,tier,n,big){
+    var el=$(sel); if(!el)return;
+    var items=list.filter(function(x){return x.tier===tier}).slice(0,n), h='';
+    items.forEach(function(x){h+='<div class="stile'+(big?' big':'')+'"><span class="chip-s">協賛予定</span><img src="'+x.logo+'" alt="'+x.name+'" style="--h:'+(x.h||40)+'px"></div>'});
+    for(var i=items.length;i<n;i++)h+='<div class="stile'+(big?' big':'')+' soon"><span class="mono">'+(big?'Special Sponsor':'Sponsor')+'</span><b>Coming soon</b>'+(big?'<small>特別協賛の枠があります</small>':'')+'</div>';
+    el.innerHTML=h;
+  }
+  fill('#slotsSpecial','special',2,true);
+  fill('#slotsStd','std',4,false);
 })();
 
 /* ---------- program ---------- */

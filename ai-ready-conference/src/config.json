@@ -1,0 +1,6 @@
+{
+  "_note": "host=主催の正式表記。abbr=略称（商標確認後に showAbbr を true にすると、サイト全体で一括表示されます）",
+  "host": "一般社団法人 生成AI活用能力認定協会",
+  "abbr": "AIRA",
+  "showAbbr": false
+}
