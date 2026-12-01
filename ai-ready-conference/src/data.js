@@ -8,11 +8,12 @@
 window.SPEAKERS = [
   { id:'ogata',   status:'expected' , name:'尾形 哲也', en:'Tetsuya Ogata', org:'早稲田大学', role:'', session:'closing', photo:'assets/speakers/ogata.jpg', pub:'nophoto', verify:true },
   { id:'oda',     status:'confirmed', name:'小田 健太郎', en:'Kentaro Oda', org:'Google Cloud', role:'', session:'common', photo:'assets/speakers/oda.jpg', verify:true },
-  { id:'koshikawa',status:'expected', name:'越川 滋代', en:'Shigeyo Koshikawa', org:'LINEヤフー', role:'', session:'e3', photo:'assets/speakers/koshikawa.jpg', verify:true },
+  { id:'ueno',    status:'confirmed', name:'上野 千紘', en:'Chihiro Ueno', org:'サイバーエージェント', role:'執行役員、AIオペレーション室 室長', session:'k3', photo:null, verify:true },
+  { id:'koshikawa',status:'expected', name:'越川 滋代', en:'Shigeyo Koshikawa', org:'LINEヤフー', role:'', session:'e1', photo:'assets/speakers/koshikawa.jpg', verify:true },
   { id:'narita',  status:'expected',  name:'成田 敏博', en:'Toshihiro Narita', org:'日清食品ホールディングス', role:'執行役員 CIO', session:'e2', photo:'assets/speakers/narita.jpg', verify:true },
-  { id:'ono',     status:'expected',  name:'小野 和俊', en:'Kazutoshi Ono', org:'クレディセゾン', role:'取締役 専務執行役員 CDO/CTO', session:'e1', photo:'assets/speakers/ono.jpg', verify:true },
+  { id:'ono',     status:'expected',  name:'小野 和俊', en:'Kazutoshi Ono', org:'クレディセゾン', role:'取締役 専務執行役員 CDO/CTO', session:'e3', photo:'assets/speakers/ono.jpg', verify:true },
   { id:'tachibana',status:'confirmed',name:'橘 大地', en:'Daichi Tachibana', org:'PeopleX', role:'代表取締役 CEO', session:'s1', photo:'assets/speakers/tachibana.jpg' },
-  { id:'ozawa',   status:'confirmed', name:'小澤 健祐', en:'Kensuke Ozawa', alias:'おざけん', org:'AICX協会', role:'代表理事', session:'e2', sessions:['e2','e3','solo'], photo:'assets/speakers/ozawa.jpg' },
+  { id:'ozawa',   status:'confirmed', name:'小澤 健祐', en:'Kensuke Ozawa', alias:'おざけん', org:'AICX協会', role:'代表理事', session:'e1', sessions:['e1','e2','finale'], photo:'assets/speakers/ozawa.jpg' },
   { id:'chaen',   status:'confirmed', name:'茶圓 将裕', en:'Masahiro Chaen', org:'デジライズ', role:'代表取締役 CEO', session:'s2', photo:'assets/speakers/chaen.jpg' },
   { id:'irube',   status:'confirmed', name:'入部', en:'Irube', org:'DMMビジネスAI', role:'', session:'s3', photo:null, verify:true },
   { id:'kamoi',   status:'confirmed', name:'鴨居 啓人', en:'Hiroto Kamoi', org:'Algomatic', role:'代表取締役 CEO', session:'k2', photo:'assets/speakers/kamoi.jpg', verify:true }
@@ -20,6 +21,8 @@ window.SPEAKERS = [
 
 /* 経歴・実績（公開情報を要約。掲載前に本人・所属先の確認が必要） */
 window.BIOS = {
+  ueno:{ role:'執行役員、AIオペレーション室 室長', hl:'全社の生成AI推進を担うAIオペレーション室 室長',
+    bio:['株式会社サイバーエージェント 執行役員。AIオペレーション室 室長','2011年に新卒で入社。複数のメディア立ち上げでPMを務める','2023年9月、全社の生成AI推進を担うAIオペレーション室を、室長として立ち上げ。2024年10月より執行役員','AIオペレーション室は、リテラシー向上、ガイドライン整備、アイデアコンテスト、全社リスキリングなどを推進'] },
   irube:{ role:'DMMビジネスAI 事業部長', hl:'DMMビジネスAI 事業部長',
     bio:['DMMビジネスAI 事業部長','DMMビジネスAIは、企業の生成AI導入を、研修・コンサルティング・BPOなどで支援する事業','Growth③「AI人材育成と現場定着の実践」を担当'] },
   ogata:{ role:'教授', hl:'文部科学大臣表彰 科学技術賞（2023年）',
@@ -50,31 +53,32 @@ window.SPONSORS = [
 
 /* kind: common | track ; time は開始-終了 */
 window.PROGRAM = [
-  { t:'10:45', e:'10:55', type:'break-less', id:'open', tag:'OPENING', title:'趣旨説明・本日の見どころ', who:['tbd:主催団体 理事による冒頭挨拶'] },
-  { t:'10:55', e:'11:40', id:'k1', tag:'KEYNOTE 1', title:'AI時代の企業経営・意思決定（仮題）', who:['special'] },
-  { t:'11:40', e:'11:55', type:'break', title:'休憩・転換' },
-  { t:'11:55', e:'12:25', id:'k2', tag:'KEYNOTE 2', title:'AIを事業変革につなぐ、実装と発注の判断', who:['kamoi'] },
-  { t:'12:25', e:'12:40', type:'break', title:'休憩・転換' },
-  { t:'12:40', e:'13:25', id:'common', tag:'COMMON SESSION', title:'AIを選ぶ・任せるための判断軸', who:['oda'] },
-  { t:'13:25', e:'13:40', type:'break', title:'休憩・2トラックへの切り替え' },
-  { t:'13:40', e:'14:25', type:'tracks',
-    ent:{ id:'e1', tag:'ENTERPRISE 1', title:'AI導入の意思決定と、組織横断の推進', who:['ono'] },
+  /* 社内検討用の調整案（講演間10分・昼休憩なし）。上野氏（サイバーエージェント）は15時以降のみ登壇可 → 15:50の枠 */
+  { t:'11:55', e:'12:10', type:'break-less', id:'open', tag:'OPENING', title:'開会挨拶・趣旨説明', who:['tbd:主催協会 理事による開会挨拶'] },
+  { t:'12:10', e:'12:20', type:'break', title:'休憩・転換' },
+  { t:'12:20', e:'12:50', id:'k2', tag:'KEYNOTE 1', title:'AIを事業変革につなぐ、実装と発注の判断', who:['kamoi'] },
+  { t:'12:50', e:'13:00', type:'break', title:'休憩・転換' },
+  { t:'13:00', e:'13:40', id:'common', tag:'COMMON SESSION', title:'AIを選ぶ・任せるための判断軸', who:['oda'] },
+  { t:'13:40', e:'13:50', type:'break', title:'休憩・2トラックへの切り替え' },
+  { t:'13:50', e:'14:20', type:'tracks',
+    ent:{ id:'e1', tag:'ENTERPRISE 1', title:'AIを全社に根づかせる——現場展開と人材育成のリアル', who:['koshikawa','ozawa'], pair:true },
     smb:{ id:'s1', tag:'GROWTH 1', title:'採用・人事領域のAI活用', who:['tachibana'] } },
-  { t:'14:25', e:'14:40', type:'break', title:'休憩・転換' },
-  { t:'14:40', e:'15:25', type:'tracks',
+  { t:'14:20', e:'14:30', type:'break', title:'休憩・転換' },
+  { t:'14:30', e:'15:00', type:'tracks',
     ent:{ id:'e2', tag:'ENTERPRISE 2', title:'全社AI活用と組織変革', who:['narita','ozawa'], pair:true },
     smb:{ id:'s2', tag:'GROWTH 2', title:'成長企業がAI導入で成果を出す方法', who:['chaen'] } },
-  { t:'15:25', e:'15:40', type:'break', title:'休憩・転換' },
-  { t:'15:40', e:'16:25', type:'tracks',
-    ent:{ id:'e3', tag:'ENTERPRISE 3', title:'AIを全社に根づかせる——現場展開と人材育成のリアル', who:['koshikawa','ozawa'], pair:true },
+  { t:'15:00', e:'15:10', type:'break', title:'休憩・転換' },
+  { t:'15:10', e:'15:40', type:'tracks',
+    ent:{ id:'e3', tag:'ENTERPRISE 3', title:'AI導入の意思決定と、組織横断の推進', who:['ono'] },
     smb:{ id:'s3', tag:'GROWTH 3', title:'AI人材育成と現場定着の実践', who:['irube'] } },
-  { t:'16:25', e:'16:40', type:'break', title:'休憩・共通セッションへの切り替え' },
-  /* 尾形氏: 16:40–17:20（予定）。他の時間割を組む際の基準。単独の基調講演（40分）。題目は仮 */
+  { t:'15:40', e:'15:50', type:'break', title:'休憩・共通セッションへの切り替え' },
+  { t:'15:50', e:'16:30', id:'k3', tag:'KEYNOTE 2', title:'基調講演（題目調整中）', who:['ueno'], note:'題目は調整中です。' },
+  { t:'16:30', e:'16:40', type:'break', title:'休憩・転換' },
+  /* 尾形氏: 16:40–17:20（予定）。単独の基調講演（40分）。題目は仮 */
   { t:'16:40', e:'17:20', id:'closing', tag:'KEYNOTE 3', title:'フィジカルAIの研究の現在地と、社会実装に向けた課題（仮）', who:['ogata'], note:'題目・紹介文は、本人確認後に確定します。' },
-  { t:'17:20', e:'17:35', type:'break', title:'休憩・転換' },
-  /* 短縮版の単独枠（10分・仮置き）。タイトル・登壇者表記は公開可否に合わせる */
-  { t:'17:35', e:'17:45', id:'solo', tag:'SPECIAL SESSION', title:'単独セッション（短縮版）', who:['ozawa'], slotStatus:'調整中', note:'タイトル・登壇者表記は調整中です。' },
-  { t:'17:45', e:'17:55', id:'end', tag:'CLOSING', title:'総括・今後のご案内', who:[], note:'検定のご案内は、総括内の5分案です（実施は確認待ち）。' },
+  { t:'17:20', e:'17:30', type:'break', title:'休憩・転換' },
+  /* 基調講演＆クロージング（30分）。総括・今後のご案内を含む。タイトル・登壇者表記は調整中 */
+  { t:'17:30', e:'18:00', id:'finale', tag:'CLOSING SESSION', title:'基調講演＆クロージング（題目調整中）', who:['ozawa'], slotStatus:'調整中', note:'総括・今後のご案内を含みます。検定のご案内は、5分案です（実施は確認待ち）。' },
   /* 交流会: 招待制。18:00ごろを目安、途中合流可。時刻・会場・受付は個別案内（ページには載せない） */
   { t:'18:00ごろ', e:'', type:'party', id:'party', tag:'NETWORKING PARTY', title:'交流会（招待制）', who:[], note:'登壇者・一部招待者向け／本編終了後に実施予定。18:00ごろを目安に、途中からの合流も可能です。開始・終了時刻、会場、受付方法は、対象者へ個別にご案内します。' }
 ];
