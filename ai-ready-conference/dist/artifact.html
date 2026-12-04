@@ -531,6 +531,12 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .phy-ph svg{width:100%;height:100%}
 .ses.party .ses-note{max-width:48em;line-height:1.8}
 
+/* form: 任意ラベル／交流会の参加希望 */
+.f label i.o{color:var(--muted)}
+.agree.party-opt{padding:14px 16px;background:var(--cobalt-tint)}
+.agree.party-opt span{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.agree.party-opt small{font-size:12.5px;color:#2B2F40;line-height:1.7}
+
 </style>
 <div class="sample mono"><b>SAMPLE DESIGN</b>　掲載内容は予定です。申込フォームは送信されません。</div>
 
@@ -568,7 +574,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
         <div class="d">2027<span>.</span>02<span>.</span>03<small class="mono">WED</small></div>
         <dl>
           <dt>開催</dt><dd>2027年2月3日（水）<span data-bind="timeRange">11:55 – 18:00（案）</span><br>オンライン配信＋一部現地開催</dd>
-          <dt>参加</dt><dd>オンライン視聴は無料<br>現地観覧は招待制</dd>
+          <dt>参加</dt><dd>オンライン視聴は無料<br>現地観覧は招待制<br>交流会は抽選</dd>
           <dt>視聴対象</dt><dd>経営層／事業責任者／AI・DX推進／人事・人材開発</dd>
           <dt>主催</dt><dd>一般社団法人 生成AI活用能力認定協会</dd>
         </dl>
@@ -594,7 +600,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
           <div><dt>開催形式</dt><dd>オンライン配信＋一部現地開催</dd></div>
           <div><dt>オンライン視聴</dt><dd>無料。お申し込み後、登録メールアドレスに視聴方法をご案内します。</dd></div>
           <div><dt>現地観覧</dt><dd>招待制。対象者へ個別にご案内します。</dd></div>
-          <div><dt>交流会</dt><dd>招待制。登壇者・一部招待者向け／本編終了後に実施予定<small>18:00ごろを目安に、途中からの合流も可能です。開始・終了時刻、会場、受付方法は、対象者へ個別にご案内します。</small></dd></div>
+          <div><dt>交流会</dt><dd>抽選。お申し込みフォームで参加を希望された方の中から、抽選でご案内します。<small>本編終了後に実施予定です。18:00ごろを目安に、途中からの合流も可能です。当選の方へ、開始・終了時刻、会場、受付方法を個別にご案内します。</small></dd></div>
           <div><dt>主な視聴対象</dt><dd>経営層、事業責任者、AI・DX推進、人事・人材開発の責任者・担当者</dd></div>
           <div><dt>主催</dt><dd>一般社団法人 生成AI活用能力認定協会</dd></div>
         </dl>
@@ -706,7 +712,8 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
     <div class="faq">
       <details class="q"><summary>どのような方が対象ですか？</summary><p>経営層、事業責任者、AI・DX推進部門、人事・人材開発部門の責任者・担当者の方を想定しています。企業規模に応じて、Enterprise（大企業向け）トラック、Growth（成長企業向け）トラックを選んでご視聴いただけます。</p></details>
       <details class="q"><summary>オンライン視聴は無料ですか？</summary><p>無料です。お申し込み後、登録メールアドレスに視聴方法をご案内します。</p></details>
-      <details class="q"><summary>現地観覧・交流会に参加できますか？</summary><p>現地観覧と交流会は招待制です。対象の方へ、個別にご案内します。</p></details>
+      <details class="q"><summary>現地観覧に参加できますか？</summary><p>現地観覧は招待制です。対象の方へ、個別にご案内します。</p></details>
+      <details class="q"><summary>交流会に参加できますか？</summary><p>交流会は抽選です。お申し込みフォームで「交流会への参加を希望する」にチェックいただいた方の中から、抽選でご案内します。当選の方へ、個別にご連絡します。</p></details>
       <details class="q"><summary>「登壇予定」とは何ですか？</summary><p>登壇を予定している方・セッションです。登壇者、題目、時間は、今後変更になる場合があります。</p></details>
       <details class="q"><summary>主催はどこですか？</summary><p>主催は、一般社団法人 生成AI活用能力認定協会です。</p></details>
       <details class="q"><summary>当日、都合が合わない時間帯があります。</summary><p>アーカイブの有無・公開期間は、決まり次第ご案内します。</p></details>
@@ -720,12 +727,13 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
     <div>
       <span class="mono" style="color:#C8D0FF">Register　参加申込</span>
       <h2 class="sec-title disp" style="margin-top:14px">JOIN<br>US</h2>
-      <p class="reg-copy">オンライン視聴は無料です。お申し込み後、登録メールアドレスに視聴方法をご案内します。現地観覧・交流会は招待制で、対象者へ個別にご案内します。</p>
+      <p class="reg-copy">オンライン視聴は無料です。お申し込み後、登録メールアドレスに視聴方法をご案内します。現地観覧は招待制で、対象者へ個別にご案内します。交流会は抽選です（お申し込みフォームで参加希望をチェックしてください）。</p>
       <ul class="reg-list">
         <li><span class="mono">Date</span>2027年2月3日（水）<span data-bind="timeRange">11:55 – 18:00（案）</span></li>
         <li><span class="mono">Format</span>オンライン配信＋一部現地開催</li>
         <li><span class="mono">Fee</span>オンライン視聴は無料</li>
-        <li><span class="mono">On-site</span>現地観覧・交流会は招待制（対象者へ個別案内）</li>
+        <li><span class="mono">On-site</span>現地観覧は招待制（対象者へ個別案内）</li>
+        <li><span class="mono">Party</span>交流会は抽選（フォームで参加希望をチェック）</li>
       </ul>
     </div>
     <form class="form" id="form" novalidate>
@@ -743,6 +751,8 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
           </div></fieldset></div>
         <div class="f full"><label for="f-rl">ご担当領域</label>
           <select id="f-rl"><option>経営・事業責任者</option><option>AI・DX推進</option><option>人事・人材開発</option><option>情報システム</option><option>その他</option></select></div>
+        <div class="f full"><label for="f-ref">ご紹介者のお名前など<i class="o">任意</i></label><input type="text" id="f-ref" placeholder="ご紹介いただいた方のお名前・所属など"></div>
+        <label class="agree full f party-opt" style="flex-direction:row"><input type="checkbox" id="f-pt"><span><b>交流会（抽選）への参加を希望する</b><small>本編終了後に実施予定です。希望された方の中から抽選のうえ、当選の方へ個別にご案内します。</small></span></label>
         <label class="agree full f" style="flex-direction:row"><input type="checkbox" id="f-ag" required><span>個人情報の取り扱いに同意します。（プライバシーポリシーへのリンクが入ります）</span></label>
       </div>
       <button class="btn b" type="submit">無料でオンライン視聴に申し込む <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
@@ -846,8 +856,8 @@ window.PROGRAM = [
   { t:'17:20', e:'17:30', type:'break', title:'休憩・転換' },
   /* 基調講演＆クロージング（30分）。総括・今後のご案内を含む。タイトル・登壇者表記は調整中 */
   { t:'17:30', e:'18:00', id:'finale', tag:'CLOSING SESSION', title:'基調講演＆クロージング（題目調整中）', who:['ozawa'], slotStatus:'調整中', note:'総括・今後のご案内を含みます。検定のご案内は、5分案です（実施は確認待ち）。' },
-  /* 交流会: 招待制。18:00ごろを目安、途中合流可。時刻・会場・受付は個別案内（ページには載せない） */
-  { t:'18:00ごろ', e:'', type:'party', id:'party', tag:'NETWORKING PARTY', title:'交流会（招待制）', who:[], note:'登壇者・一部招待者向け／本編終了後に実施予定。18:00ごろを目安に、途中からの合流も可能です。開始・終了時刻、会場、受付方法は、対象者へ個別にご案内します。' }
+  /* 交流会: 抽選（申込フォームの参加希望から抽選）。18:00ごろを目安、途中合流可。時刻・会場・受付は当選者へ個別案内（ページには載せない） */
+  { t:'18:00ごろ', e:'', type:'party', id:'party', tag:'NETWORKING PARTY', title:'交流会（抽選）', who:[], note:'本編終了後に実施予定。お申し込みフォームで参加を希望された方の中から、抽選でご案内します。18:00ごろを目安に、途中からの合流も可能です。当選の方へ、開始・終了時刻、会場、受付方法を個別にご案内します。' }
 ];
 
 /* 時刻・題目などを、本データから画面の各所へ反映（開催概要・ファーストビュー・申込欄・注目セッション） */
@@ -1070,7 +1080,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
 $('#form').addEventListener('submit',function(e){
   e.preventDefault();
   var ok=true; $$('#form [required]').forEach(function(i){var v=i.type==='checkbox'?i.checked:i.value.trim(); if(!v){ok=false;i.style.borderColor='#d11'}else{i.style.borderColor=''}});
-  var d=$('#done'); d.classList.add('show'); d.textContent=ok?'サンプルサイトのため、送信は行われていません。実運用では、ここで申込完了ページへ遷移します。':'必須項目をご入力ください。';
+  var d=$('#done'); d.classList.add('show'); d.textContent=ok?('サンプルサイトのため、送信は行われていません。実運用では、ここで申込完了ページへ遷移します。'+($('#f-pt')&&$('#f-pt').checked?'（交流会の抽選への参加希望が、あわせて受け付けられます。）':'')):'必須項目をご入力ください。';
 });
 
 /* ---------- key visual: readiness bars ---------- */

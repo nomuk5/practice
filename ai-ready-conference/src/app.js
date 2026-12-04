@@ -200,7 +200,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
 $('#form').addEventListener('submit',function(e){
   e.preventDefault();
   var ok=true; $$('#form [required]').forEach(function(i){var v=i.type==='checkbox'?i.checked:i.value.trim(); if(!v){ok=false;i.style.borderColor='#d11'}else{i.style.borderColor=''}});
-  var d=$('#done'); d.classList.add('show'); d.textContent=ok?'サンプルサイトのため、送信は行われていません。実運用では、ここで申込完了ページへ遷移します。':'必須項目をご入力ください。';
+  var d=$('#done'); d.classList.add('show'); d.textContent=ok?('サンプルサイトのため、送信は行われていません。実運用では、ここで申込完了ページへ遷移します。'+($('#f-pt')&&$('#f-pt').checked?'（交流会の抽選への参加希望が、あわせて受け付けられます。）':'')):'必須項目をご入力ください。';
 });
 
 /* ---------- key visual: readiness bars ---------- */

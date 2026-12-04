@@ -534,6 +534,12 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .phy-ph svg{width:100%;height:100%}
 .ses.party .ses-note{max-width:48em;line-height:1.8}
 
+/* form: 任意ラベル／交流会の参加希望 */
+.f label i.o{color:var(--muted)}
+.agree.party-opt{padding:14px 16px;background:var(--cobalt-tint)}
+.agree.party-opt span{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.agree.party-opt small{font-size:12.5px;color:#2B2F40;line-height:1.7}
+
 /* 商談用ページ（住友商事様向け）。一般公開サイトのナビ・ビルド成果物には含めない */
 .pv-hero{background:var(--cobalt);color:#fff;padding:clamp(40px,6vw,88px) 0 clamp(36px,5vw,72px);position:relative;overflow:hidden}
 .pv-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
@@ -609,7 +615,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
         <p class="pv-big">導入の、その先へ。<br>AIを経営成果につなぐ、組織と人材の意思決定。</p>
         <dl class="ov">
           <div><dt>日程・形式</dt><dd>2027年2月3日（水）<span data-bind="timeRange">11:55 – 18:00（案）</span>／オンライン配信＋一部現地開催<small>時間は予定です。オンライン視聴は無料です。</small></dd></div>
-          <div><dt>現地観覧・交流会</dt><dd>いずれも招待制（対象者へ個別にご案内）。交流会は、登壇者・一部招待者向けに、本編終了後に実施予定です。</dd></div>
+          <div><dt>現地観覧・交流会</dt><dd>現地観覧は招待制（対象者へ個別にご案内）。交流会は抽選制で、本編終了後に実施予定です。</dd></div>
           <div><dt>主な視聴対象</dt><dd>経営層、事業責任者、AI・DX推進、人事・人材開発の責任者・担当者</dd></div>
           <div><dt>構成</dt><dd>共通セッション → Enterprise（大企業向け）／Growth（成長企業向け）の2トラック → 共通セッション。原則45分講演・15分休憩</dd></div>
           <div><dt>主催</dt><dd>一般社団法人 生成AI活用能力認定協会</dd></div>
@@ -772,8 +778,8 @@ window.PROGRAM = [
   { t:'17:20', e:'17:30', type:'break', title:'休憩・転換' },
   /* 基調講演＆クロージング（30分）。総括・今後のご案内を含む。タイトル・登壇者表記は調整中 */
   { t:'17:30', e:'18:00', id:'finale', tag:'CLOSING SESSION', title:'基調講演＆クロージング（題目調整中）', who:['ozawa'], slotStatus:'調整中', note:'総括・今後のご案内を含みます。検定のご案内は、5分案です（実施は確認待ち）。' },
-  /* 交流会: 招待制。18:00ごろを目安、途中合流可。時刻・会場・受付は個別案内（ページには載せない） */
-  { t:'18:00ごろ', e:'', type:'party', id:'party', tag:'NETWORKING PARTY', title:'交流会（招待制）', who:[], note:'登壇者・一部招待者向け／本編終了後に実施予定。18:00ごろを目安に、途中からの合流も可能です。開始・終了時刻、会場、受付方法は、対象者へ個別にご案内します。' }
+  /* 交流会: 抽選（申込フォームの参加希望から抽選）。18:00ごろを目安、途中合流可。時刻・会場・受付は当選者へ個別案内（ページには載せない） */
+  { t:'18:00ごろ', e:'', type:'party', id:'party', tag:'NETWORKING PARTY', title:'交流会（抽選）', who:[], note:'本編終了後に実施予定。お申し込みフォームで参加を希望された方の中から、抽選でご案内します。18:00ごろを目安に、途中からの合流も可能です。当選の方へ、開始・終了時刻、会場、受付方法を個別にご案内します。' }
 ];
 
 /* 時刻・題目などを、本データから画面の各所へ反映（開催概要・ファーストビュー・申込欄・注目セッション） */
