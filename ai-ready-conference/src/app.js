@@ -104,8 +104,9 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
   var list=(window.SPONSORS||[]).filter(function(x){return x.confirmed});
   function fill(sel,tier,n,big){
     var el=$(sel); if(!el)return;
-    var items=list.filter(function(x){return x.tier===tier}).slice(0,n), h='';
-    items.forEach(function(x){h+='<div class="stile'+(big?' big':'')+'"><span class="chip-s">協賛予定</span><img src="'+x.logo+'" alt="'+x.name+'" style="--h:'+(x.h||40)+'px"></div>'});
+    var items=list.filter(function(x){return x.tier===tier}), h='';
+    if(items.length>n)n=Math.ceil((items.length+1)/4)*4;
+    items.forEach(function(x){h+='<div class="stile'+(big?' big':'')+'"><span class="chip-s'+(x.chip?' alt':'')+'">'+(x.chip||'協賛予定')+'</span><img src="'+x.logo+'" alt="'+x.name+'" style="--h:'+(x.h||40)+'px"></div>'});
     for(var i=items.length;i<n;i++)h+='<div class="stile'+(big?' big':'')+' soon"><span class="mono">'+(big?'Special Sponsor':'Sponsor')+'</span><b>Coming soon</b>'+(big?'<small>特別協賛の枠があります</small>':'')+'</div>';
     el.innerHTML=h;
   }
@@ -130,15 +131,17 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
     var chip=x.slotStatus?x.slotStatus:'登壇者調整中';
     return '<div class="ses '+(cls||'')+(pend?' pending':'')+'" id="'+x.id+'"><span class="mono">'+x.tag+(pend?'<em class="chip-p">'+chip+'</em>':'')+'</span><h4 class="jp">'+x.title+'</h4>'+(x.note?'<p class="ses-note">'+x.note+'</p>':'')+(x.who&&x.who.length?'<div class="who">'+whoHTML(x.who,x.slotStatus)+'</div>':'')+'</div>';
   }
+  function mins(t,e){var m=/^(\d{1,2}):(\d\d)$/,a=m.exec(t),b=m.exec(e||'');return(a&&b)?(+b[1]*60+ +b[2])-(+a[1]*60+ +a[2]):0}
+  function dur(p){var n=mins(p.t,p.e);return n>0?'<i class="dur">'+n+'分</i>':''}
   var h='';
   PG.forEach(function(p){
     if(p.type==='note'){
       h+='<div class="row"><div class="tm b">'+p.t+'</div><div class="brk note">'+p.title+'</div></div>';return;
     }
     if(p.type==='break'){
-      h+='<div class="row"><div class="tm b">'+p.t+'</div><div class="brk mono">'+p.title+'　'+p.t+'–'+p.e+'</div></div>';return;
+      h+='<div class="row"><div class="tm b">'+p.t+'</div><div class="brk mono"><span>'+p.title+'　'+p.t+'–'+p.e+'</span>'+dur(p)+'</div></div>';return;
     }
-    h+='<div class="row"><div class="tm">'+p.t+'<span>'+p.e+'</span></div>';
+    h+='<div class="row"><div class="tm">'+p.t+'<span>'+p.e+'</span>'+dur(p)+'</div>';
     if(p.type==='tracks'){
       h+='<div class="cell">'+ses(p.ent,'ent')+'</div><div class="cell">'+ses(p.smb,'')+'</div>';
     }else{

@@ -530,3 +530,18 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .agree.party-opt{padding:14px 16px;background:var(--cobalt-tint)}
 .agree.party-opt span{display:flex;flex-direction:column;gap:2px;font-size:14px}
 .agree.party-opt small{font-size:12.5px;color:#2B2F40;line-height:1.7}
+
+/* program: セッション時間・休憩時間 */
+.tm .dur{display:inline-block;margin-top:6px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-style:normal;font-size:11px;line-height:1.6;color:var(--ink);background:var(--white);letter-spacing:.02em}
+.tm.b .dur{margin-top:0}
+.brk{justify-content:space-between}
+.brk::before{flex:none}
+.brk > span{flex:1;min-width:0}
+.brk .dur{flex:none;padding:1px 10px;border:1px dashed currentColor;border-radius:999px;font-style:normal;font-size:11px;color:var(--muted)}
+.stile .chip-s.alt{background:#EEF0F6;color:var(--ink)}
+@media (max-width:900px){
+  .tm .dur{margin-top:0;margin-left:2px}
+  .tm .dur::before{content:none}
+  .brk .dur{margin-left:auto}
+}
+@media (max-width:560px){.slots.s4 .stile:nth-child(-n+2){grid-column:1 / -1;min-height:100px}.slots.s4 .stile{padding:18px 14px}}

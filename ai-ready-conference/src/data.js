@@ -44,11 +44,18 @@ window.BIOS = {
   koshikawa:{ role:'AI推進ディビジョン', hl:'LINEヤフー全社の生成AI活用・人材育成を推進',
     bio:['LINEヤフー株式会社で、全社の生成AI活用推進を担当','社内向け生成AI教育プログラム「Generative AI Boot Camp」の構築に関与','生成AI推進担当者向けカンファレンス「Generative AI Business Day」に登壇'] }
 };
-/* 協賛。confirmed:true にしたものだけ、ロゴ付きで協賛欄に表示（未確認は「Coming soon」の枠のまま） */
+/* 協賛・登壇企業のロゴ。confirmed:true にしたものだけ、ロゴ付きで表示（それ以外は「Coming soon」の枠のまま） */
 window.SPONSORS = [
-  { id:'dmm-com',        name:'DMM.com',                logo:'assets/logos/dmm-com.svg',                         tier:'special', h:52, confirmed:false },
-  { id:'dmm-businessai', name:'DMMビジネスAI',          logo:'assets/logos/dmm-businessai.svg',                  tier:'std',     h:40, confirmed:false },
-  { id:'dmm-manabi',     name:'DMM 生成AI CAMP 学び放題', logo:'assets/logos/dmm-genai-camp-manabihoudai.svg',     tier:'std',     h:30, confirmed:false }
+  /* chip: タイルの左上ラベル（既定「協賛予定」）。登壇者の所属企業は「登壇企業」。日清食品HDは掲載しない（ご指示） */
+  { id:'dmm-com',        name:'DMM.com',                logo:'assets/logos/dmm-com.svg',                         tier:'special', h:52, confirmed:true },
+  { id:'dmm-businessai', name:'DMMビジネスAI',          logo:'assets/logos/dmm-businessai.svg',                  tier:'std',     h:40, confirmed:true },
+  { id:'dmm-manabi',     name:'DMM 生成AI CAMP 学び放題', logo:'assets/logos/dmm-genai-camp-manabihoudai.svg',     tier:'std',     h:30, confirmed:true },
+  { id:'google-cloud',   name:'Google Cloud',           logo:'assets/logos/google-cloud.svg',                    tier:'std',     h:30, confirmed:true, chip:'登壇企業' },
+  { id:'cyberagent',     name:'サイバーエージェント',   logo:'assets/logos/cyberagent.svg',                      tier:'std',     h:34, confirmed:true, chip:'登壇企業' },
+  { id:'lineyahoo',      name:'LINEヤフー',             logo:'assets/logos/lineyahoo.png',                       tier:'std',     h:32, confirmed:true, chip:'登壇企業' },
+  { id:'algomatic',      name:'Algomatic',              logo:'assets/logos/algomatic.svg',                       tier:'std',     h:34, confirmed:true, chip:'登壇企業' },
+  { id:'digirise',       name:'デジライズ',             logo:'assets/logos/digirise.svg',                        tier:'std',     h:36, confirmed:true, chip:'登壇企業' },
+  { id:'peoplex',        name:'PeopleX',                logo:'assets/logos/peoplex.png',                         tier:'std',     h:50, confirmed:true, chip:'登壇企業' }
 ];
 
 /* kind: common | track ; time は開始-終了 */

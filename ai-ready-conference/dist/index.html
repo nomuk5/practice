@@ -542,6 +542,21 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .agree.party-opt span{display:flex;flex-direction:column;gap:2px;font-size:14px}
 .agree.party-opt small{font-size:12.5px;color:#2B2F40;line-height:1.7}
 
+/* program: セッション時間・休憩時間 */
+.tm .dur{display:inline-block;margin-top:6px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-style:normal;font-size:11px;line-height:1.6;color:var(--ink);background:var(--white);letter-spacing:.02em}
+.tm.b .dur{margin-top:0}
+.brk{justify-content:space-between}
+.brk::before{flex:none}
+.brk > span{flex:1;min-width:0}
+.brk .dur{flex:none;padding:1px 10px;border:1px dashed currentColor;border-radius:999px;font-style:normal;font-size:11px;color:var(--muted)}
+.stile .chip-s.alt{background:#EEF0F6;color:var(--ink)}
+@media (max-width:900px){
+  .tm .dur{margin-top:0;margin-left:2px}
+  .tm .dur::before{content:none}
+  .brk .dur{margin-left:auto}
+}
+@media (max-width:560px){.slots.s4 .stile:nth-child(-n+2){grid-column:1 / -1;min-height:100px}.slots.s4 .stile{padding:18px 14px}}
+
 </style>
 </head>
 <body>
@@ -695,7 +710,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 <section class="sec" id="program">
   <div class="wrap">
     <div class="sec-h"><span class="mono">Program<b>プログラム</b></span><h2 class="sec-title disp">PROGRAM</h2></div>
-    <p class="sec-lead dk">時間・題目・登壇者は予定です。講演間は10分で、昼休憩はありません。登壇者が決まっていない枠には「登壇者調整中」と表示しています。</p>
+    <p class="sec-lead dk">時間・題目・登壇者は予定です。各枠にセッションの長さ、セッション間に休憩・転換の10分を表示しています。昼休憩はありません。登壇者が決まっていない枠には「登壇者調整中」と表示しています。</p>
     <div class="pg-head mono"><div>JST</div><div>Common / <span class="e">Enterprise　大企業向け</span></div><div class="e">Growth　成長企業向け</div></div>
     <div class="pg" id="pg"></div>
   </div>
@@ -704,7 +719,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 <section class="sec on-dark" id="sponsors">
   <div class="wrap">
     <div class="sec-h"><span class="mono">Sponsors<b>協賛</b></span><h2 class="sec-title disp">SPONSORS</h2></div>
-    <p class="sec-lead">協賛企業は、確認でき次第、掲載します。</p>
+    <p class="sec-lead">協賛企業と、登壇者の所属企業のロゴを掲載しています。協賛企業は、確認でき次第、追加します。</p>
     <p class="sp-tier mono">Special Sponsor　特別協賛</p>
     <div class="slots s2" id="slotsSpecial"></div>
     <p class="sp-tier mono">Sponsors　協賛</p>
@@ -828,11 +843,18 @@ window.BIOS = {
   koshikawa:{ role:'AI推進ディビジョン', hl:'LINEヤフー全社の生成AI活用・人材育成を推進',
     bio:['LINEヤフー株式会社で、全社の生成AI活用推進を担当','社内向け生成AI教育プログラム「Generative AI Boot Camp」の構築に関与','生成AI推進担当者向けカンファレンス「Generative AI Business Day」に登壇'] }
 };
-/* 協賛。confirmed:true にしたものだけ、ロゴ付きで協賛欄に表示（未確認は「Coming soon」の枠のまま） */
+/* 協賛・登壇企業のロゴ。confirmed:true にしたものだけ、ロゴ付きで表示（それ以外は「Coming soon」の枠のまま） */
 window.SPONSORS = [
-  { id:'dmm-com',        name:'DMM.com',                logo:'assets/logos/dmm-com.svg',                         tier:'special', h:52, confirmed:false },
-  { id:'dmm-businessai', name:'DMMビジネスAI',          logo:'assets/logos/dmm-businessai.svg',                  tier:'std',     h:40, confirmed:false },
-  { id:'dmm-manabi',     name:'DMM 生成AI CAMP 学び放題', logo:'assets/logos/dmm-genai-camp-manabihoudai.svg',     tier:'std',     h:30, confirmed:false }
+  /* chip: タイルの左上ラベル（既定「協賛予定」）。登壇者の所属企業は「登壇企業」。日清食品HDは掲載しない（ご指示） */
+  { id:'dmm-com',        name:'DMM.com',                logo:'assets/logos/dmm-com.svg',                         tier:'special', h:52, confirmed:true },
+  { id:'dmm-businessai', name:'DMMビジネスAI',          logo:'assets/logos/dmm-businessai.svg',                  tier:'std',     h:40, confirmed:true },
+  { id:'dmm-manabi',     name:'DMM 生成AI CAMP 学び放題', logo:'assets/logos/dmm-genai-camp-manabihoudai.svg',     tier:'std',     h:30, confirmed:true },
+  { id:'google-cloud',   name:'Google Cloud',           logo:'assets/logos/google-cloud.svg',                    tier:'std',     h:30, confirmed:true, chip:'登壇企業' },
+  { id:'cyberagent',     name:'サイバーエージェント',   logo:'assets/logos/cyberagent.svg',                      tier:'std',     h:34, confirmed:true, chip:'登壇企業' },
+  { id:'lineyahoo',      name:'LINEヤフー',             logo:'assets/logos/lineyahoo.png',                       tier:'std',     h:32, confirmed:true, chip:'登壇企業' },
+  { id:'algomatic',      name:'Algomatic',              logo:'assets/logos/algomatic.svg',                       tier:'std',     h:34, confirmed:true, chip:'登壇企業' },
+  { id:'digirise',       name:'デジライズ',             logo:'assets/logos/digirise.svg',                        tier:'std',     h:36, confirmed:true, chip:'登壇企業' },
+  { id:'peoplex',        name:'PeopleX',                logo:'assets/logos/peoplex.png',                         tier:'std',     h:50, confirmed:true, chip:'登壇企業' }
 ];
 
 /* kind: common | track ; time は開始-終了 */
@@ -991,8 +1013,9 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
   var list=(window.SPONSORS||[]).filter(function(x){return x.confirmed});
   function fill(sel,tier,n,big){
     var el=$(sel); if(!el)return;
-    var items=list.filter(function(x){return x.tier===tier}).slice(0,n), h='';
-    items.forEach(function(x){h+='<div class="stile'+(big?' big':'')+'"><span class="chip-s">協賛予定</span><img src="'+x.logo+'" alt="'+x.name+'" style="--h:'+(x.h||40)+'px"></div>'});
+    var items=list.filter(function(x){return x.tier===tier}), h='';
+    if(items.length>n)n=Math.ceil((items.length+1)/4)*4;
+    items.forEach(function(x){h+='<div class="stile'+(big?' big':'')+'"><span class="chip-s'+(x.chip?' alt':'')+'">'+(x.chip||'協賛予定')+'</span><img src="'+x.logo+'" alt="'+x.name+'" style="--h:'+(x.h||40)+'px"></div>'});
     for(var i=items.length;i<n;i++)h+='<div class="stile'+(big?' big':'')+' soon"><span class="mono">'+(big?'Special Sponsor':'Sponsor')+'</span><b>Coming soon</b>'+(big?'<small>特別協賛の枠があります</small>':'')+'</div>';
     el.innerHTML=h;
   }
@@ -1017,15 +1040,17 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
     var chip=x.slotStatus?x.slotStatus:'登壇者調整中';
     return '<div class="ses '+(cls||'')+(pend?' pending':'')+'" id="'+x.id+'"><span class="mono">'+x.tag+(pend?'<em class="chip-p">'+chip+'</em>':'')+'</span><h4 class="jp">'+x.title+'</h4>'+(x.note?'<p class="ses-note">'+x.note+'</p>':'')+(x.who&&x.who.length?'<div class="who">'+whoHTML(x.who,x.slotStatus)+'</div>':'')+'</div>';
   }
+  function mins(t,e){var m=/^(\d{1,2}):(\d\d)$/,a=m.exec(t),b=m.exec(e||'');return(a&&b)?(+b[1]*60+ +b[2])-(+a[1]*60+ +a[2]):0}
+  function dur(p){var n=mins(p.t,p.e);return n>0?'<i class="dur">'+n+'分</i>':''}
   var h='';
   PG.forEach(function(p){
     if(p.type==='note'){
       h+='<div class="row"><div class="tm b">'+p.t+'</div><div class="brk note">'+p.title+'</div></div>';return;
     }
     if(p.type==='break'){
-      h+='<div class="row"><div class="tm b">'+p.t+'</div><div class="brk mono">'+p.title+'　'+p.t+'–'+p.e+'</div></div>';return;
+      h+='<div class="row"><div class="tm b">'+p.t+'</div><div class="brk mono"><span>'+p.title+'　'+p.t+'–'+p.e+'</span>'+dur(p)+'</div></div>';return;
     }
-    h+='<div class="row"><div class="tm">'+p.t+'<span>'+p.e+'</span></div>';
+    h+='<div class="row"><div class="tm">'+p.t+'<span>'+p.e+'</span>'+dur(p)+'</div>';
     if(p.type==='tracks'){
       h+='<div class="cell">'+ses(p.ent,'ent')+'</div><div class="cell">'+ses(p.smb,'')+'</div>';
     }else{

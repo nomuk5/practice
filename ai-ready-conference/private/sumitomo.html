@@ -540,6 +540,21 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .agree.party-opt span{display:flex;flex-direction:column;gap:2px;font-size:14px}
 .agree.party-opt small{font-size:12.5px;color:#2B2F40;line-height:1.7}
 
+/* program: セッション時間・休憩時間 */
+.tm .dur{display:inline-block;margin-top:6px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-style:normal;font-size:11px;line-height:1.6;color:var(--ink);background:var(--white);letter-spacing:.02em}
+.tm.b .dur{margin-top:0}
+.brk{justify-content:space-between}
+.brk::before{flex:none}
+.brk > span{flex:1;min-width:0}
+.brk .dur{flex:none;padding:1px 10px;border:1px dashed currentColor;border-radius:999px;font-style:normal;font-size:11px;color:var(--muted)}
+.stile .chip-s.alt{background:#EEF0F6;color:var(--ink)}
+@media (max-width:900px){
+  .tm .dur{margin-top:0;margin-left:2px}
+  .tm .dur::before{content:none}
+  .brk .dur{margin-left:auto}
+}
+@media (max-width:560px){.slots.s4 .stile:nth-child(-n+2){grid-column:1 / -1;min-height:100px}.slots.s4 .stile{padding:18px 14px}}
+
 /* 商談用ページ（住友商事様向け）。一般公開サイトのナビ・ビルド成果物には含めない */
 .pv-hero{background:var(--cobalt);color:#fff;padding:clamp(40px,6vw,88px) 0 clamp(36px,5vw,72px);position:relative;overflow:hidden}
 .pv-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
@@ -617,7 +632,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
           <div><dt>日程・形式</dt><dd>2027年2月3日（水）<span data-bind="timeRange">11:55 – 18:00（案）</span>／オンライン配信＋一部現地開催<small>時間は予定です。オンライン視聴は無料です。</small></dd></div>
           <div><dt>現地観覧・交流会</dt><dd>現地観覧は招待制（対象者へ個別にご案内）。交流会は抽選制で、本編終了後に実施予定です。</dd></div>
           <div><dt>主な視聴対象</dt><dd>経営層、事業責任者、AI・DX推進、人事・人材開発の責任者・担当者</dd></div>
-          <div><dt>構成</dt><dd>共通セッション → Enterprise（大企業向け）／Growth（成長企業向け）の2トラック → 共通セッション。原則45分講演・15分休憩</dd></div>
+          <div><dt>構成</dt><dd>共通セッション → Enterprise（大企業向け）／Growth（成長企業向け）の2トラック → 共通セッション。セッションは30〜40分程度、セッション間に10分の休憩・転換</dd></div>
           <div><dt>主催</dt><dd>一般社団法人 生成AI活用能力認定協会</dd></div>
         </dl>
       </div>
@@ -667,7 +682,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
         <dl class="ov">
           <div><dt>届けたい相手</dt><dd>大企業の経営・AI／DX推進・人材開発責任者</dd></div>
           <div><dt>発信価値</dt><dd>住友商事様の取り組みと知見を、同じ課題を持つ企業へ届けます。</dd></div>
-          <div><dt>形式案</dt><dd>講演または対談、30〜45分程度</dd></div>
+          <div><dt>形式案</dt><dd>講演または対談、30分程度（最大40分）</dd></div>
           <div><dt>ライブ／事前収録</dt><dd>ご希望と制作条件を踏まえて、ご相談します。</dd></div>
           <div><dt>個別にご相談する事項</dt><dd>テーマ、登壇者、日時、資料確認、アーカイブ・二次利用条件</dd></div>
         </dl>
@@ -743,11 +758,18 @@ window.BIOS = {
   koshikawa:{ role:'AI推進ディビジョン', hl:'LINEヤフー全社の生成AI活用・人材育成を推進',
     bio:['LINEヤフー株式会社で、全社の生成AI活用推進を担当','社内向け生成AI教育プログラム「Generative AI Boot Camp」の構築に関与','生成AI推進担当者向けカンファレンス「Generative AI Business Day」に登壇'] }
 };
-/* 協賛。confirmed:true にしたものだけ、ロゴ付きで協賛欄に表示（未確認は「Coming soon」の枠のまま） */
+/* 協賛・登壇企業のロゴ。confirmed:true にしたものだけ、ロゴ付きで表示（それ以外は「Coming soon」の枠のまま） */
 window.SPONSORS = [
-  { id:'dmm-com',        name:'DMM.com',                logo:'assets/logos/dmm-com.svg',                         tier:'special', h:52, confirmed:false },
-  { id:'dmm-businessai', name:'DMMビジネスAI',          logo:'assets/logos/dmm-businessai.svg',                  tier:'std',     h:40, confirmed:false },
-  { id:'dmm-manabi',     name:'DMM 生成AI CAMP 学び放題', logo:'assets/logos/dmm-genai-camp-manabihoudai.svg',     tier:'std',     h:30, confirmed:false }
+  /* chip: タイルの左上ラベル（既定「協賛予定」）。登壇者の所属企業は「登壇企業」。日清食品HDは掲載しない（ご指示） */
+  { id:'dmm-com',        name:'DMM.com',                logo:'assets/logos/dmm-com.svg',                         tier:'special', h:52, confirmed:true },
+  { id:'dmm-businessai', name:'DMMビジネスAI',          logo:'assets/logos/dmm-businessai.svg',                  tier:'std',     h:40, confirmed:true },
+  { id:'dmm-manabi',     name:'DMM 生成AI CAMP 学び放題', logo:'assets/logos/dmm-genai-camp-manabihoudai.svg',     tier:'std',     h:30, confirmed:true },
+  { id:'google-cloud',   name:'Google Cloud',           logo:'assets/logos/google-cloud.svg',                    tier:'std',     h:30, confirmed:true, chip:'登壇企業' },
+  { id:'cyberagent',     name:'サイバーエージェント',   logo:'assets/logos/cyberagent.svg',                      tier:'std',     h:34, confirmed:true, chip:'登壇企業' },
+  { id:'lineyahoo',      name:'LINEヤフー',             logo:'assets/logos/lineyahoo.png',                       tier:'std',     h:32, confirmed:true, chip:'登壇企業' },
+  { id:'algomatic',      name:'Algomatic',              logo:'assets/logos/algomatic.svg',                       tier:'std',     h:34, confirmed:true, chip:'登壇企業' },
+  { id:'digirise',       name:'デジライズ',             logo:'assets/logos/digirise.svg',                        tier:'std',     h:36, confirmed:true, chip:'登壇企業' },
+  { id:'peoplex',        name:'PeopleX',                logo:'assets/logos/peoplex.png',                         tier:'std',     h:50, confirmed:true, chip:'登壇企業' }
 ];
 
 /* kind: common | track ; time は開始-終了 */
