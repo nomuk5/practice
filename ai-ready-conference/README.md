@@ -40,8 +40,9 @@ python3 build.py
 | 茶圓 将裕 | デジライズ 公式サイト 役員紹介 |
 | 尾形 哲也 | 講師紹介サイト（koushi-select.com）。早稲田大学公式サイトの画像は自動取得できなかったため、Web上の公開素材 |
 | 上野 千紘 | JBpress Innovation Review の著者プロフィール写真（400×400） |
+| 入部 翔吾 | DMMオンラインサロン「これからのデジタルマーケティングを考える」イベントページ（lp.lounge.dmm.com/ai-to-ai）の登壇者写真 |
 | 小田 健太郎・越川 滋代 | ご提供いただいた写真 |
 
 経歴・実績（`BIOS`）は、各社公式サイト・PR TIMES・インタビュー記事・研究者データベース等の公開情報の要約です。
 
-ロゴ: DMM.com（p-smith.com の公式ロゴ）、DMMビジネスAI（dmm-businessai.com）、DMM 生成AI CAMP 学び放題（genai.dmm.com）の各公式サイトの画像。
+ロゴ: Google Cloud・サイバーエージェント・LINEヤフー・Algomatic・デジライズ・PeopleX は各社公式サイトの画像（サイバーエージェントは白抜きを濃紺に着色）。DMM.com（p-smith.com の公式ロゴ）、DMMビジネスAI（dmm-businessai.com）、DMM 生成AI CAMP 学び放題（genai.dmm.com）の各公式サイトの画像。
