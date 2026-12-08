@@ -141,7 +141,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
     if(p.type==='break'){
       h+='<div class="row"><div class="tm b">'+p.t+'</div><div class="brk mono"><span>'+p.title+'　'+p.t+'–'+p.e+'</span>'+dur(p)+'</div></div>';return;
     }
-    h+='<div class="row"><div class="tm">'+p.t+'<span>'+p.e+'</span>'+dur(p)+'</div>';
+    h+='<div class="row"><div class="tm">'+p.t+(p.e?'<span>'+p.e+'</span>':'')+dur(p)+'</div>';
     if(p.type==='tracks'){
       h+='<div class="cell">'+ses(p.ent,'ent')+'</div><div class="cell">'+ses(p.smb,'')+'</div>';
     }else{

@@ -557,6 +557,12 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 }
 @media (max-width:560px){.slots.s4 .stile:nth-child(-n+2){grid-column:1 / -1;min-height:100px}.slots.s4 .stile{padding:18px 14px}}
 
+/* 企画案（調整中）: テーマ欄の対談企画 */
+.plan .chip-p.st{margin:0 8px 0 0;color:#fff}
+.plan .pl-t{display:block;margin-top:6px;font-size:14px;line-height:1.6;color:#fff}
+.plan .pl-t a{border-bottom:1px solid rgba(255,255,255,.55)}
+.plan .pl-s{display:block;margin-top:6px;font-size:12.5px;line-height:1.8;color:#DCE1FF}
+
 </style>
 </head>
 <body>
@@ -649,7 +655,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
       <article class="theme">
         <div class="th-h"><span class="mono">Talent &amp; Organization</span><h3 class="jp">AI人材育成・組織変革</h3></div>
         <p class="th-p">全社でAI人材をどう育て、組織をどう変えるか。大企業の全社育成から、成長企業の現場育成までを取り上げます。</p>
-        <div class="th-s"><span class="mono">関連セッション</span><ul data-ses="e1,e2,s1,s3"></ul><p class="plan"><span class="mono">企画案</span>全社AI人材育成と制度設計・運用。学習・スキル評価・現場実践の接続（Enterprise向け・登壇者未定）</p></div>
+        <div class="th-s"><span class="mono">関連セッション</span><ul data-ses="e1,e2,s1,s3"></ul><p class="plan"><span class="mono">企画案</span><em class="chip-p st">調整中</em><b class="pl-t"><a href="#jtest" data-go="jtest">AI人材の実務力をどう見極めるか｜生成AIのスキル評価を育成・配置につなげる</a></b><span class="pl-s">生成AIを使う人が増えるなか、企業は「誰に、どんな仕事を任せられるか」をどう見極めるのか。技術の転換期に人材を見てきた経営者の経験を手がかりに、業務に近い課題や成果物からAI活用力を測り、その結果を育成・配置にどう活かすかを対談で掘り下げます。</span></p></div>
       </article>
       <article class="theme">
         <div class="th-h"><span class="mono">Industry Implementation</span><h3 class="jp">産業・事業への実装</h3></div>
@@ -657,13 +663,13 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
         <div class="th-s"><span class="mono">関連セッション</span><ul data-ses="closing"></ul></div>
       </article>
     </div>
-    <p class="plan-note">「企画案」は、現在検討中のテーマです。登壇者・内容・時間枠は決まっておらず、下記のプログラムには含まれていません。</p>
+    <p class="plan-note">「企画案」「調整中」は、現在検討中の内容です。登壇者・時間枠は決まっておらず、プログラムでは時刻を入れずに掲載しています。</p>
     <div class="tracks">
       <div class="track e">
         <div class="disp">ENTERPRISE</div><p class="tk-jp">大企業向けトラック</p>
         <p class="for">全社でのAI活用を担う方へ。意思決定、全社AI人材育成・組織変革、産業・現場への実装。</p>
         <ul data-track="ent"></ul>
-        <p class="plan"><span class="mono">企画案</span>全社AI人材育成・組織変革（日時・登壇者未定）</p>
+        <p class="plan"><span class="mono">企画案</span>全社AI人材育成・組織変革（時間枠・登壇者調整中）</p>
       </div>
       <div class="track">
         <div class="disp">GROWTH</div><p class="tk-jp">成長企業向けトラック</p>
@@ -885,6 +891,8 @@ window.PROGRAM = [
   { t:'17:20', e:'17:30', type:'break', title:'休憩・転換' },
   /* 基調講演＆クロージング（30分）。総括・今後のご案内を含む。タイトル・登壇者表記は調整中 */
   { t:'17:30', e:'18:00', id:'finale', tag:'CLOSING SESSION', title:'基調講演＆クロージング（題目調整中）', who:['ozawa'], slotStatus:'調整中', note:'総括・今後のご案内を含みます。検定のご案内は、5分案です（実施は確認待ち）。' },
+  /* 対談企画（検定のみに絞る）。時間枠は未確定のため、時刻を入れず末尾に「時間枠調整中」で掲載。氏名は掲載許諾・肩書・解禁日の確認後に追加（id: jtest） */
+  { t:'時間枠調整中', e:'', type:'pending', id:'jtest', tag:'TALK SESSION', title:'AI人材の実務力をどう見極めるか｜生成AIのスキル評価を育成・配置につなげる', who:['tbd:対談形式。理事とDMM.comの登壇者'], slotStatus:'調整中', note:'生成AIを使う人が増えるなか、企業は「誰に、どんな仕事を任せられるか」をどう見極めるのか。技術の転換期に人材を見てきた経営者の経験を手がかりに、業務に近い課題や成果物からAI活用力を測り、その結果を育成・配置にどう活かすかを対談で掘り下げます。' },
   /* 交流会: 抽選（申込フォームの参加希望から抽選）。18:00ごろを目安、途中合流可。時刻・会場・受付は当選者へ個別案内（ページには載せない） */
   { t:'18:00ごろ', e:'', type:'party', id:'party', tag:'NETWORKING PARTY', title:'交流会（抽選）', who:[], note:'本編終了後に実施予定。お申し込みフォームで参加を希望された方の中から、抽選でご案内します。18:00ごろを目安に、途中からの合流も可能です。当選の方へ、開始・終了時刻、会場、受付方法を個別にご案内します。' }
 ];
@@ -1050,7 +1058,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
     if(p.type==='break'){
       h+='<div class="row"><div class="tm b">'+p.t+'</div><div class="brk mono"><span>'+p.title+'　'+p.t+'–'+p.e+'</span>'+dur(p)+'</div></div>';return;
     }
-    h+='<div class="row"><div class="tm">'+p.t+'<span>'+p.e+'</span>'+dur(p)+'</div>';
+    h+='<div class="row"><div class="tm">'+p.t+(p.e?'<span>'+p.e+'</span>':'')+dur(p)+'</div>';
     if(p.type==='tracks'){
       h+='<div class="cell">'+ses(p.ent,'ent')+'</div><div class="cell">'+ses(p.smb,'')+'</div>';
     }else{

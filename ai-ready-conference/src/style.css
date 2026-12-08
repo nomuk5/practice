@@ -545,3 +545,9 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
   .brk .dur{margin-left:auto}
 }
 @media (max-width:560px){.slots.s4 .stile:nth-child(-n+2){grid-column:1 / -1;min-height:100px}.slots.s4 .stile{padding:18px 14px}}
+
+/* 企画案（調整中）: テーマ欄の対談企画 */
+.plan .chip-p.st{margin:0 8px 0 0;color:#fff}
+.plan .pl-t{display:block;margin-top:6px;font-size:14px;line-height:1.6;color:#fff}
+.plan .pl-t a{border-bottom:1px solid rgba(255,255,255,.55)}
+.plan .pl-s{display:block;margin-top:6px;font-size:12.5px;line-height:1.8;color:#DCE1FF}
