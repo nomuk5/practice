@@ -563,6 +563,32 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .plan .pl-t a{border-bottom:1px solid rgba(255,255,255,.55)}
 .plan .pl-s{display:block;margin-top:6px;font-size:12.5px;line-height:1.8;color:#DCE1FF}
 
+/* form: 規約・同意・注意事項・お問い合わせ */
+.legal{padding:16px 18px;border:1px solid var(--line);background:#F6F7FB}
+.legal h4,.notes h4{margin:0;font-size:13.5px;font-weight:900;line-height:1.6}
+.legal-lead{margin:2px 0 8px;font-size:12.5px;color:var(--muted)}
+.docs{list-style:none;margin:0;padding:0}
+.docs li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.doc{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.6}
+.doc b{font-weight:700;color:var(--cobalt);border-bottom:1px solid currentColor;align-self:flex-start}
+.doc small{font-size:12px;color:var(--muted)}
+.docs .chip-p,.legal h4 .chip-p,.notes h4 .chip-p,.third-opt .chip-p{flex:none;margin-left:8px;color:var(--muted);white-space:nowrap}
+.agree .rq{font-style:normal;margin-left:6px;font-size:11px;font-weight:700;color:var(--cobalt)}
+.agree.third-opt{padding:12px 16px;border:1px dashed #BFC3D4}
+.agree.third-opt span{display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.agree.third-opt small{font-size:12px;color:var(--muted);line-height:1.7}
+.agree.third-opt b i.o{font-style:normal;margin-left:6px;font-size:11px;color:var(--muted)}
+.notes{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.notes ul{margin:8px 0 0;padding-left:1.2em;font-size:12.5px;line-height:1.8;color:#2B2F40}
+.notes .contact{margin:14px 0 0;padding:12px 14px;background:#F6F7FB;font-size:12.5px;line-height:1.8}
+.notes .contact b{display:block;font-size:12.5px}
+.notes .contact span{display:block;color:var(--muted)}
+.ft-legal{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px}
+.ft-legal a{color:var(--muted-on-ink);border-bottom:1px solid transparent}
+.ft-legal a:hover{color:#fff;border-bottom-color:currentColor}
+.ft-legal + .ft-bot{margin-top:18px}
+.legal{grid-column:1 / -1}
+
 </style>
 </head>
 <body>
@@ -762,6 +788,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
         <li><span class="mono">Fee</span>オンライン視聴は無料</li>
         <li><span class="mono">On-site</span>現地観覧は招待制（対象者へ個別案内）</li>
         <li><span class="mono">Party</span>交流会は抽選（フォームで参加希望をチェック）</li>
+        <li><span class="mono">Contact</span>一般社団法人 生成AI活用能力認定協会 運営事務局（連絡先は設定予定）</li>
       </ul>
     </div>
     <form class="form" id="form" novalidate>
@@ -781,9 +808,32 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
           <select id="f-rl"><option>経営・事業責任者</option><option>AI・DX推進</option><option>人事・人材開発</option><option>情報システム</option><option>その他</option></select></div>
         <div class="f full"><label for="f-ref">ご紹介者のお名前など<i class="o">任意</i></label><input type="text" id="f-ref" placeholder="ご紹介いただいた方のお名前・所属など"></div>
         <label class="agree full f party-opt" style="flex-direction:row"><input type="checkbox" id="f-pt"><span><b>交流会（抽選）への参加を希望する</b><small>本編終了後に実施予定です。希望された方の中から抽選のうえ、当選の方へ個別にご案内します。</small></span></label>
-        <label class="agree full f" style="flex-direction:row"><input type="checkbox" id="f-ag" required><span>個人情報の取り扱いに同意します。（プライバシーポリシーへのリンクが入ります）</span></label>
+        <div class="legal full" id="legalDocs">
+          <h4>規約・個人情報の取り扱い<em class="chip-p">文面・URLは確定後に設定</em></h4>
+          <p class="legal-lead">お申し込み前に、次の内容をご確認ください。</p>
+          <ul class="docs">
+            <li><span class="doc"><b>オンラインイベント参加規約</b><small>参加条件、禁止事項（録画・録音・転載など）、免責</small></span><em class="chip-p">準備中</em></li>
+            <li><span class="doc"><b>個人情報保護方針（一般社団法人 生成AI活用能力認定協会）</b><small>取得する情報、利用目的、保管、委託先、第三者提供</small></span><em class="chip-p">準備中</em></li>
+            <li><span class="doc"><b>個人情報の開示・訂正・利用停止のお問い合わせ</b><small>登録内容の修正、利用停止、削除の受付窓口</small></span><em class="chip-p">準備中</em></li>
+            <li><span class="doc"><b>Eventory 利用規約・プライバシーポリシー</b><small>申込を受け付ける外部サービス（Eventory）の規約</small></span><em class="chip-p">外部サイト</em></li>
+          </ul>
+        </div>
+        <label class="agree full f" style="flex-direction:row"><input type="checkbox" id="f-ag" required><span>上記の参加規約・個人情報保護方針に同意します。<i class="rq">必須</i></span></label>
+        <label class="agree full f third-opt" style="flex-direction:row"><input type="checkbox" id="f-sp"><span><b>協賛・共催・登壇企業への情報提供に同意する<i class="o">任意</i><em class="chip-p">検討中</em></b><small>提供する場合の提供先、項目、目的は、確定後にここへ記載します。同意されない場合も、参加には影響しません。</small></span></label>
       </div>
       <button class="btn b" type="submit">無料でオンライン視聴に申し込む <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+      <div class="notes">
+        <h4>注意事項（案）<em class="chip-p">文面は確定後に差し替え</em></h4>
+        <ul>
+          <li>視聴方法は、登録いただいたメールアドレスへご案内します。お間違いのないよう、ご入力ください。</li>
+          <li>本イベントは、企業・団体で、AI活用や人材育成に関わる方向けです。対象外と判断した場合は、お断りすることがあります。</li>
+          <li>現地観覧は招待制、交流会は抽選です。対象・当選の方へ、個別にご連絡します。</li>
+          <li>録画・録音・画面の撮影、配信内容の転載は、ご遠慮ください。</li>
+          <li>アーカイブ配信の有無は、確定後にご案内します。</li>
+          <li>プログラム、登壇者、時間は、予告なく変更することがあります。</li>
+        </ul>
+        <p class="contact"><b>お問い合わせ</b>一般社団法人 生成AI活用能力認定協会 運営事務局<span>メール・電話・受付時間：設定予定</span></p>
+      </div>
       <p class="done" id="done" role="status">サンプルサイトのため、送信は行われていません。実運用では、ここで申込完了ページへ遷移します。</p>
     </form>
   </div>
@@ -796,9 +846,10 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
   <div class="wrap">
     <div class="ft-top">
       <div class="disp">生成AI<br>READY<br>CONFERENCE<br>2027</div>
-      <div class="ft-info"><b>主催　一般社団法人 生成AI活用能力認定協会</b>2027年2月3日（水）オンライン配信＋一部現地開催（現地観覧は招待制）</div>
+      <div class="ft-info"><b>主催　一般社団法人 生成AI活用能力認定協会</b>所在地・連絡先：設定予定<br>2027年2月3日（水）オンライン配信＋一部現地開催（現地観覧は招待制）</div>
     </div>
-    <div class="ft-bot mono"><span>© 2027 一般社団法人 生成AI活用能力認定協会</span><span>Privacy Policy　/　Sample design</span></div>
+    <nav class="ft-legal" aria-label="規約・方針"><a href="#legalDocs">参加規約</a><a href="#legalDocs">個人情報保護方針</a><a href="#legalDocs">個人情報の開示・訂正・利用停止</a><a href="#register">お問い合わせ</a></nav>
+    <div class="ft-bot mono"><span>© 2027 一般社団法人 生成AI活用能力認定協会</span><span>Sample design</span></div>
   </div>
 </footer>
 

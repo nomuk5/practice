@@ -561,6 +561,32 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .plan .pl-t a{border-bottom:1px solid rgba(255,255,255,.55)}
 .plan .pl-s{display:block;margin-top:6px;font-size:12.5px;line-height:1.8;color:#DCE1FF}
 
+/* form: 規約・同意・注意事項・お問い合わせ */
+.legal{padding:16px 18px;border:1px solid var(--line);background:#F6F7FB}
+.legal h4,.notes h4{margin:0;font-size:13.5px;font-weight:900;line-height:1.6}
+.legal-lead{margin:2px 0 8px;font-size:12.5px;color:var(--muted)}
+.docs{list-style:none;margin:0;padding:0}
+.docs li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.doc{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13.5px;line-height:1.6}
+.doc b{font-weight:700;color:var(--cobalt);border-bottom:1px solid currentColor;align-self:flex-start}
+.doc small{font-size:12px;color:var(--muted)}
+.docs .chip-p,.legal h4 .chip-p,.notes h4 .chip-p,.third-opt .chip-p{flex:none;margin-left:8px;color:var(--muted);white-space:nowrap}
+.agree .rq{font-style:normal;margin-left:6px;font-size:11px;font-weight:700;color:var(--cobalt)}
+.agree.third-opt{padding:12px 16px;border:1px dashed #BFC3D4}
+.agree.third-opt span{display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.agree.third-opt small{font-size:12px;color:var(--muted);line-height:1.7}
+.agree.third-opt b i.o{font-style:normal;margin-left:6px;font-size:11px;color:var(--muted)}
+.notes{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.notes ul{margin:8px 0 0;padding-left:1.2em;font-size:12.5px;line-height:1.8;color:#2B2F40}
+.notes .contact{margin:14px 0 0;padding:12px 14px;background:#F6F7FB;font-size:12.5px;line-height:1.8}
+.notes .contact b{display:block;font-size:12.5px}
+.notes .contact span{display:block;color:var(--muted)}
+.ft-legal{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px}
+.ft-legal a{color:var(--muted-on-ink);border-bottom:1px solid transparent}
+.ft-legal a:hover{color:#fff;border-bottom-color:currentColor}
+.ft-legal + .ft-bot{margin-top:18px}
+.legal{grid-column:1 / -1}
+
 /* 商談用ページ（住友商事様向け）。一般公開サイトのナビ・ビルド成果物には含めない */
 .pv-hero{background:var(--cobalt);color:#fff;padding:clamp(40px,6vw,88px) 0 clamp(36px,5vw,72px);position:relative;overflow:hidden}
 .pv-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
