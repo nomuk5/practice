@@ -43,12 +43,35 @@ function badge(s){return '<span class="badge mono">'+stLabel(s)+'</span>'}
 /* 人物が決まっていない枠のみ「登壇者調整中」とする（人物には使わない） */
 function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
 
-/* ---------- hero featured speakers ---------- */
+/* ---------- key visual: 主な登壇予定者（既存の写真・所属・氏名データを再利用。生成画像は使わない） ---------- */
 (function(){
-  /* 並びは SPEAKERS の順（社格・知名度順）。先頭4名を表示し、状況は各カードのバッジで明示する */
-  $('#heroSp').innerHTML=SP.slice(0,4).map(function(s){var id=s.id;
-    return '<article class="hsp" tabindex="0" role="button" data-open="'+id+'" aria-label="'+s.name+' のプロフィールを開く"><div class="hp ph'+(s.photo?' real':'')+'">'+photoHTML(s)+'</div><div class="hx">'+badge(s)+'<span class="org">'+s.org+'</span><b class="nm jp">'+s.name+'</b><span class="rl">'+(s.role||'&nbsp;')+'</span></div></article>';
-  }).join('');
+  var host=$('#kvxG'); if(!host)return;
+  var ORDER=['narita','oda','ueno','ono','koshikawa','ogata'];   /* 左→右、上段→下段 */
+  var list=ORDER.map(function(id){return byId[id]}).filter(function(s){return s&&s.photo&&s.name&&s.org});
+  /* 所属は意味の切れ目だけで折り返す（略称・ロゴへの置換はしない） */
+  function orgHTML(o){return o.replace(/(ホールディングス|エージェント)$/,'<wbr>$1').replace(/ /g,'<wbr> ')}
+  function render(items,textOnly){
+    var n=textOnly?0:items.length;
+    host.className='kvx-g'+(n>=6?' n6':n>=4?' n4':' ntx');
+    host.innerHTML=items.map(function(s,i){
+      var cap='<span class="kvx-cap"><span class="kvx-org">'+orgHTML(s.org)+'</span><b class="kvx-nm">'+s.name+'</b></span>';
+      if(n<4)return '<div class="kvx-f" role="button" tabindex="0" data-kv="'+s.id+'" aria-label="'+s.org+' '+s.name+' のプロフィールを開く">'+cap+'</div>';
+      return '<div class="kvx-f'+(i>=4?' kvx-more':'')+'" role="button" tabindex="0" data-id="'+s.id+'" data-kv="'+s.id+'" aria-label="'+s.org+' '+s.name+' のプロフィールを開く"><span class="kvx-ph"><img src="'+s.photo+'" alt="" decoding="async"></span>'+cap+'</div>';
+    }).join('');
+  }
+  render(list);
+  /* 画像が読めない人物は枠から外し、残りが4名以上なら4名（2×2）、未満なら所属名の文字組みに切り替える */
+  var ok=[],left=list.length;
+  list.forEach(function(s){var im=new Image();
+    im.onload=im.onerror=function(){ if(im.naturalWidth>0)ok.push(s.id); if(--left===0&&ok.length<list.length){
+      var keep=list.filter(function(x){return ok.indexOf(x.id)>=0});
+      if(keep.length>=4)keep=keep.slice(0,4);
+      else keep=null;   /* 4名未満: 登録済みの所属名・氏名を文字だけで表示 */
+      render(keep||list,!keep); } };
+    im.src=s.photo; });
+  function act(el){ if(el&&window.__spOpen)window.__spOpen(el.getAttribute('data-kv')); }
+  host.addEventListener('click',function(e){act(e.target.closest('[data-kv]'))});
+  host.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){var t=e.target.closest('[data-kv]'); if(t){e.preventDefault();act(t)}} });
 })();
 
 /* ---------- speakers ---------- */
@@ -179,6 +202,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
   });
   $$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){open(b.getAttribute('data-open'))});
     b.addEventListener('keydown',function(e){ if(b.tagName!=='BUTTON'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(b.getAttribute('data-open'))} }); });
+  window.__spOpen=open;
   $('.dlg-x',dlg).addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){ if(e.target===dlg)dlg.close(); });
 })();
@@ -206,40 +230,4 @@ $('#form').addEventListener('submit',function(e){
   var d=$('#done'); d.classList.add('show'); d.textContent=ok?('サンプルサイトのため、送信は行われていません。実運用では、ここで申込完了ページへ遷移します。'+($('#f-pt')&&$('#f-pt').checked?'（交流会の抽選への参加希望が、あわせて受け付けられます。）':'')):'必須項目をご入力ください。';
 });
 
-/* ---------- key visual: readiness bars ---------- */
-(function(){
-  var cv=$('#kv'); if(!cv)return; var ctx=cv.getContext('2d');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W,H,dpr,N,mx=-1,t0=performance.now(),raf;
-  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);N=W<640?44:W<1100?84:128}
-  function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
-  function draw(now){
-    var t=(now-t0), intro=reduce?1:null;
-    ctx.clearRect(0,0,W,H);
-    var step=W/N, bw=Math.max(1.5,step*.46);
-    for(var i=0;i<N;i++){
-      var x=(i+.5)/N, p=Math.pow(x,1.55);
-      var wave=.5+.5*Math.sin(x*11-(reduce?0:t*.00045)+Math.sin(x*3.1)*1.6);
-      var ripple=mx>=0?Math.exp(-Math.pow((x-mx)*9,2))*.14:0;
-      var lvl=.07+.86*p*(.62+.38*wave)+ripple*p;
-      var k=intro===null?ease((t-i*9)/1100):1;
-      var h=H*lvl*k;
-      var a=.16+.84*Math.pow(x,1.35);
-      var cx=i*step+(step-bw)/2;
-      var lit=i>=N-2;
-      ctx.fillStyle=lit?'#fff':'rgba(255,255,255,'+a.toFixed(3)+')';
-      ctx.fillRect(cx,H-h,bw,h);
-      ctx.fillStyle='rgba(255,255,255,'+Math.min(1,a+.2).toFixed(3)+')';
-      ctx.fillRect(cx,H-h,bw,Math.max(2,bw*.5));
-    }
-    if(!reduce)raf=requestAnimationFrame(draw);
-  }
-  size(); draw(performance.now());
-  window.addEventListener('resize',function(){size();if(reduce)draw(0)});
-  if(!reduce){
-    cv.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width});
-    cv.parentNode.addEventListener('pointerleave',function(){mx=-1});
-    document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(draw)});
-  }
-})();
 })();

@@ -85,20 +85,6 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 
 /* hero */
 .hero{position:relative;margin-top:-64px;padding-top:64px;background:var(--cobalt);color:#fff;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 85% 110%,rgba(255,255,255,.14),transparent 55%),radial-gradient(60% 60% at 0% 0%,rgba(8,16,120,.55),transparent 70%);pointer-events:none}
-.hero-in{position:relative;z-index:2;padding-top:clamp(36px,6vw,84px)}
-.eyebrow{display:flex;flex-wrap:wrap;gap:6px 22px;color:#C8D0FF}
-.eyebrow span+span::before{content:"/";margin-right:22px;opacity:.5}
-.h-title{margin-top:clamp(22px,3.4vw,44px);font-size:clamp(52px,12.4vw,208px);white-space:nowrap}
-.h-title small{display:block;font-size:.36em;letter-spacing:-.02em;margin-top:.14em;line-height:1;color:#fff}
-.h-title small em{font-style:normal;color:#9FB0FF}
-.h-lead{font-size:clamp(26px,3.3vw,46px);font-weight:900;line-height:1.38;font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase}
-.h-sub{margin-top:18px;max-width:34em;color:#DCE1FF;font-size:15px;line-height:1.9}
-.h-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
-.kv{position:relative;z-index:1;height:clamp(170px,22vw,300px);margin-top:clamp(28px,4vw,56px)}
-.kv canvas{width:100%;height:100%}
-.kv .mono{position:absolute;left:var(--gutter);top:0;color:#C8D0FF;display:flex;align-items:center;gap:10px}
-.kv .mono::before{content:"";width:8px;height:8px;background:#fff;border-radius:50%}
 
 /* facts */
 
@@ -353,38 +339,6 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .badge{font-family:var(--f-body);font-size:11px;letter-spacing:.04em;text-transform:none;font-weight:700}
 .badge.exp{background:#fff;color:var(--ink);outline:1.5px dashed var(--ink);outline-offset:-3px;padding:5px 12px}
 
-/* hero (compact title + key facts + featured speakers) */
-.hero-in{padding-top:clamp(20px,2.6vw,40px)}
-.h-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);align-items:end}
-.h-title{margin-top:clamp(14px,1.8vw,24px);font-size:clamp(34px,7vw,116px)}
-.h-kicker{margin:clamp(18px,2.4vw,32px) 0 0;font-size:clamp(15px,1.4vw,19px);font-weight:700;color:#C8D0FF;letter-spacing:.06em}
-.h-lead{margin-top:4px;font-size:clamp(22px,2.6vw,38px)}
-.h-sub{margin-top:14px}
-.h-cta{margin-top:22px}
-.h-info{border-top:1.5px solid rgba(255,255,255,.6);padding-top:14px}
-.h-info .d{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:clamp(30px,3.7vw,56px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:0}
-.h-info .d span{color:#9FB0FF}
-.h-info .d small{margin-left:14px;color:#C8D0FF;letter-spacing:.1em;font-stretch:100%}
-.h-info dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:13.5px;line-height:1.65}
-.h-info dt{color:#AEB9FF;font-size:12px;padding-top:1px;white-space:nowrap}
-.h-info dd{margin:0;font-weight:500}
-.h-sp{margin-top:clamp(22px,2.4vw,34px);padding-top:14px;border-top:1px solid rgba(255,255,255,.3)}
-.h-sp-h{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;align-items:baseline}
-.h-sp-h .mono{margin:0;color:#C8D0FF}
-.h-leg i{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
-.h-leg .k1{background:#fff}.h-leg .k2{border:1.5px dashed #fff}
-.h-sp-g{margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.hsp{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer;transition:background .2s}
-.hsp:hover{background:rgba(255,255,255,.2)}
-.hsp:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.hp{aspect-ratio:4/5;width:100%}
-.hx{display:flex;flex-direction:column;gap:2px;min-width:0}
-.hx .badge{position:static;align-self:flex-start;margin-bottom:4px;background:#fff;color:var(--cobalt);font-size:10.5px;padding:2px 8px}
-.hx .badge.exp{background:transparent;color:#fff;outline:1px dashed rgba(255,255,255,.8);outline-offset:-1px}
-.hx .org{font-size:11.5px;color:#C8D0FF;font-weight:500;line-height:1.4}
-.hx .nm{font-size:clamp(16px,1.4vw,19px);font-weight:900;line-height:1.35;font-feature-settings:"palt"}
-.hx .rl{font-size:11px;color:#DCE1FF;line-height:1.5}
-.kv{height:clamp(64px,7.5vw,110px);margin-top:clamp(24px,3vw,40px)}
 
 /* overview */
 .about-p{margin:22px 0 0;max-width:46em;color:#2B2F40}
@@ -455,18 +409,12 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .ot>span:last-child{font-size:13px;color:#2B2F40}
 
 @media (max-width:900px){
-  .h-grid{grid-template-columns:1fr}
-  .h-sp-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ov>div{grid-template-columns:1fr;gap:4px}
   .theme{grid-template-columns:1fr}
   .org-own{grid-template-columns:1fr}
   .ogg{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
-  .hsp{display:block;padding:8px}
-  .hp{margin-bottom:8px;aspect-ratio:1/1}
-  .hp img{object-position:50% 12%}
-  .h-info dl{grid-template-columns:auto 1fr}
   .th-s li a{flex-direction:column;gap:0}
   .ot{padding:14px}
 }
@@ -486,9 +434,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .phy-ses .mono{display:block;color:var(--cobalt);font-size:11px}
 
 /* rename: 生成AI READY — title tuned for the wider CJK prefix */
-.h-title{font-size:clamp(26px,6vw,100px)}
 .org-own>.own-main{grid-column:1 / -1}
-@media (max-width:560px){.h-title{font-size:46px;white-space:normal;line-height:.96}}
 
 /* sponsors & open slots ("Coming soon") */
 .sp-tier{margin:clamp(28px,4vw,44px) 0 12px;color:#9FB0FF;display:flex;align-items:center;gap:12px}
@@ -589,6 +535,97 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .ft-legal + .ft-bot{margin-top:18px}
 .legal{grid-column:1 / -1}
 
+/* ===== key visual (kvx): 主な登壇予定者の集合写真 + 問い ===== */
+.kvx{--r:.215;--ar:.75;--eye:.38}
+.kvx-in{position:relative;z-index:2;padding-top:clamp(30px,3.6vw,56px);padding-bottom:clamp(44px,4.8vw,76px)}
+.kvx-grid{display:grid;grid-template-columns:51% 46%;justify-content:space-between;align-items:center}
+.kvx-txt{min-width:0}
+.kvx-name{margin:0 0 clamp(18px,1.9vw,28px);font-family:var(--f-display);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.02em;line-height:1.2}
+.kvx-h{margin:0;font-weight:900;font-size:clamp(30px,3.6vw,52px);line-height:1.22;letter-spacing:-.01em;font-feature-settings:"palt"}
+.kvx-l{display:block;white-space:nowrap}
+.kvx-h em{font-style:normal;font-size:1.045em;letter-spacing:-.02em}
+.kvx-lead{margin:clamp(20px,2.2vw,32px) 0 0;font-size:clamp(16px,1.25vw,18px);line-height:1.7;color:#E6EAFF;font-weight:500}
+.kvx-date{margin:clamp(24px,2.6vw,38px) 0 0;padding-top:clamp(18px,1.8vw,26px);border-top:1px solid rgba(255,255,255,.38);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 1.1em;font-size:clamp(26px,2.3vw,33px);line-height:1.2}
+.kvx-d{font-family:var(--f-display);font-stretch:125%;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kvx-d span{font-family:var(--f-body);font-stretch:100%;font-weight:700;font-size:.78em;letter-spacing:0;margin-left:.15em}
+.kvx-free{font-weight:900;font-feature-settings:"palt";letter-spacing:.01em}
+.kvx-cta{margin-top:clamp(22px,2.2vw,32px);display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px}
+.kvx-btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;height:56px;padding:0 28px;background:#fff;color:var(--cobalt);border-radius:2px;font-weight:700;font-size:16px;letter-spacing:.02em;white-space:nowrap;transition:background .2s,color .2s}
+.kvx-btn svg{width:16px;height:16px;flex:none;transition:transform .2s}
+.kvx-btn:hover{background:var(--ink);color:#fff}
+.kvx-btn:hover svg{transform:translateX(4px)}
+.kvx-sub{color:#fff;font-weight:500;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.65);text-underline-offset:6px}
+.kvx-sub:hover{text-decoration-color:#fff}
+.kvx-ppl{min-width:0}
+.kvx-pt{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.1em;color:#DCE1FF;line-height:1.4}
+.kvx-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.kvx-f{display:block;min-width:0;color:#fff;cursor:pointer;padding-bottom:clamp(14px,1.4vw,20px);--iod:.15;--ex:.5;--ey:.3}
+.kvx-f:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kvx-ph{display:block;position:relative;aspect-ratio:var(--ar);overflow:hidden;background:#1627C8}
+.kvx-f{--K:max(1,calc(1 / (1.25 * var(--ar))),calc(var(--r) / var(--iod) * var(--s,1)))}
+.kvx-ph img{position:absolute;display:block;max-width:none;height:auto;
+  width:calc(var(--K) * 100%);
+  left:max(calc(100% - var(--K) * 100%),min(0%,calc(50% - var(--ex) * var(--K) * 100%)));
+  top:max(calc(100% - var(--K) * 1.25 * var(--ar) * 100%),min(0%,calc(var(--eye) * 100% - var(--ey) * var(--K) * 1.25 * var(--ar) * 100%)))}
+.kvx-f[data-id=narita]{--ex:.469;--ey:.2325;--iod:.111;--eye:.41}
+.kvx-f[data-id=oda]{--ex:.445;--ey:.3475;--iod:.13}
+.kvx-f[data-id=ueno]{--ex:.503;--ey:.256;--iod:.161;--s:1.14}
+.kvx-f[data-id=ono]{--ex:.722;--ey:.375;--iod:.203}
+.kvx-f[data-id=koshikawa]{--ex:.558;--ey:.4325;--iod:.205;--s:1.06;--eye:.35}
+.kvx-f[data-id=ogata]{--ex:.447;--ey:.415;--iod:.209;--s:1.04;--eye:.36}
+.kvx-cap{display:block;padding:10px 10px 0 0}
+.kvx-org{display:block;font-size:clamp(13px,1vw,15px);line-height:1.4;color:#DCE1FF;font-weight:500;word-break:keep-all;overflow-wrap:normal}
+.kvx-nm{display:block;margin-top:3px;font-size:clamp(17px,1.4vw,20px);line-height:1.3;font-weight:900;font-feature-settings:"palt";white-space:nowrap}
+.kvx-f:hover .kvx-nm{text-decoration:underline;text-underline-offset:4px}
+/* 4名のみ（画像が揃わない場合）／文字組み */
+.kvx-g.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kvx-g.n4 .kvx-f{--ar:.9}
+.kvx-g.ntx{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.kvx-g.ntx .kvx-f{padding:14px 0 12px;border-top:1px solid rgba(255,255,255,.4)}
+.kvx-g.ntx .kvx-org{font-size:clamp(18px,1.8vw,26px);font-weight:900;color:#fff}
+.kvx-g.ntx .kvx-cap{padding:0}
+@media (min-width:1024px) and (max-height:800px){.kvx{--ar:.88}}
+@media (min-width:1280px){.kvx-org{min-height:0}}
+@media (min-width:1024px) and (max-width:1279px){.kvx-org{min-height:2.8em}.kvx-g.ntx .kvx-org{min-height:0}}
+@media (max-width:1023px){
+  .kvx-name{display:none}
+  .kvx-grid{grid-template-columns:1fr;row-gap:clamp(30px,4.4vw,44px)}
+  .kvx-h{font-size:clamp(34px,5.4vw,46px)}
+  .kvx-g.n6{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kvx-f.kvx-more{display:none}
+}
+@media (max-width:767px){
+  .kvx{--r:.15;--ar:1.25;--eye:.42}
+  .kvx-in{padding-left:19px;padding-right:19px;padding-top:22px;padding-bottom:34px}
+  .hd .wrap{padding-left:19px;padding-right:19px}
+  .kvx-grid{display:flex;flex-direction:column;row-gap:0;align-items:stretch}
+  .kvx-txt{display:contents}
+  .kvx-h{order:1;font-size:min(7.4vw,31px)}
+  .kvx-date{order:2;margin-top:16px;padding-top:0;border-top:0;font-size:min(7vw,28px);gap:2px .8em}
+  .kvx-free{font-size:.78em}
+  .kvx-ppl{order:3;margin-top:20px}
+  .kvx-pt{font-size:12px;margin-bottom:10px}
+  .kvx-cta{order:4;margin-top:6px;flex-direction:column;align-items:stretch;gap:16px}
+  .kvx-btn{height:56px;padding:0 18px;font-size:15px;width:100%}
+  .kvx-sub{align-self:center;font-size:14px}
+  .kvx-lead{order:5;margin-top:22px;font-size:15px;line-height:1.75}
+  .kvx-g{gap:3px}
+  .kvx-g.n6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kvx-f{padding-bottom:14px}
+  .kvx-org{font-size:12px;min-height:0}
+  .kvx-nm{font-size:16px}
+  .kvx-g.n4 .kvx-f{--ar:1.25}
+}
+@media (max-width:767px) and (max-height:720px){
+  .kvx-cta{order:3;margin-top:20px}
+  .kvx-ppl{order:4;margin-top:26px}
+}
+@media (max-width:364px){.kvx-org{min-height:2.8em}}
+@media (max-width:340px){
+  .kvx-in,.hd .wrap{padding-left:14px;padding-right:14px}
+  .kvx-btn{font-size:14px;padding:0 12px;gap:10px}
+}
+
 </style>
 </head>
 <body>
@@ -610,36 +647,25 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 </div>
 
 <main id="top">
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="h-grid">
-      <div class="h-main">
-        <p class="eyebrow mono"><span>Enterprise AI Conference</span><span>Online + On-site</span><span>2 Tracks</span></p>
-        <h1 class="h-title disp" aria-label="生成AI Ready Conference 2027">生成AI READY<small>CONFERENCE <em>2027</em></small></h1>
-        <p class="h-kicker">導入の、その先へ。</p>
-        <p class="h-lead">AIを経営成果につなぐ、<br>組織と人材の意思決定。</p>
-        <p class="h-sub">全社AI活用、組織変革、人材育成、産業への実装。企業の変革を担う実践者が、取り組みと意思決定を語るカンファレンス。</p>
-        <div class="h-cta">
-          <a class="btn w" href="#register">無料でオンライン視聴に申し込む <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-          <a class="btn o" href="#program">プログラムを見る</a>
+<section class="hero kvx" aria-label="生成AI READY CONFERENCE 2027">
+  <div class="wrap kvx-in">
+    <div class="kvx-grid">
+      <div class="kvx-txt">
+        <p class="kvx-name">生成AI READY CONFERENCE 2027</p>
+        <h1 class="kvx-h"><span class="kvx-l">生成AIへの投資は、</span><span class="kvx-l"><em>成果</em>につながっているか。</span></h1>
+        <p class="kvx-lead">どの業務に投資し、誰を育て、何を任せるか。<br>先進企業の実践から、AI活用の判断軸を学ぶ。</p>
+        <p class="kvx-date"><b class="kvx-d">2027.02.03<span>（水）</span></b><span class="kvx-free">オンライン視聴無料</span></p>
+        <div class="kvx-cta">
+          <a class="kvx-btn" href="#register">無料でオンライン視聴に申し込む<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5"/></svg></a>
+          <a class="kvx-sub" href="#program">プログラムを見る</a>
         </div>
       </div>
-      <aside class="h-info" aria-label="開催情報">
-        <div class="d">2027<span>.</span>02<span>.</span>03<small class="mono">WED</small></div>
-        <dl>
-          <dt>開催</dt><dd>2027年2月3日（水）<span data-bind="timeRange">11:55 – 18:30（案）</span><br>オンライン配信＋一部現地開催</dd>
-          <dt>参加</dt><dd>オンライン視聴は無料<br>現地観覧は招待制<br>交流会は抽選</dd>
-          <dt>視聴対象</dt><dd>経営層／事業責任者／AI・DX推進／人事・人材開発</dd>
-          <dt>主催</dt><dd>一般社団法人 生成AI活用能力認定協会</dd>
-        </dl>
-      </aside>
-    </div>
-    <div class="h-sp">
-      <div class="h-sp-h"><p class="mono">Featured speakers　主な登壇者</p></div>
-      <div class="h-sp-g" id="heroSp"></div>
+      <div class="kvx-ppl" aria-labelledby="kvxPt">
+        <h2 class="kvx-pt" id="kvxPt">主な登壇予定者</h2>
+        <div class="kvx-g" id="kvxG"></div>
+      </div>
     </div>
   </div>
-  <div class="kv" aria-hidden="true"><canvas id="kv"></canvas></div>
 </section>
 
 <section class="sec" id="about">
@@ -1011,12 +1037,35 @@ function badge(s){return '<span class="badge mono">'+stLabel(s)+'</span>'}
 /* 人物が決まっていない枠のみ「登壇者調整中」とする（人物には使わない） */
 function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
 
-/* ---------- hero featured speakers ---------- */
+/* ---------- key visual: 主な登壇予定者（既存の写真・所属・氏名データを再利用。生成画像は使わない） ---------- */
 (function(){
-  /* 並びは SPEAKERS の順（社格・知名度順）。先頭4名を表示し、状況は各カードのバッジで明示する */
-  $('#heroSp').innerHTML=SP.slice(0,4).map(function(s){var id=s.id;
-    return '<article class="hsp" tabindex="0" role="button" data-open="'+id+'" aria-label="'+s.name+' のプロフィールを開く"><div class="hp ph'+(s.photo?' real':'')+'">'+photoHTML(s)+'</div><div class="hx">'+badge(s)+'<span class="org">'+s.org+'</span><b class="nm jp">'+s.name+'</b><span class="rl">'+(s.role||'&nbsp;')+'</span></div></article>';
-  }).join('');
+  var host=$('#kvxG'); if(!host)return;
+  var ORDER=['narita','oda','ueno','ono','koshikawa','ogata'];   /* 左→右、上段→下段 */
+  var list=ORDER.map(function(id){return byId[id]}).filter(function(s){return s&&s.photo&&s.name&&s.org});
+  /* 所属は意味の切れ目だけで折り返す（略称・ロゴへの置換はしない） */
+  function orgHTML(o){return o.replace(/(ホールディングス|エージェント)$/,'<wbr>$1').replace(/ /g,'<wbr> ')}
+  function render(items,textOnly){
+    var n=textOnly?0:items.length;
+    host.className='kvx-g'+(n>=6?' n6':n>=4?' n4':' ntx');
+    host.innerHTML=items.map(function(s,i){
+      var cap='<span class="kvx-cap"><span class="kvx-org">'+orgHTML(s.org)+'</span><b class="kvx-nm">'+s.name+'</b></span>';
+      if(n<4)return '<div class="kvx-f" role="button" tabindex="0" data-kv="'+s.id+'" aria-label="'+s.org+' '+s.name+' のプロフィールを開く">'+cap+'</div>';
+      return '<div class="kvx-f'+(i>=4?' kvx-more':'')+'" role="button" tabindex="0" data-id="'+s.id+'" data-kv="'+s.id+'" aria-label="'+s.org+' '+s.name+' のプロフィールを開く"><span class="kvx-ph"><img src="'+s.photo+'" alt="" decoding="async"></span>'+cap+'</div>';
+    }).join('');
+  }
+  render(list);
+  /* 画像が読めない人物は枠から外し、残りが4名以上なら4名（2×2）、未満なら所属名の文字組みに切り替える */
+  var ok=[],left=list.length;
+  list.forEach(function(s){var im=new Image();
+    im.onload=im.onerror=function(){ if(im.naturalWidth>0)ok.push(s.id); if(--left===0&&ok.length<list.length){
+      var keep=list.filter(function(x){return ok.indexOf(x.id)>=0});
+      if(keep.length>=4)keep=keep.slice(0,4);
+      else keep=null;   /* 4名未満: 登録済みの所属名・氏名を文字だけで表示 */
+      render(keep||list,!keep); } };
+    im.src=s.photo; });
+  function act(el){ if(el&&window.__spOpen)window.__spOpen(el.getAttribute('data-kv')); }
+  host.addEventListener('click',function(e){act(e.target.closest('[data-kv]'))});
+  host.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){var t=e.target.closest('[data-kv]'); if(t){e.preventDefault();act(t)}} });
 })();
 
 /* ---------- speakers ---------- */
@@ -1147,6 +1196,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
   });
   $$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){open(b.getAttribute('data-open'))});
     b.addEventListener('keydown',function(e){ if(b.tagName!=='BUTTON'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(b.getAttribute('data-open'))} }); });
+  window.__spOpen=open;
   $('.dlg-x',dlg).addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){ if(e.target===dlg)dlg.close(); });
 })();
@@ -1174,42 +1224,6 @@ $('#form').addEventListener('submit',function(e){
   var d=$('#done'); d.classList.add('show'); d.textContent=ok?('サンプルサイトのため、送信は行われていません。実運用では、ここで申込完了ページへ遷移します。'+($('#f-pt')&&$('#f-pt').checked?'（交流会の抽選への参加希望が、あわせて受け付けられます。）':'')):'必須項目をご入力ください。';
 });
 
-/* ---------- key visual: readiness bars ---------- */
-(function(){
-  var cv=$('#kv'); if(!cv)return; var ctx=cv.getContext('2d');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W,H,dpr,N,mx=-1,t0=performance.now(),raf;
-  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);N=W<640?44:W<1100?84:128}
-  function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
-  function draw(now){
-    var t=(now-t0), intro=reduce?1:null;
-    ctx.clearRect(0,0,W,H);
-    var step=W/N, bw=Math.max(1.5,step*.46);
-    for(var i=0;i<N;i++){
-      var x=(i+.5)/N, p=Math.pow(x,1.55);
-      var wave=.5+.5*Math.sin(x*11-(reduce?0:t*.00045)+Math.sin(x*3.1)*1.6);
-      var ripple=mx>=0?Math.exp(-Math.pow((x-mx)*9,2))*.14:0;
-      var lvl=.07+.86*p*(.62+.38*wave)+ripple*p;
-      var k=intro===null?ease((t-i*9)/1100):1;
-      var h=H*lvl*k;
-      var a=.16+.84*Math.pow(x,1.35);
-      var cx=i*step+(step-bw)/2;
-      var lit=i>=N-2;
-      ctx.fillStyle=lit?'#fff':'rgba(255,255,255,'+a.toFixed(3)+')';
-      ctx.fillRect(cx,H-h,bw,h);
-      ctx.fillStyle='rgba(255,255,255,'+Math.min(1,a+.2).toFixed(3)+')';
-      ctx.fillRect(cx,H-h,bw,Math.max(2,bw*.5));
-    }
-    if(!reduce)raf=requestAnimationFrame(draw);
-  }
-  size(); draw(performance.now());
-  window.addEventListener('resize',function(){size();if(reduce)draw(0)});
-  if(!reduce){
-    cv.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width});
-    cv.parentNode.addEventListener('pointerleave',function(){mx=-1});
-    document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(draw)});
-  }
-})();
 })();
 
 </script>
