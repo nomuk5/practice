@@ -1,0 +1,327 @@
+<title>KV提案 4案</title>
+<meta name="claude:search" content="生成AI READY CONFERENCE 2027のトップ（KV）について、同じコピー・同じ登壇者写真で構図だけを変えた4案を、PCとスマホの実寸で並べて比較する提案ページ。経済誌の特集扉型、全幅ポートレートウォール型、ずらしコラム型、白地×コバルト分割型。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+JP:wght@500;700;900&display=swap">
+<style>
+/* Layout concept: a review sheet. Each proposal is shown as real, container-responsive artwork (PC at page width, phone at 390px) with a short rationale beside it. */
+:root{
+  --bg:#F3F4F8; --fg:#10142A; --mut:#585E78; --line:#DADDE9; --card:#FFFFFF; --acc:#1E35F2; --accfg:#FFFFFF; --chip:#E6E9FB;
+  --f-body:"Noto Sans JP",system-ui,sans-serif; --f-disp:"Archivo","Noto Sans JP",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0E1B;--fg:#ECEEF8;--mut:#9BA2BE;--line:#242941;--card:#131830;--acc:#6F82FF;--accfg:#0B0E1B;--chip:#1B2142;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0E1B;--fg:#ECEEF8;--mut:#9BA2BE;--line:#242941;--card:#131830;--acc:#6F82FF;--accfg:#0B0E1B;--chip:#1B2142;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.75;padding-block:0 64px}
+.w{max-width:1480px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{padding-block:40px 28px;display:grid;gap:14px}
+.top h1{margin:0;font-family:var(--f-disp);font-stretch:125%;font-weight:900;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.top p{margin:0;max-width:46em;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips a{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;background:var(--chip);color:var(--fg);text-decoration:none;font-weight:700;font-size:13px;border-radius:999px}
+.chips a b{font-family:var(--f-disp);font-stretch:125%;font-weight:900;color:var(--acc)}
+.chips a:focus-visible,.fr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pat{padding-block:44px 8px;border-top:1px solid var(--line)}
+.ph1{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:6px}
+.ph1 .l{font-family:var(--f-disp);font-stretch:125%;font-weight:900;font-size:44px;line-height:1;color:var(--acc)}
+.ph1 h2{margin:0;font-size:clamp(20px,2.4vw,28px);font-weight:900;line-height:1.3}
+.rec{font-size:12px;font-weight:700;padding:3px 10px;background:var(--acc);color:var(--accfg);border-radius:999px}
+.cn{margin:0 0 18px;color:var(--mut);max-width:52em}
+.lab{margin:18px 0 8px;font:500 12px var(--f-mono);letter-spacing:.08em;color:var(--mut)}
+.row{display:grid;grid-template-columns:390px minmax(0,1fr);gap:28px 40px;align-items:start}
+.notes{display:grid;gap:14px;min-width:0;max-width:44em}
+.notes dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:6px 14px}
+.notes dt{font-weight:700;color:var(--fg)} .notes dd{margin:0;color:var(--mut)}
+@media (max-width:900px){.row{grid-template-columns:minmax(0,1fr)}.notes dl{grid-template-columns:1fr}.notes dt{margin-top:6px}}
+.cmp{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+.cmp h2{margin:0 0 14px;font-size:22px;font-weight:900}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-family:var(--f-disp);font-stretch:112%;font-weight:900;color:var(--acc);font-size:15px}
+td:first-child,th:first-child{font-weight:700;white-space:nowrap}
+.foot{margin-top:28px;color:var(--mut);font-size:13px;max-width:52em}
+.foot p{margin:0 0 6px}
+
+/* ---------- artwork (fixed brand colours; responds to its own width) ---------- */
+.fr{container-type:inline-size;container-name:kv;width:100%;max-width:1440px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.fr.sp{max-width:390px}
+.kv{--r:.19;--ar:.95;--eye:.4;font-family:"Noto Sans JP",system-ui,sans-serif;color:#fff;position:relative}
+.kv *{box-sizing:border-box}
+.kv .mh{height:64px;display:flex;align-items:center;gap:28px;padding:0 4cqw}
+.kv .lg{display:flex;align-items:baseline;gap:8px;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.kv .lg i{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;opacity:.7}
+.kv .mh nav{margin-left:auto;display:flex;gap:26px;font-size:13px;font-weight:700;white-space:nowrap}
+.kv .hb{height:40px;padding:0 18px;display:grid;place-items:center;font-size:13px;font-weight:700;background:#fff;color:#1E35F2;white-space:nowrap}
+.kv .bg{display:none;margin-left:auto;width:22px;height:14px;border-block:2px solid currentColor;position:relative}
+.kv .bg::after{content:"";position:absolute;left:0;right:0;top:50%;margin-top:-1px;height:2px;background:currentColor}
+.kv .nm{margin:0 0 clamp(18px,1.9cqw,28px);font:800 14px "Archivo",sans-serif;font-stretch:125%;letter-spacing:.02em;line-height:1.2}
+.kv .h{margin:0;font-weight:900;line-height:1.22;letter-spacing:-.01em;font-feature-settings:"palt"}
+.kv .h .l{display:block;white-space:nowrap}
+.kv .h em{font-style:normal;font-size:1.045em;letter-spacing:-.02em}
+.kv .lead{margin:clamp(20px,2.2cqw,32px) 0 0;font-size:clamp(16px,1.25cqw,18px);line-height:1.7;font-weight:500;color:#E6EAFF}
+.kv .date{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 1.1em;margin:0;line-height:1.2}
+.kv .dy{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kv .dy span{font-family:"Noto Sans JP",sans-serif;font-stretch:100%;font-weight:700;font-size:.78em;letter-spacing:0;margin-left:.15em}
+.kv .free{font-weight:900;font-feature-settings:"palt";letter-spacing:.01em}
+.kv .cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px}
+.kv .btn{display:inline-flex;align-items:center;gap:16px;height:56px;padding:0 28px;background:#fff;color:#1E35F2;border-radius:2px;font-weight:700;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.kv .btn svg{width:16px;height:16px;flex:none}
+.kv .sub{font-weight:500;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.65);text-underline-offset:6px}
+.kv .pt{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.1em;color:#DCE1FF;line-height:1.4}
+.kv .g{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* portrait crop: percent maths from measured eye position and inter-ocular distance, so one rule serves every tile shape */
+.kv .f{margin:0;min-width:0;--iod:.15;--ex:.5;--ey:.3;--K:max(1,calc(1 / (1.25 * var(--ar))),calc(var(--r) / var(--iod) * var(--s,1)))}
+.kv .ph{display:block;position:relative;aspect-ratio:var(--ar);overflow:hidden;background:#1627C8}
+.kv .ph img{position:absolute;display:block;max-width:none;height:auto;width:calc(var(--K) * 100%);
+  left:max(calc(100% - var(--K) * 100%),min(0%,calc(50% - var(--ex) * var(--K) * 100%)));
+  top:max(calc(100% - var(--K) * 1.25 * var(--ar) * 100%),min(0%,calc(var(--eye) * 100% - var(--ey) * var(--K) * 1.25 * var(--ar) * 100%)))}
+.kv .f[data-id=narita]{--ex:.469;--ey:.2325;--iod:.111;--eye:.41}
+.kv .f[data-id=oda]{--ex:.445;--ey:.3475;--iod:.13}
+.kv .f[data-id=ueno]{--ex:.503;--ey:.256;--iod:.161;--s:1.14}
+.kv .f[data-id=ono]{--ex:.722;--ey:.375;--iod:.203}
+.kv .f[data-id=koshikawa]{--ex:.558;--ey:.4325;--iod:.205;--s:1.06;--eye:.35}
+.kv .f[data-id=ogata]{--ex:.447;--ey:.415;--iod:.209;--s:1.04;--eye:.36}
+.kv figcaption{padding:10px 10px 0 0}
+.kv .o{display:block;min-height:2.8em;font-size:clamp(13px,1cqw,15px);line-height:1.4;color:#DCE1FF;font-weight:500;word-break:keep-all;overflow-wrap:normal}
+.kv .n{display:block;margin-top:3px;font-size:clamp(17px,1.4cqw,20px);line-height:1.3;font-weight:900;white-space:nowrap}
+.kv .cta2{display:none}
+
+/* ===== A  特集扉 ===== */
+.A{background:#1E35F2}
+.A .in{padding:clamp(30px,3.6cqw,56px) 4cqw clamp(44px,4.8cqw,76px)}
+.A .grid{display:grid;grid-template-columns:55% 36%;justify-content:space-between;align-items:center}
+.A .h{font-size:clamp(30px,3.6cqw,52px)}
+.A .date{margin-top:clamp(24px,2.6cqw,38px);padding-top:clamp(18px,1.8cqw,26px);border-top:1px solid rgba(255,255,255,.38);font-size:clamp(26px,2.3cqw,33px)}
+.A .cta{margin-top:clamp(22px,2.2cqw,32px)}
+.A .f{padding-bottom:clamp(14px,1.4cqw,20px)}
+
+/* ===== B  ポートレートウォール ===== */
+.B{--r:.2;--ar:.85;background:#1E35F2}
+.B .tp{display:grid;grid-template-columns:minmax(0,1fr) 30cqw;gap:4cqw;align-items:end;padding:clamp(22px,2.8cqw,44px) 4cqw clamp(28px,3cqw,44px)}
+.B .h{font-size:clamp(34px,5.2cqw,76px);line-height:1.16}
+.B .lead{max-width:34em}
+.B .date{flex-direction:column;align-items:flex-start;gap:4px;font-size:clamp(24px,2.1cqw,30px)}
+.B .cta{margin-top:22px}
+.B .wall{background:#0E1AA2}
+.B .whd{margin:0;padding:11px 4cqw;font-size:12px;font-weight:700;letter-spacing:.1em;color:#C8D0FF}
+.B .g{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.B figcaption{padding:12px 14px 20px}
+.B .o{min-height:0}
+@container kv (max-width:1199px){.B .o{min-height:2.8em}}
+
+/* ===== C  ずらしコラム ===== */
+.C{--r:.19;--ar:1;background:#1E35F2}
+.C .in{padding:clamp(30px,3.6cqw,56px) 4cqw clamp(44px,4.8cqw,76px)}
+.C .grid{display:grid;grid-template-columns:50% 42%;justify-content:space-between;align-items:center}
+.C .h{font-size:clamp(30px,3.5cqw,50px)}
+.C .date{display:block;margin-top:clamp(26px,2.8cqw,40px);font-size:clamp(34px,5cqw,72px);line-height:1}
+.C .dy{display:block}
+.C .free{display:inline-block;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.55);font-size:clamp(20px,1.9cqw,27px)}
+.C .cta{margin-top:clamp(24px,2.4cqw,34px)}
+.C .g{padding-bottom:4.8cqw;row-gap:0;column-gap:1.8cqw}
+.C .f{padding-bottom:clamp(14px,1.4cqw,20px);position:relative}
+.C .o{min-height:0}
+.C .f:nth-child(3n+2){top:2.4cqw}
+.C .f:nth-child(3n){top:4.8cqw}
+
+/* ===== D  白×コバルト ===== */
+.D{background:#fff;color:#0B1033}
+.D .mh .lg{color:#1E35F2}
+.D .hb{background:#1E35F2;color:#fff}
+.D .body{display:grid;grid-template-columns:54% 46%;align-items:stretch}
+.D .left{padding:clamp(34px,4.2cqw,66px) 3cqw clamp(44px,5cqw,80px) 4cqw;display:flex;flex-direction:column;justify-content:center}
+.D .nm{color:#1E35F2}
+.D .h{font-size:clamp(30px,3.7cqw,54px);color:#0B1033}
+.D .lead{color:#3F4568}
+.D .date{margin-top:clamp(24px,2.6cqw,38px);padding-top:clamp(18px,1.8cqw,26px);border-top:1px solid #C9CEE6;font-size:clamp(26px,2.3cqw,33px)}
+.D .cta{margin-top:clamp(22px,2.2cqw,32px)}
+.D .left .btn{background:#1E35F2;color:#fff}
+.D .left .sub{color:#0B1033;text-decoration-color:#8A92B8}
+.D .pan{background:#1E35F2;color:#fff;padding:clamp(34px,4cqw,60px) 4cqw clamp(30px,3.6cqw,56px) 3.4cqw}
+.D .f{padding-bottom:clamp(12px,1.2cqw,18px)}
+
+/* ===== phone composition (container narrower than 900px) ===== */
+@container kv (max-width:899px){
+  .kv{--r:.15;--ar:1.45;--eye:.42}
+  .kv .mh{padding:0 19px}
+  .kv .mh nav,.kv .hb{display:none}
+  .kv .bg{display:block}
+  .kv .nm{display:none}
+  .kv .h{font-size:min(7.4cqw,31px)}
+  .kv .o{font-size:12px;min-height:0}
+  .kv .n{font-size:16px}
+  .kv .btn{width:100%;justify-content:center;padding:0 18px;font-size:15px}
+  .kv .sub{font-size:14px}
+  .kv .lead{font-size:15px;line-height:1.75;margin-top:22px}
+  .kv .f.more{display:none}
+  .kv .pt{font-size:12px;margin-bottom:10px}
+  .A .in{padding:22px 19px 34px}
+  .A .grid{display:flex;flex-direction:column;align-items:stretch}
+  .A .txt{display:contents}
+  .A .h{order:1}
+  .A .date{order:2;margin-top:16px;padding-top:0;border:0;font-size:min(7cqw,28px);gap:2px .8em}
+  .A .free{font-size:.78em}
+  .A .ppl{order:3;margin-top:20px}
+  .A .cta{order:4;margin-top:6px;flex-direction:column;align-items:stretch;gap:16px}
+  .A .sub{align-self:center}
+  .A .lead{order:5}
+  .A .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+  .A .f{padding-bottom:14px}
+
+  .B{--r:.2;--ar:.9}
+  .B .col{display:flex;flex-direction:column;padding:22px 0 34px}
+  .B .tp,.B .left,.B .side{display:contents}
+  .B .h{order:1;padding:0 19px}
+  .B .date{order:2;margin:16px 19px 0;font-size:min(7cqw,28px);flex-direction:row;gap:2px .8em}
+  .B .free{font-size:.78em}
+  .B .wall{order:3;margin-top:20px}
+  .B .whd{padding:10px 19px}
+  .B .g{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .B .f.more{display:block}
+  .B figcaption{padding:9px 8px 14px}
+  .B .o{font-size:11.5px;min-height:2.8em}
+  .B .n{font-size:14px}
+  .B .cta{order:4;margin:22px 19px 0;flex-direction:column;align-items:stretch;gap:16px}
+  .B .sub{align-self:center}
+  .B .lead{order:5;margin:22px 19px 0}
+
+  .C{--r:.17;--ar:1.1}
+  .C .in{padding:22px 19px 34px}
+  .C .grid{display:flex;flex-direction:column;align-items:stretch}
+  .C .txt{display:contents}
+  .C .h{order:1}
+  .C .date{order:2;margin-top:18px;font-size:min(9cqw,36px)}
+  .C .free{margin-top:10px;padding-top:10px;font-size:min(5.2cqw,20px)}
+  .C .ppl{order:3;margin-top:24px}
+  .C .cta{order:4;margin-top:8px;flex-direction:column;align-items:stretch;gap:16px}
+  .C .sub{align-self:center}
+  .C .lead{order:5}
+  .C .g{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:6cqw}
+  .C .f:nth-child(3n+2),.C .f:nth-child(3n){top:0}
+  .C .f:nth-child(2n){top:6cqw}
+
+  .D .body{display:flex;flex-direction:column}
+  .D .left{padding:22px 19px 28px}
+  .D .h{order:1}
+  .D .date{order:2;margin-top:16px;padding-top:0;border:0;font-size:min(7cqw,28px);gap:2px .8em}
+  .D .free{font-size:.78em}
+  .D .lead{order:3;margin-top:14px}
+  .D .left .cta{display:none}
+  .D .pan{padding:22px 19px 30px}
+  .D .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+  .D .f{padding-bottom:14px}
+  .D .cta2{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-top:6px}
+  .D .sub{align-self:center}
+}
+</style>
+
+<div class="w">
+  <header class="top">
+    <h1>KV提案 4案</h1>
+    <p>コピー、登壇者写真、ブランド色はすべて同じです。変えたのは構図だけです。各案とも、PCは画面幅に合わせた実寸、スマホは390px幅の実寸で表示しています。</p>
+    <nav class="chips" aria-label="案の一覧">
+      <a href="#a"><b>A</b>特集扉</a><a href="#b"><b>B</b>ポートレートウォール</a><a href="#c"><b>C</b>ずらしコラム</a><a href="#d"><b>D</b>白×コバルト</a><a href="#cmp"><b>比較</b></a>
+    </nav>
+  </header>
+
+  <section class="pat" id="a">
+    <div class="ph1"><span class="l">A</span><h2>特集扉</h2><span class="rec">現在のArtifactに実装済み</span></div>
+    <p class="cn">経済誌の特集の扉。左に問い、右に顔写真6名を一つの面として並べます。「問い、誰が語るか、日付とボタン」の順に、目が流れます。</p>
+    <p class="lab">PC</p><div class="fr" role="group" aria-label="A案 PC表示" id="pcA"></div>
+    <p class="lab">スマホ 390px</p>
+    <div class="row"><div class="fr sp" role="group" aria-label="A案 スマホ表示" id="spA"></div>
+      <div class="notes"><dl>
+        <dt>狙い</dt><dd>最初の1画面で、投資の問い、登壇者の顔と所属、日付、申込までが読み切れる。</dd>
+        <dt>強み</dt><dd>情報の順序が最も素直で、1,366×768でも全体が収まる。コピーの読みやすさが高い。</dd>
+        <dt>注意</dt><dd>右側は6名そろって成立する。欠けた場合は4名（2×2）か所属名の文字組みに切り替える。</dd>
+        <dt>向く場面</dt><dd>6名全員の写真掲載が確認できたとき。</dd>
+      </dl></div></div>
+  </section>
+
+  <section class="pat" id="b">
+    <div class="ph1"><span class="l">B</span><h2>ポートレートウォール</h2></div>
+    <p class="cn">画面幅いっぱいの顔写真の帯が主役。問いは上段で一番大きく置き、日付とボタンを右に寄せます。集合写真としての迫力が最も出る案です。</p>
+    <p class="lab">PC</p><div class="fr" role="group" aria-label="B案 PC表示" id="pcB"></div>
+    <p class="lab">スマホ 390px（6名を3×2で表示）</p>
+    <div class="row"><div class="fr sp" role="group" aria-label="B案 スマホ表示" id="spB"></div>
+      <div class="notes"><dl>
+        <dt>狙い</dt><dd>「これだけの人が語る」を、写真の量で一瞬で伝える。</dd>
+        <dt>強み</dt><dd>写真が最大。スマホでも6名全員を見せられる。濃いめの青の帯が、写真と名前を一つの塊にまとめる。</dd>
+        <dt>注意</dt><dd>縦に長くなる。写真の掲載許諾が全員そろっていることが前提で、1名でも欠けると帯が成立しない。</dd>
+        <dt>向く場面</dt><dd>豪華さで引きたいとき。全員の写真が確定した後。</dd>
+      </dl></div></div>
+  </section>
+
+  <section class="pat" id="c">
+    <div class="ph1"><span class="l">C</span><h2>ずらしコラム</h2></div>
+    <p class="cn">顔写真を階段状にずらして置き、日付を大きな文字の図形として見せます。静かな整列を避け、動きと記憶への残りやすさを取る案です。</p>
+    <p class="lab">PC</p><div class="fr" role="group" aria-label="C案 PC表示" id="pcC"></div>
+    <p class="lab">スマホ 390px</p>
+    <div class="row"><div class="fr sp" role="group" aria-label="C案 スマホ表示" id="spC"></div>
+      <div class="notes"><dl>
+        <dt>狙い</dt><dd>「2027.02.03」を日付として覚えてもらい、写真にも視線の動きをつくる。</dd>
+        <dt>強み</dt><dd>他社の整列型の登壇者帯と並べても、見分けがつく。日付と無料が一番強く読める。</dd>
+        <dt>注意</dt><dd>写真の上下位置がそろわない分、落ち着きは下がる。ずれの量は調整できる。</dd>
+        <dt>向く場面</dt><dd>広告や告知で、日付を前に出したいとき。</dd>
+      </dl></div></div>
+  </section>
+
+  <section class="pat" id="d">
+    <div class="ph1"><span class="l">D</span><h2>白×コバルト</h2></div>
+    <p class="cn">白地に濃紺の文字で問いを読ませ、右はコバルトの面に顔写真を置く分割型です。青一色のLPが並ぶ中で、読みやすさと見分けやすさを取ります。</p>
+    <p class="lab">PC</p><div class="fr" role="group" aria-label="D案 PC表示" id="pcD"></div>
+    <p class="lab">スマホ 390px（コバルトの面に写真と申込ボタンを置く）</p>
+    <div class="row"><div class="fr sp" role="group" aria-label="D案 スマホ表示" id="spD"></div>
+      <div class="notes"><dl>
+        <dt>狙い</dt><dd>問いを「読む」ことを優先し、青の面を写真の台座として使う。</dd>
+        <dt>強み</dt><dd>文字のコントラストが高く、長い一文でも疲れにくい。後続の白い本文セクションへ自然につながる。</dd>
+        <dt>注意</dt><dd>鮮やかな青の面積が小さくなり、ブランド色の印象は他案より弱まる。</dd>
+        <dt>向く場面</dt><dd>青い他社LPと差をつけたいとき。</dd>
+      </dl></div></div>
+  </section>
+
+  <section class="cmp" id="cmp">
+    <h2>4案の比較</h2>
+    <div class="tw"><table>
+      <thead><tr><th></th><th>A 特集扉</th><th>B ウォール</th><th>C ずらし</th><th>D 白×青</th></tr></thead>
+      <tbody>
+        <tr><td>問いの強さ</td><td>◎</td><td>◎</td><td>○</td><td>◎</td></tr>
+        <tr><td>「誰が出るか」の伝わり</td><td>◎</td><td>◎（最大）</td><td>○</td><td>◎</td></tr>
+        <tr><td>写真が欠けたときの強さ</td><td>○（4名・文字に切替）</td><td>△</td><td>△</td><td>○（4名・文字に切替）</td></tr>
+        <tr><td>1画面への収まり（1,366×768）</td><td>◎</td><td>△（帯の下端が切れる）</td><td>○</td><td>◎</td></tr>
+        <tr><td>スマホでの見せ方</td><td>4名（2×2）</td><td>6名（3×2）</td><td>4名（ずらし）</td><td>4名（青の面）</td></tr>
+        <tr><td>ブランドの青の印象</td><td>◎</td><td>◎</td><td>◎</td><td>○</td></tr>
+        <tr><td>Eventoryのカバー画像への移植</td><td>○</td><td>△（縦長）</td><td>○</td><td>◎</td></tr>
+      </tbody>
+    </table></div>
+    <div class="foot">
+      <p>評価は制作側の見立てで、実測や申込率の検証はしていません。</p>
+      <p>写真の並びはデモ上の見せ方です。登壇・写真掲載の許諾を示すものではありません。写真は登録済みのものだけを使い、反転や合成はしていません。</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var P=[['narita','日清食品<wbr>ホールディングス','成田 敏博'],['oda','Google Cloud','小田 健太郎'],['ueno','サイバー<wbr>エージェント','上野 千紘'],['ono','クレディセゾン','小野 和俊'],['koshikawa','LINEヤフー','越川 滋代'],['ogata','早稲田大学','尾形 哲也']];
+  var AR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5"/></svg>';
+  var HDR='<div class="mh"><span class="lg">生成AI READY<i>CONFERENCE 2027</i></span><nav><span>開催概要</span><span>テーマ</span><span>登壇者</span><span>プログラム</span><span>協賛</span><span>FAQ</span></nav><span class="hb">無料でオンライン視聴に申し込む</span><span class="bg"></span></div>';
+  var NM='<p class="nm">生成AI READY CONFERENCE 2027</p>';
+  var H='<h2 class="h"><span class="l">生成AIへの投資は、</span><span class="l"><em>成果</em>につながっているか。</span></h2>';
+  var L='<p class="lead">どの業務に投資し、誰を育て、何を任せるか。<br>先進企業の実践から、AI活用の判断軸を学ぶ。</p>';
+  var D='<p class="date"><b class="dy">2027.02.03<span>（水）</span></b><span class="free">オンライン視聴無料</span></p>';
+  var CTA='<div class="cta"><span class="btn">無料でオンライン視聴に申し込む'+AR+'</span><span class="sub">プログラムを見る</span></div>';
+  var PT='<p class="pt">主な登壇予定者</p>';
+  function fig(p,i){return '<figure class="f'+(i>3?' more':'')+'" data-id="'+p[0]+'"><span class="ph"><img src="assets/speakers/'+p[0]+'.jpg" alt=""></span><figcaption><span class="o">'+p[1]+'</span><b class="n">'+p[2]+'</b></figcaption></figure>'}
+  var F=P.map(fig).join('');
+  var T={
+    A:'<div class="kv A">'+HDR+'<div class="in"><div class="grid"><div class="txt">'+NM+H+L+D+CTA+'</div><div class="ppl">'+PT+'<div class="g">'+F+'</div></div></div></div></div>',
+    B:'<div class="kv B">'+HDR+'<div class="col"><div class="tp"><div class="left">'+NM+H+L+'</div><div class="side">'+D+CTA+'</div></div><div class="wall"><p class="whd">主な登壇予定者</p><div class="g">'+F+'</div></div></div></div>',
+    C:'<div class="kv C">'+HDR+'<div class="in"><div class="grid"><div class="txt">'+NM+H+L+D+CTA+'</div><div class="ppl">'+PT+'<div class="g">'+F+'</div></div></div></div></div>',
+    D:'<div class="kv D">'+HDR+'<div class="body"><div class="left">'+NM+H+L+D+CTA+'</div><div class="pan">'+PT+'<div class="g">'+F+'</div>'+CTA.replace('class="cta"','class="cta cta2"')+'</div></div></div>'
+  };
+  ['A','B','C','D'].forEach(function(k){['pc','sp'].forEach(function(m){var e=document.getElementById(m+k);if(e)e.innerHTML=T[k]})});
+})();
+</script>
