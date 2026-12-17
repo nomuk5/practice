@@ -531,9 +531,9 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .legal{grid-column:1 / -1}
 
 /* ===== key visual (kvx): 主な登壇予定者の集合写真 + 問い ===== */
-.kvx{--r:.215;--ar:.8;--eye:.38}
+.kvx{--r:.19;--ar:.95;--eye:.4}
 .kvx-in{position:relative;z-index:2;padding-top:clamp(30px,3.6vw,56px);padding-bottom:clamp(44px,4.8vw,76px)}
-.kvx-grid{display:grid;grid-template-columns:53% 39%;justify-content:space-between;align-items:center}
+.kvx-grid{display:grid;grid-template-columns:55% 36%;justify-content:space-between;align-items:center}
 .kvx-txt{min-width:0}
 .kvx-name{margin:0 0 clamp(18px,1.9vw,28px);font-family:var(--f-display);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.02em;line-height:1.2}
 .kvx-h{margin:0;font-weight:900;font-size:clamp(30px,3.6vw,52px);line-height:1.22;letter-spacing:-.01em;font-feature-settings:"palt"}
@@ -551,7 +551,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .kvx-btn:hover svg{transform:translateX(4px)}
 .kvx-sub{color:#fff;font-weight:500;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.65);text-underline-offset:6px}
 .kvx-sub:hover{text-decoration-color:#fff}
-.kvx-ppl{min-width:0}
+.kvx-ppl{min-width:0;max-width:500px;justify-self:end;width:100%}
 .kvx-pt{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.1em;color:#DCE1FF;line-height:1.4}
 .kvx-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .kvx-f{display:block;min-width:0;color:#fff;cursor:pointer;padding-bottom:clamp(14px,1.4vw,20px);--iod:.15;--ex:.5;--ey:.3}
@@ -579,7 +579,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .kvx-g.ntx .kvx-f{padding:14px 0 12px;border-top:1px solid rgba(255,255,255,.4)}
 .kvx-g.ntx .kvx-org{font-size:clamp(18px,1.8vw,26px);font-weight:900;color:#fff}
 .kvx-g.ntx .kvx-cap{padding:0}
-@media (min-width:1024px) and (max-height:800px){.kvx{--ar:.9}}
+@media (min-width:1024px) and (max-height:800px){.kvx{--ar:1}}
 @media (min-width:1024px){.kvx-org{min-height:2.8em}.kvx-g.ntx .kvx-org{min-height:0}}
 @media (max-width:1023px){
   .kvx-name{display:none}
