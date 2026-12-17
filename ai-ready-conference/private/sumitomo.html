@@ -534,9 +534,9 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .legal{grid-column:1 / -1}
 
 /* ===== key visual (kvx): 主な登壇予定者の集合写真 + 問い ===== */
-.kvx{--r:.215;--ar:.75;--eye:.38}
+.kvx{--r:.215;--ar:.8;--eye:.38}
 .kvx-in{position:relative;z-index:2;padding-top:clamp(30px,3.6vw,56px);padding-bottom:clamp(44px,4.8vw,76px)}
-.kvx-grid{display:grid;grid-template-columns:51% 46%;justify-content:space-between;align-items:center}
+.kvx-grid{display:grid;grid-template-columns:53% 39%;justify-content:space-between;align-items:center}
 .kvx-txt{min-width:0}
 .kvx-name{margin:0 0 clamp(18px,1.9vw,28px);font-family:var(--f-display);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.02em;line-height:1.2}
 .kvx-h{margin:0;font-weight:900;font-size:clamp(30px,3.6vw,52px);line-height:1.22;letter-spacing:-.01em;font-feature-settings:"palt"}
@@ -582,18 +582,18 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .kvx-g.ntx .kvx-f{padding:14px 0 12px;border-top:1px solid rgba(255,255,255,.4)}
 .kvx-g.ntx .kvx-org{font-size:clamp(18px,1.8vw,26px);font-weight:900;color:#fff}
 .kvx-g.ntx .kvx-cap{padding:0}
-@media (min-width:1024px) and (max-height:800px){.kvx{--ar:.88}}
-@media (min-width:1280px){.kvx-org{min-height:0}}
-@media (min-width:1024px) and (max-width:1279px){.kvx-org{min-height:2.8em}.kvx-g.ntx .kvx-org{min-height:0}}
+@media (min-width:1024px) and (max-height:800px){.kvx{--ar:.9}}
+@media (min-width:1024px){.kvx-org{min-height:2.8em}.kvx-g.ntx .kvx-org{min-height:0}}
 @media (max-width:1023px){
   .kvx-name{display:none}
   .kvx-grid{grid-template-columns:1fr;row-gap:clamp(30px,4.4vw,44px)}
   .kvx-h{font-size:clamp(34px,5.4vw,46px)}
   .kvx-g.n6{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kvx-g{max-width:560px}
   .kvx-f.kvx-more{display:none}
 }
 @media (max-width:767px){
-  .kvx{--r:.15;--ar:1.25;--eye:.42}
+  .kvx{--r:.15;--ar:1.45;--eye:.42}
   .kvx-in{padding-left:19px;padding-right:19px;padding-top:22px;padding-bottom:34px}
   .hd .wrap{padding-left:19px;padding-right:19px}
   .kvx-grid{display:flex;flex-direction:column;row-gap:0;align-items:stretch}
@@ -612,7 +612,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
   .kvx-f{padding-bottom:14px}
   .kvx-org{font-size:12px;min-height:0}
   .kvx-nm{font-size:16px}
-  .kvx-g.n4 .kvx-f{--ar:1.25}
+  .kvx-g.n4 .kvx-f{--ar:1.45}
 }
 @media (max-width:767px) and (max-height:720px){
   .kvx-cta{order:3;margin-top:20px}
