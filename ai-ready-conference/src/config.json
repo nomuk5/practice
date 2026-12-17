@@ -1,6 +1,8 @@
 {
-  "_note": "host=主催の正式表記。abbr=略称（商標確認後に showAbbr を true にすると、サイト全体で一括表示されます）",
+  "_note": "host=主催の正式表記、english=英文名、abbr=略称、reading=略称の読み。showAbbr を false にすると略称・読みを非表示にできます（サイト全体で一括反映）",
   "host": "一般社団法人 生成AI活用能力認定協会",
-  "abbr": "AIRA",
-  "showAbbr": false
+  "english": "AI Readiness Association",
+  "abbr": "REDINA",
+  "reading": "レディナ",
+  "showAbbr": true
 }

@@ -17,10 +17,11 @@ private.mkdir(exist_ok=True)
 import json
 cfg = json.loads((src / "config.json").read_text(encoding="utf-8"))
 HOST = cfg["host"]
-HOST_ABBR = ("（" + cfg["abbr"] + "）") if cfg.get("showAbbr") else ""
+HOST_EN = cfg.get("english", "")
+HOST_ABBR = ("（" + cfg["abbr"] + "／" + cfg["reading"] + "）") if cfg.get("showAbbr") else ""
 
 def tok(s):
-    return s.replace("{{HOST}}", HOST).replace("{{HOST_ABBR}}", HOST_ABBR)
+    return s.replace("{{HOST}}", HOST).replace("{{HOST_ABBR}}", HOST_ABBR).replace("{{HOST_EN}}", HOST_EN)
 
 
 css = (src / "style.css").read_text(encoding="utf-8")
