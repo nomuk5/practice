@@ -624,6 +624,19 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
   .kvx-btn{font-size:14px;padding:0 12px;gap:10px}
 }
 
+/* 申込ボタン: 受付開始前のため押せない状態 */
+button.btn,button.kvx-btn{font-family:inherit;cursor:pointer}
+button.kvx-btn{border:0}
+button.btn:disabled,button.kvx-btn:disabled{cursor:not-allowed;opacity:.6}
+.btn.w:disabled:hover,.hd.solid .btn.w:disabled:hover{background:#fff;color:var(--cobalt)}
+.hd.solid .btn.w:disabled:hover{background:var(--cobalt);color:#fff}
+.btn.b:disabled:hover{background:var(--cobalt)}
+.kvx-btn:disabled:hover{background:#fff;color:var(--cobalt)}
+.kvx-btn:disabled:hover svg,.btn:disabled:hover svg{transform:none}
+.kvx-note{margin:14px 0 0;font-size:13px;line-height:1.6;color:#DCE1FF}
+.form-note{margin:20px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+@media (max-width:767px){.kvx-note{order:4;margin-top:12px;text-align:center}}
+
 /* 商談用ページ（住友商事様向け）。一般公開サイトのナビ・ビルド成果物には含めない */
 .pv-hero{background:var(--cobalt);color:#fff;padding:clamp(40px,6vw,88px) 0 clamp(36px,5vw,72px);position:relative;overflow:hidden}
 .pv-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 100% 0%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
