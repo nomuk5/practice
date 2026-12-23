@@ -6,6 +6,8 @@
    photo: 'assets/speakers/xxx.jpg' を指定すると実写真に差し替わります（未指定は生成ポートレート）。
    verify: true の項目は肩書き・表記の最終確認が必要。 */
 window.SPEAKERS = [
+  /* 榎並氏: 追加登壇の前提で掲載（出演・掲載の承諾は本人／所属先に未確認）。photo は仮画像（差し替え予定）。本人提供素材を assets/speakers/enami.jpg に上書きし photoPending を外す。kvOrg=ファーストビュー用の短縮表記（企業ロゴは使用しない） */
+  { id:'enami',   status:'expected',  name:'榎並 利晃', en:'', org:'日本マイクロソフト株式会社', kvOrg:'日本マイクロソフト', role:'', session:'ms1', photo:'assets/speakers/enami.jpg', photoPending:true, verify:true },
   { id:'ogata',   status:'expected' , name:'尾形 哲也', en:'Tetsuya Ogata', org:'早稲田大学', role:'', session:'closing', photo:'assets/speakers/ogata.jpg', verify:true },
   { id:'oda',     status:'confirmed', name:'小田 健太郎', en:'Kentaro Oda', org:'Google Cloud', role:'', session:'common', photo:'assets/speakers/oda.jpg', verify:true },
   { id:'ueno',    status:'confirmed', name:'上野 千紘', en:'Chihiro Ueno', org:'サイバーエージェント', role:'執行役員、AIオペレーション室 室長', session:'k3', photo:'assets/speakers/ueno.jpg', verify:true },
@@ -21,6 +23,8 @@ window.SPEAKERS = [
 
 /* 経歴・実績（公開情報を要約。掲載前に本人・所属先の確認が必要） */
 window.BIOS = {
+  enami:{ role:'業務執行役 Microsoft Innovation Hub Tokyo Lead', hl:'Microsoft Innovation Hub（東京）／AI Co-Innovation Lab Kobe 担当',
+    bio:['15年の事業会社でのシステム・ソフトウェアエンジニアを経て、クラウドベンダでの技術伴走支援やCPOとしてB2B AIスタートアップでの事業展開を実施','2023年より現職。Microsoft Innovation Hub（東京）とMicrosoft AI Co-Innovation Lab Kobeを担当','高い技術知見を持つメンバーとともに、企業の経営層・現場向けのワークショップや短期間の共創を通じて、生成AI・AIエージェントの業務活用を支援している'] },
   ueno:{ role:'執行役員、AIオペレーション室 室長', hl:'全社の生成AI推進を担うAIオペレーション室 室長',
     bio:['株式会社サイバーエージェント 執行役員。AIオペレーション室 室長','2011年に新卒で入社。複数のメディア立ち上げでPMを務める','2023年9月、全社の生成AI推進を担うAIオペレーション室を、室長として立ち上げ。2024年10月より執行役員','AIオペレーション室は、リテラシー向上、ガイドライン整備、アイデアコンテスト、全社リスキリングなどを推進'] },
   irube:{ role:'ビジネスAI事業部 事業部長', hl:'合同会社DMM.com ビジネスAI事業部 事業部長',
@@ -58,10 +62,19 @@ window.SPONSORS = [
   { id:'peoplex',        name:'PeopleX',                logo:'assets/logos/peoplex.png',                         tier:'std',     h:50, confirmed:true, chip:'登壇企業' }
 ];
 
+/* 公開用スイッチ: showDraftSessions=true で draft の題目・概要を「仮案」表示、false で題目を Coming Soon に切り替え（正式公開時の差し替え用） */
+window.SITE_FLAGS = { showDraftSessions: true };
+
 /* kind: common | track ; time は開始-終了 */
 window.PROGRAM = [
-  /* 12/10 調整案: 各セッション30分（開会挨拶のみ5分）、休憩・転換15分（開会後は休憩なしで次へ）、昼休憩なし。上野氏（サイバーエージェント）は15時以降のみ登壇可 → 15:45の枠 */
-  { t:'11:55', e:'12:00', type:'break-less', id:'open', tag:'OPENING', title:'開会挨拶・趣旨説明', who:['tbd:主催協会 理事による開会挨拶'] },
+  /* 12/10 調整案（榎並氏追加後は 10:55 開始）: 各セッション30分（開会挨拶のみ5分）、休憩・転換15分（開会後は休憩なしで次へ）、昼休憩なし。上野氏（サイバーエージェント）は15時以降のみ登壇可 → 15:45の枠 */
+  /* 榎並氏追加（社内検討用の仮案）: 開会を10:55へ移動し、11:00–11:30にスペシャルセッション（30分・質疑なし・両トラック共通）、11:30–12:00は30分の休憩（現地参加者向けに軽食）。12:00以降は不変 */
+  { t:'10:55', e:'11:00', type:'break-less', id:'open', tag:'OPENING', title:'開会挨拶・趣旨説明', who:['tbd:主催協会 理事による開会挨拶'] },
+  /* draft:true = 題目・概要は仮案（SITE_FLAGS.showDraftSessions を false にすると題目を「Coming Soon」に切り替え） */
+  { t:'11:00', e:'11:30', id:'ms1', tag:'SPECIAL SESSION', draft:true, title:'生成AIに、どこまで任せていいのか。企業のAI活用を加速するセキュリティとガバナンス', who:['enami'],
+    note:'生成AIの全社展開を進めるうえで、社内情報をどこまで扱わせるか、AIエージェントにどこまで業務を任せるか。企業のAI導入支援の経験から、安全性と業務活用を両立するための判断基準を考えます。',
+    fmt:'30分・質疑なし／Enterprise・Growth 共通セッション' },
+  { t:'11:30', e:'12:00', type:'break', title:'休憩・転換（現地参加者向けに軽食あり）' },
   { t:'12:00', e:'12:30', id:'k2', tag:'KEYNOTE 1', title:'AIを事業変革につなぐ、実装と発注の判断', who:['kamoi'] },
   { t:'12:30', e:'12:45', type:'break', title:'休憩・転換' },
   { t:'12:45', e:'13:15', id:'common', tag:'COMMON SESSION', title:'AIを選ぶ・任せるための判断軸', who:['oda'] },
@@ -102,7 +115,7 @@ window.bindSite = function(){
   var map = {
     phyLead: hold ? 'フィジカルAIの研究の現在地と、社会実装に向けた課題を語る、単独の基調講演です（題目は仮）。'
                   : 'ヒューマノイドと汎用ロボット研究の第一人者である尾形氏が、フィジカルAIの研究の現在地と、社会実装に向けた課題を語る、単独の基調講演です（題目は仮）。',
-    timeRange: first.t + ' – ' + last.e + '（案）',
+    timeRange: first.t + ' – ' + last.e + '（予定）',
     closingTime: closing ? closing.t + ' – ' + closing.e + '（予定）' : ''
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-bind]'), function(el){

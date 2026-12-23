@@ -415,6 +415,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .rel-logos{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center}
 .rel-logos img{height:var(--h,30px);width:auto;max-width:100%}
 .ses-note{margin:2px 0 0;font-size:12.5px;opacity:.8}
+.ses-note.ses-fmt{font-weight:700;opacity:.95}
 .card .ss .mono+a{display:block}
 .card .ss a+.mono{margin-top:10px}
 @media (max-width:900px){.org-own>.org-rel{grid-template-columns:1fr}}
@@ -562,6 +563,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .kvx-f[data-id=ono]{--ex:.722;--ey:.375;--iod:.203}
 .kvx-f[data-id=koshikawa]{--ex:.558;--ey:.4325;--iod:.205;--s:1.06;--eye:.35}
 .kvx-f[data-id=ogata]{--ex:.447;--ey:.415;--iod:.209;--s:1.04;--eye:.36}
+.kvx-f[data-id=enami]{--ex:.5;--ey:.45;--iod:.2;--eye:.45}   /* 仮画像（差し替え時に顔位置へ調整） */
 .kvx-cap{display:block;padding:10px 10px 0 0}
 .kvx-org{display:block;font-size:clamp(13px,1vw,15px);line-height:1.4;color:#DCE1FF;font-weight:500;word-break:keep-all;overflow-wrap:normal}
 .kvx-nm{display:block;margin-top:3px;font-size:clamp(17px,1.4vw,20px);line-height:1.3;font-weight:900;font-feature-settings:"palt";white-space:nowrap}

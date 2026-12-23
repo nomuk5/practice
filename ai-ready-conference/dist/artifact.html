@@ -421,6 +421,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .rel-logos{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center}
 .rel-logos img{height:var(--h,30px);width:auto;max-width:100%}
 .ses-note{margin:2px 0 0;font-size:12.5px;opacity:.8}
+.ses-note.ses-fmt{font-weight:700;opacity:.95}
 .card .ss .mono+a{display:block}
 .card .ss a+.mono{margin-top:10px}
 @media (max-width:900px){.org-own>.org-rel{grid-template-columns:1fr}}
@@ -568,6 +569,7 @@ h2.jp,h3.jp{font-feature-settings:"palt";text-wrap:balance;word-break:auto-phras
 .kvx-f[data-id=ono]{--ex:.722;--ey:.375;--iod:.203}
 .kvx-f[data-id=koshikawa]{--ex:.558;--ey:.4325;--iod:.205;--s:1.06;--eye:.35}
 .kvx-f[data-id=ogata]{--ex:.447;--ey:.415;--iod:.209;--s:1.04;--eye:.36}
+.kvx-f[data-id=enami]{--ex:.5;--ey:.45;--iod:.2;--eye:.45}   /* 仮画像（差し替え時に顔位置へ調整） */
 .kvx-cap{display:block;padding:10px 10px 0 0}
 .kvx-org{display:block;font-size:clamp(13px,1vw,15px);line-height:1.4;color:#DCE1FF;font-weight:500;word-break:keep-all;overflow-wrap:normal}
 .kvx-nm{display:block;margin-top:3px;font-size:clamp(17px,1.4vw,20px);line-height:1.3;font-weight:900;font-feature-settings:"palt";white-space:nowrap}
@@ -683,7 +685,7 @@ button.btn:disabled,button.kvx-btn:disabled{cursor:not-allowed;opacity:.6}
         <p class="statement">生成AIは、導入の段階を越えました。成果を分けるのは、経営がどう投資を判断し、全社へどう広げ、<em>人と組織をどう変えるか</em>です。</p>
         <p class="about-p">生成AI Ready Conference 2027は、企業の変革を担う実践者が、取り組みと意思決定を語るカンファレンスです。大企業の全社展開・組織変革から、成長企業の現場導入まで、規模の異なる組織の判断をトラック別に取り上げます。</p>
         <dl class="ov">
-          <div><dt>日程・時間</dt><dd>2027年2月3日（水）<span data-bind="timeRange">11:55 – 18:30（案）</span><small>時間は予定です。</small></dd></div>
+          <div><dt>日程・時間</dt><dd>2027年2月3日（水）<span data-bind="timeRange">10:55 – 18:30（予定）</span><small>時間は予定です。</small></dd></div>
           <div><dt>開催形式</dt><dd>オンライン配信＋一部現地開催</dd></div>
           <div><dt>オンライン視聴</dt><dd>無料。お申し込み後、登録メールアドレスに視聴方法をご案内します。</dd></div>
           <div><dt>現地観覧</dt><dd>招待制。対象者へ個別にご案内します。</dd></div>
@@ -709,7 +711,7 @@ button.btn:disabled,button.kvx-btn:disabled{cursor:not-allowed;opacity:.6}
       <article class="theme">
         <div class="th-h"><span class="mono">Company-wide Adoption</span><h3 class="jp">全社展開・現場定着</h3></div>
         <p class="th-p">全社と事業現場をどう動かすか。組織を横断して進める体制、巻き込み方、つまずきの越え方を共有します。</p>
-        <div class="th-s"><span class="mono">関連セッション</span><ul data-ses="e1,e2,e3,s2"></ul></div>
+        <div class="th-s"><span class="mono">関連セッション</span><ul data-ses="ms1,e1,e2,e3,s2"></ul></div>
       </article>
       <article class="theme">
         <div class="th-h"><span class="mono">Talent &amp; Organization</span><h3 class="jp">AI人材育成・組織変革</h3></div>
@@ -775,7 +777,7 @@ button.btn:disabled,button.kvx-btn:disabled{cursor:not-allowed;opacity:.6}
 <section class="sec" id="program">
   <div class="wrap">
     <div class="sec-h"><span class="mono">Program<b>プログラム</b></span><h2 class="sec-title disp">PROGRAM</h2></div>
-    <p class="sec-lead dk">時間・題目・登壇者は予定です。各セッションは30分（開会挨拶のみ5分）、セッション間に休憩・転換の15分があります。各枠に長さを表示しています。昼休憩はありません。登壇者が決まっていない枠には「登壇者調整中」と表示しています。</p>
+    <p class="sec-lead dk">時間・題目・登壇者は予定です。各セッションは30分（開会挨拶のみ5分）、セッション間は休憩・転換の15分（11:30–12:00のみ30分。現地参加者向けに軽食あり）です。各枠に長さを表示しています。登壇者が決まっていない枠には「登壇者調整中」と表示しています。</p>
     <div class="pg-head mono"><div>JST</div><div>Common / <span class="e">Enterprise　大企業向け</span></div><div class="e">Growth　成長企業向け</div></div>
     <div class="pg" id="pg"></div>
   </div>
@@ -816,7 +818,7 @@ button.btn:disabled,button.kvx-btn:disabled{cursor:not-allowed;opacity:.6}
       <h2 class="sec-title disp" style="margin-top:14px">JOIN<br>US</h2>
       <p class="reg-copy">オンライン視聴は無料です。お申し込み後、登録メールアドレスに視聴方法をご案内します。現地観覧は招待制で、対象者へ個別にご案内します。交流会は抽選です（お申し込みフォームで参加希望をチェックしてください）。</p>
       <ul class="reg-list">
-        <li><span class="mono">Date</span>2027年2月3日（水）<span data-bind="timeRange">11:55 – 18:30（案）</span></li>
+        <li><span class="mono">Date</span>2027年2月3日（水）<span data-bind="timeRange">10:55 – 18:30（予定）</span></li>
         <li><span class="mono">Format</span>オンライン配信＋一部現地開催</li>
         <li><span class="mono">Fee</span>オンライン視聴は無料</li>
         <li><span class="mono">On-site</span>現地観覧は招待制（対象者へ個別案内）</li>
@@ -896,6 +898,8 @@ button.btn:disabled,button.kvx-btn:disabled{cursor:not-allowed;opacity:.6}
    photo: 'assets/speakers/xxx.jpg' を指定すると実写真に差し替わります（未指定は生成ポートレート）。
    verify: true の項目は肩書き・表記の最終確認が必要。 */
 window.SPEAKERS = [
+  /* 榎並氏: 追加登壇の前提で掲載（出演・掲載の承諾は本人／所属先に未確認）。photo は仮画像（差し替え予定）。本人提供素材を assets/speakers/enami.jpg に上書きし photoPending を外す。kvOrg=ファーストビュー用の短縮表記（企業ロゴは使用しない） */
+  { id:'enami',   status:'expected',  name:'榎並 利晃', en:'', org:'日本マイクロソフト株式会社', kvOrg:'日本マイクロソフト', role:'', session:'ms1', photo:'assets/speakers/enami.jpg', photoPending:true, verify:true },
   { id:'ogata',   status:'expected' , name:'尾形 哲也', en:'Tetsuya Ogata', org:'早稲田大学', role:'', session:'closing', photo:'assets/speakers/ogata.jpg', verify:true },
   { id:'oda',     status:'confirmed', name:'小田 健太郎', en:'Kentaro Oda', org:'Google Cloud', role:'', session:'common', photo:'assets/speakers/oda.jpg', verify:true },
   { id:'ueno',    status:'confirmed', name:'上野 千紘', en:'Chihiro Ueno', org:'サイバーエージェント', role:'執行役員、AIオペレーション室 室長', session:'k3', photo:'assets/speakers/ueno.jpg', verify:true },
@@ -911,6 +915,8 @@ window.SPEAKERS = [
 
 /* 経歴・実績（公開情報を要約。掲載前に本人・所属先の確認が必要） */
 window.BIOS = {
+  enami:{ role:'業務執行役 Microsoft Innovation Hub Tokyo Lead', hl:'Microsoft Innovation Hub（東京）／AI Co-Innovation Lab Kobe 担当',
+    bio:['15年の事業会社でのシステム・ソフトウェアエンジニアを経て、クラウドベンダでの技術伴走支援やCPOとしてB2B AIスタートアップでの事業展開を実施','2023年より現職。Microsoft Innovation Hub（東京）とMicrosoft AI Co-Innovation Lab Kobeを担当','高い技術知見を持つメンバーとともに、企業の経営層・現場向けのワークショップや短期間の共創を通じて、生成AI・AIエージェントの業務活用を支援している'] },
   ueno:{ role:'執行役員、AIオペレーション室 室長', hl:'全社の生成AI推進を担うAIオペレーション室 室長',
     bio:['株式会社サイバーエージェント 執行役員。AIオペレーション室 室長','2011年に新卒で入社。複数のメディア立ち上げでPMを務める','2023年9月、全社の生成AI推進を担うAIオペレーション室を、室長として立ち上げ。2024年10月より執行役員','AIオペレーション室は、リテラシー向上、ガイドライン整備、アイデアコンテスト、全社リスキリングなどを推進'] },
   irube:{ role:'ビジネスAI事業部 事業部長', hl:'合同会社DMM.com ビジネスAI事業部 事業部長',
@@ -948,10 +954,19 @@ window.SPONSORS = [
   { id:'peoplex',        name:'PeopleX',                logo:'assets/logos/peoplex.png',                         tier:'std',     h:50, confirmed:true, chip:'登壇企業' }
 ];
 
+/* 公開用スイッチ: showDraftSessions=true で draft の題目・概要を「仮案」表示、false で題目を Coming Soon に切り替え（正式公開時の差し替え用） */
+window.SITE_FLAGS = { showDraftSessions: true };
+
 /* kind: common | track ; time は開始-終了 */
 window.PROGRAM = [
-  /* 12/10 調整案: 各セッション30分（開会挨拶のみ5分）、休憩・転換15分（開会後は休憩なしで次へ）、昼休憩なし。上野氏（サイバーエージェント）は15時以降のみ登壇可 → 15:45の枠 */
-  { t:'11:55', e:'12:00', type:'break-less', id:'open', tag:'OPENING', title:'開会挨拶・趣旨説明', who:['tbd:主催協会 理事による開会挨拶'] },
+  /* 12/10 調整案（榎並氏追加後は 10:55 開始）: 各セッション30分（開会挨拶のみ5分）、休憩・転換15分（開会後は休憩なしで次へ）、昼休憩なし。上野氏（サイバーエージェント）は15時以降のみ登壇可 → 15:45の枠 */
+  /* 榎並氏追加（社内検討用の仮案）: 開会を10:55へ移動し、11:00–11:30にスペシャルセッション（30分・質疑なし・両トラック共通）、11:30–12:00は30分の休憩（現地参加者向けに軽食）。12:00以降は不変 */
+  { t:'10:55', e:'11:00', type:'break-less', id:'open', tag:'OPENING', title:'開会挨拶・趣旨説明', who:['tbd:主催協会 理事による開会挨拶'] },
+  /* draft:true = 題目・概要は仮案（SITE_FLAGS.showDraftSessions を false にすると題目を「Coming Soon」に切り替え） */
+  { t:'11:00', e:'11:30', id:'ms1', tag:'SPECIAL SESSION', draft:true, title:'生成AIに、どこまで任せていいのか。企業のAI活用を加速するセキュリティとガバナンス', who:['enami'],
+    note:'生成AIの全社展開を進めるうえで、社内情報をどこまで扱わせるか、AIエージェントにどこまで業務を任せるか。企業のAI導入支援の経験から、安全性と業務活用を両立するための判断基準を考えます。',
+    fmt:'30分・質疑なし／Enterprise・Growth 共通セッション' },
+  { t:'11:30', e:'12:00', type:'break', title:'休憩・転換（現地参加者向けに軽食あり）' },
   { t:'12:00', e:'12:30', id:'k2', tag:'KEYNOTE 1', title:'AIを事業変革につなぐ、実装と発注の判断', who:['kamoi'] },
   { t:'12:30', e:'12:45', type:'break', title:'休憩・転換' },
   { t:'12:45', e:'13:15', id:'common', tag:'COMMON SESSION', title:'AIを選ぶ・任せるための判断軸', who:['oda'] },
@@ -992,7 +1007,7 @@ window.bindSite = function(){
   var map = {
     phyLead: hold ? 'フィジカルAIの研究の現在地と、社会実装に向けた課題を語る、単独の基調講演です（題目は仮）。'
                   : 'ヒューマノイドと汎用ロボット研究の第一人者である尾形氏が、フィジカルAIの研究の現在地と、社会実装に向けた課題を語る、単独の基調講演です（題目は仮）。',
-    timeRange: first.t + ' – ' + last.e + '（案）',
+    timeRange: first.t + ' – ' + last.e + '（予定）',
     closingTime: closing ? closing.t + ' – ' + closing.e + '（予定）' : ''
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-bind]'), function(el){
@@ -1033,6 +1048,10 @@ window.__portrait=portrait;
 /* ---------- session lookup ---------- */
 var sessions={};
 PG.forEach(function(p){ if(p.id)sessions[p.id]=p; if(p.ent)sessions[p.ent.id]=p.ent; if(p.smb)sessions[p.smb.id]=p.smb; });
+/* 題目・概要が仮案の枠（draft:true）: SITE_FLAGS.showDraftSessions=false なら題目を Coming Soon に差し替え、概要は出さない */
+var SHOW_DRAFT=!(window.SITE_FLAGS&&window.SITE_FLAGS.showDraftSessions===false);
+Object.keys(sessions).forEach(function(k){var x=sessions[k]; if(x.draft&&!SHOW_DRAFT){x.title='Coming Soon';x.note='題目・概要は公開準備中です。';x.fmt=x.fmt||'';x.draftOff=true}});
+function draftTag(x,short){return (x.draft&&!x.draftOff)?(short?'題目は仮案':'題目・概要は仮案'):''}
 function timeOf(id){
   for(var i=0;i<PG.length;i++){var p=PG[i]; if(p.id===id||(p.ent&&p.ent.id===id)||(p.smb&&p.smb.id===id))return p.e?p.t+'–'+p.e:p.t}
   return '';
@@ -1048,17 +1067,17 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
 /* ---------- key visual: 主な登壇予定者（既存の写真・所属・氏名データを再利用。生成画像は使わない） ---------- */
 (function(){
   var host=$('#kvxG'); if(!host)return;
-  var ORDER=['narita','oda','ueno','ono','koshikawa','ogata'];   /* 左→右、上段→下段 */
+  var ORDER=['enami','oda','ueno','narita','ono','ogata'];   /* 左→右、上段→下段 */
   var list=ORDER.map(function(id){return byId[id]}).filter(function(s){return s&&s.photo&&s.name&&s.org});
   /* 所属は意味の切れ目だけで折り返す（略称・ロゴへの置換はしない） */
-  function orgHTML(o){return o.replace(/(ホールディングス|エージェント)$/,'<wbr>$1').replace(/ /g,'<wbr> ')}
+  function orgHTML(o){return o.replace(/(ホールディングス|エージェント)$/,'<wbr>$1').replace(/^日本(?=マイクロソフト)/,'日本<wbr>').replace(/ /g,'<wbr> ')}
   function render(items,textOnly){
     var n=textOnly?0:items.length;
     host.className='kvx-g'+(n>=6?' n6':n>=4?' n4':' ntx');
     host.innerHTML=items.map(function(s,i){
-      var cap='<span class="kvx-cap"><span class="kvx-org">'+orgHTML(s.org)+'</span><b class="kvx-nm">'+s.name+'</b></span>';
-      if(n<4)return '<div class="kvx-f" role="button" tabindex="0" data-kv="'+s.id+'" aria-label="'+s.org+' '+s.name+' のプロフィールを開く">'+cap+'</div>';
-      return '<div class="kvx-f'+(i>=4?' kvx-more':'')+'" role="button" tabindex="0" data-id="'+s.id+'" data-kv="'+s.id+'" aria-label="'+s.org+' '+s.name+' のプロフィールを開く"><span class="kvx-ph"><img src="'+s.photo+'" alt="" decoding="async"></span>'+cap+'</div>';
+      var ko=s.kvOrg||s.org, cap='<span class="kvx-cap"><span class="kvx-org">'+orgHTML(ko)+'</span><b class="kvx-nm">'+s.name+'</b></span>';
+      if(n<4)return '<div class="kvx-f" role="button" tabindex="0" data-kv="'+s.id+'" aria-label="'+ko+' '+s.name+' のプロフィールを開く">'+cap+'</div>';
+      return '<div class="kvx-f'+(i>=4?' kvx-more':'')+'" role="button" tabindex="0" data-id="'+s.id+'" data-kv="'+s.id+'" aria-label="'+ko+' '+s.name+' のプロフィールを開く"><span class="kvx-ph"><img src="'+s.photo+'" alt="" decoding="async"></span>'+cap+'</div>';
     }).join('');
   }
   render(list);
@@ -1084,7 +1103,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
     var ids=s.sessions||(s.session?[s.session]:[]);
     var ses=ids.length&&sessions[ids[0]];
     var pend=false;
-    var ssHTML=ids.length?ids.map(function(id){var x=sessions[id];return '<span class="mono">'+timeOf(id)+(x.slotStatus?'　'+x.slotStatus:'')+'</span><a href="#'+id+'" data-go="'+id+'">'+x.title+'</a>'}).join(''):'<span class="mono">Session</span>登壇セッション調整中';
+    var ssHTML=ids.length?ids.map(function(id){var x=sessions[id];return '<span class="mono">'+timeOf(id)+(x.slotStatus?'　'+x.slotStatus:'')+(draftTag(x,1)?'　'+draftTag(x,1):'')+'</span><a href="#'+id+'" data-go="'+id+'">'+x.title+'</a>'}).join(''):'<span class="mono">Session</span>登壇セッション調整中';
     html+='<article class="card'+(pend?' pend':'')+'" tabindex="0" role="button" data-sp="'+s.id+'" aria-label="'+s.name+'（'+stLabel(s)+'）のプロフィールを開く"><div class="ph'+(s.photo?' real':'')+'">'+photoHTML(s)+badge(s)+'</div><div class="meta">'+
       '<span class="org">'+s.org+'</span>'+
       '<h3 class="nm jp">'+s.name+(s.alias?'<small>'+s.alias+'</small>':'')+'</h3>'+
@@ -1113,7 +1132,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
     ul.innerHTML=ul.getAttribute('data-ses').split(',').map(function(id){
       var x=sessions[id]; if(!x)return '';
       var pend=(x.who||[]).some(isPending);
-      return '<li><a href="#'+id+'" data-go="'+id+'"><span class="mono">'+timeOf(id)+'</span>'+x.title+'</a>'+(pend?'<em class="pnd">登壇者調整中</em>':'')+'</li>';
+      return '<li><a href="#'+id+'" data-go="'+id+'"><span class="mono">'+timeOf(id)+'</span>'+x.title+'</a>'+(pend?'<em class="pnd">登壇者調整中</em>':'')+(draftTag(x,1)?'<em class="pnd">'+draftTag(x,1)+'</em>':'')+'</li>';
     }).join('');
   });
   $$('[data-track]').forEach(function(ul){
@@ -1154,7 +1173,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
   function ses(x,cls){
     var pend=(x.who||[]).some(isPending)||!!x.slotStatus;
     var chip=x.slotStatus?x.slotStatus:'登壇者調整中';
-    return '<div class="ses '+(cls||'')+(pend?' pending':'')+'" id="'+x.id+'"><span class="mono">'+x.tag+(pend?'<em class="chip-p">'+chip+'</em>':'')+'</span><h4 class="jp">'+x.title+'</h4>'+(x.note?'<p class="ses-note">'+x.note+'</p>':'')+(x.who&&x.who.length?'<div class="who">'+whoHTML(x.who,x.slotStatus)+'</div>':'')+'</div>';
+    return '<div class="ses '+(cls||'')+(pend?' pending':'')+'" id="'+x.id+'"><span class="mono">'+x.tag+(pend?'<em class="chip-p">'+chip+'</em>':'')+(draftTag(x)?'<em class="chip-p">'+draftTag(x)+'</em>':'')+'</span><h4 class="jp">'+x.title+'</h4>'+(x.note?'<p class="ses-note">'+x.note+'</p>':'')+(x.fmt?'<p class="ses-note ses-fmt">'+x.fmt+'</p>':'')+(x.who&&x.who.length?'<div class="who">'+whoHTML(x.who,x.slotStatus)+'</div>':'')+'</div>';
   }
   function mins(t,e){var m=/^(\d{1,2}):(\d\d)$/,a=m.exec(t),b=m.exec(e||'');return(a&&b)?(+b[1]*60+ +b[2])-(+a[1]*60+ +a[2]):0}
   function dur(p){var n=mins(p.t,p.e);return n>0?'<i class="dur">'+n+'分</i>':''}
@@ -1189,11 +1208,11 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
   function open(id){
     var s=byId[id]; if(!s)return;
     var ids=s.sessions||(s.session?[s.session]:[]), pend=false;
-    var sesHTML=ids.length?ids.map(function(id){var x=sessions[id];return '<div class="dsess"><span class="mono">'+timeOf(id)+(x.slotStatus?'　'+x.slotStatus:'')+'</span>'+x.title+(x.note?'<em class="pnd">'+x.note+'</em>':'')+'</div>'}).join(''):'<div class="dsess"><span class="mono">Session</span>登壇セッション調整中</div>';
+    var sesHTML=ids.length?ids.map(function(id){var x=sessions[id];return '<div class="dsess"><span class="mono">'+timeOf(id)+(x.slotStatus?'　'+x.slotStatus:'')+(draftTag(x,1)?'　'+draftTag(x,1):'')+'</span>'+x.title+(x.note?'<em class="pnd">'+x.note+'</em>':'')+(x.fmt?'<em class="pnd">'+x.fmt+'</em>':'')+'</div>'}).join(''):'<div class="dsess"><span class="mono">Session</span>登壇セッション調整中</div>';
     box.innerHTML='<div class="dlg-ph ph'+(s.photo?' real':'')+'">'+photoHTML(s)+'</div><div class="dlg-tx">'+
       '<span class="st-l '+(pend?'wait':'ok')+'">'+stLabel(s)+'</span>'+
       '<span class="org">'+s.org+'</span><h3 class="nm jp">'+s.name+(s.alias?'<small>'+s.alias+'</small>':'')+'</h3>'+
-      '<span class="en mono">'+s.en+'</span><p class="rl">'+(s.role||'')+'</p>'+
+      (s.en?'<span class="en mono">'+s.en+'</span>':'')+'<p class="rl">'+(s.role||'')+'</p>'+
       (s.bio.length?'<p class="mono lbl">Profile　経歴・実績</p><ul>'+s.bio.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>':'')+
       sesHTML+'</div>';
     if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open','');

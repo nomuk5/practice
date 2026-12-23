@@ -31,6 +31,10 @@ window.__portrait=portrait;
 /* ---------- session lookup ---------- */
 var sessions={};
 PG.forEach(function(p){ if(p.id)sessions[p.id]=p; if(p.ent)sessions[p.ent.id]=p.ent; if(p.smb)sessions[p.smb.id]=p.smb; });
+/* 題目・概要が仮案の枠（draft:true）: SITE_FLAGS.showDraftSessions=false なら題目を Coming Soon に差し替え、概要は出さない */
+var SHOW_DRAFT=!(window.SITE_FLAGS&&window.SITE_FLAGS.showDraftSessions===false);
+Object.keys(sessions).forEach(function(k){var x=sessions[k]; if(x.draft&&!SHOW_DRAFT){x.title='Coming Soon';x.note='題目・概要は公開準備中です。';x.fmt=x.fmt||'';x.draftOff=true}});
+function draftTag(x,short){return (x.draft&&!x.draftOff)?(short?'題目は仮案':'題目・概要は仮案'):''}
 function timeOf(id){
   for(var i=0;i<PG.length;i++){var p=PG[i]; if(p.id===id||(p.ent&&p.ent.id===id)||(p.smb&&p.smb.id===id))return p.e?p.t+'–'+p.e:p.t}
   return '';
@@ -46,17 +50,17 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
 /* ---------- key visual: 主な登壇予定者（既存の写真・所属・氏名データを再利用。生成画像は使わない） ---------- */
 (function(){
   var host=$('#kvxG'); if(!host)return;
-  var ORDER=['narita','oda','ueno','ono','koshikawa','ogata'];   /* 左→右、上段→下段 */
+  var ORDER=['enami','oda','ueno','narita','ono','ogata'];   /* 左→右、上段→下段 */
   var list=ORDER.map(function(id){return byId[id]}).filter(function(s){return s&&s.photo&&s.name&&s.org});
   /* 所属は意味の切れ目だけで折り返す（略称・ロゴへの置換はしない） */
-  function orgHTML(o){return o.replace(/(ホールディングス|エージェント)$/,'<wbr>$1').replace(/ /g,'<wbr> ')}
+  function orgHTML(o){return o.replace(/(ホールディングス|エージェント)$/,'<wbr>$1').replace(/^日本(?=マイクロソフト)/,'日本<wbr>').replace(/ /g,'<wbr> ')}
   function render(items,textOnly){
     var n=textOnly?0:items.length;
     host.className='kvx-g'+(n>=6?' n6':n>=4?' n4':' ntx');
     host.innerHTML=items.map(function(s,i){
-      var cap='<span class="kvx-cap"><span class="kvx-org">'+orgHTML(s.org)+'</span><b class="kvx-nm">'+s.name+'</b></span>';
-      if(n<4)return '<div class="kvx-f" role="button" tabindex="0" data-kv="'+s.id+'" aria-label="'+s.org+' '+s.name+' のプロフィールを開く">'+cap+'</div>';
-      return '<div class="kvx-f'+(i>=4?' kvx-more':'')+'" role="button" tabindex="0" data-id="'+s.id+'" data-kv="'+s.id+'" aria-label="'+s.org+' '+s.name+' のプロフィールを開く"><span class="kvx-ph"><img src="'+s.photo+'" alt="" decoding="async"></span>'+cap+'</div>';
+      var ko=s.kvOrg||s.org, cap='<span class="kvx-cap"><span class="kvx-org">'+orgHTML(ko)+'</span><b class="kvx-nm">'+s.name+'</b></span>';
+      if(n<4)return '<div class="kvx-f" role="button" tabindex="0" data-kv="'+s.id+'" aria-label="'+ko+' '+s.name+' のプロフィールを開く">'+cap+'</div>';
+      return '<div class="kvx-f'+(i>=4?' kvx-more':'')+'" role="button" tabindex="0" data-id="'+s.id+'" data-kv="'+s.id+'" aria-label="'+ko+' '+s.name+' のプロフィールを開く"><span class="kvx-ph"><img src="'+s.photo+'" alt="" decoding="async"></span>'+cap+'</div>';
     }).join('');
   }
   render(list);
@@ -82,7 +86,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
     var ids=s.sessions||(s.session?[s.session]:[]);
     var ses=ids.length&&sessions[ids[0]];
     var pend=false;
-    var ssHTML=ids.length?ids.map(function(id){var x=sessions[id];return '<span class="mono">'+timeOf(id)+(x.slotStatus?'　'+x.slotStatus:'')+'</span><a href="#'+id+'" data-go="'+id+'">'+x.title+'</a>'}).join(''):'<span class="mono">Session</span>登壇セッション調整中';
+    var ssHTML=ids.length?ids.map(function(id){var x=sessions[id];return '<span class="mono">'+timeOf(id)+(x.slotStatus?'　'+x.slotStatus:'')+(draftTag(x,1)?'　'+draftTag(x,1):'')+'</span><a href="#'+id+'" data-go="'+id+'">'+x.title+'</a>'}).join(''):'<span class="mono">Session</span>登壇セッション調整中';
     html+='<article class="card'+(pend?' pend':'')+'" tabindex="0" role="button" data-sp="'+s.id+'" aria-label="'+s.name+'（'+stLabel(s)+'）のプロフィールを開く"><div class="ph'+(s.photo?' real':'')+'">'+photoHTML(s)+badge(s)+'</div><div class="meta">'+
       '<span class="org">'+s.org+'</span>'+
       '<h3 class="nm jp">'+s.name+(s.alias?'<small>'+s.alias+'</small>':'')+'</h3>'+
@@ -111,7 +115,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
     ul.innerHTML=ul.getAttribute('data-ses').split(',').map(function(id){
       var x=sessions[id]; if(!x)return '';
       var pend=(x.who||[]).some(isPending);
-      return '<li><a href="#'+id+'" data-go="'+id+'"><span class="mono">'+timeOf(id)+'</span>'+x.title+'</a>'+(pend?'<em class="pnd">登壇者調整中</em>':'')+'</li>';
+      return '<li><a href="#'+id+'" data-go="'+id+'"><span class="mono">'+timeOf(id)+'</span>'+x.title+'</a>'+(pend?'<em class="pnd">登壇者調整中</em>':'')+(draftTag(x,1)?'<em class="pnd">'+draftTag(x,1)+'</em>':'')+'</li>';
     }).join('');
   });
   $$('[data-track]').forEach(function(ul){
@@ -152,7 +156,7 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
   function ses(x,cls){
     var pend=(x.who||[]).some(isPending)||!!x.slotStatus;
     var chip=x.slotStatus?x.slotStatus:'登壇者調整中';
-    return '<div class="ses '+(cls||'')+(pend?' pending':'')+'" id="'+x.id+'"><span class="mono">'+x.tag+(pend?'<em class="chip-p">'+chip+'</em>':'')+'</span><h4 class="jp">'+x.title+'</h4>'+(x.note?'<p class="ses-note">'+x.note+'</p>':'')+(x.who&&x.who.length?'<div class="who">'+whoHTML(x.who,x.slotStatus)+'</div>':'')+'</div>';
+    return '<div class="ses '+(cls||'')+(pend?' pending':'')+'" id="'+x.id+'"><span class="mono">'+x.tag+(pend?'<em class="chip-p">'+chip+'</em>':'')+(draftTag(x)?'<em class="chip-p">'+draftTag(x)+'</em>':'')+'</span><h4 class="jp">'+x.title+'</h4>'+(x.note?'<p class="ses-note">'+x.note+'</p>':'')+(x.fmt?'<p class="ses-note ses-fmt">'+x.fmt+'</p>':'')+(x.who&&x.who.length?'<div class="who">'+whoHTML(x.who,x.slotStatus)+'</div>':'')+'</div>';
   }
   function mins(t,e){var m=/^(\d{1,2}):(\d\d)$/,a=m.exec(t),b=m.exec(e||'');return(a&&b)?(+b[1]*60+ +b[2])-(+a[1]*60+ +a[2]):0}
   function dur(p){var n=mins(p.t,p.e);return n>0?'<i class="dur">'+n+'分</i>':''}
@@ -187,11 +191,11 @@ function isPending(k){ return k==='special'||k.indexOf('tbd:')===0; }
   function open(id){
     var s=byId[id]; if(!s)return;
     var ids=s.sessions||(s.session?[s.session]:[]), pend=false;
-    var sesHTML=ids.length?ids.map(function(id){var x=sessions[id];return '<div class="dsess"><span class="mono">'+timeOf(id)+(x.slotStatus?'　'+x.slotStatus:'')+'</span>'+x.title+(x.note?'<em class="pnd">'+x.note+'</em>':'')+'</div>'}).join(''):'<div class="dsess"><span class="mono">Session</span>登壇セッション調整中</div>';
+    var sesHTML=ids.length?ids.map(function(id){var x=sessions[id];return '<div class="dsess"><span class="mono">'+timeOf(id)+(x.slotStatus?'　'+x.slotStatus:'')+(draftTag(x,1)?'　'+draftTag(x,1):'')+'</span>'+x.title+(x.note?'<em class="pnd">'+x.note+'</em>':'')+(x.fmt?'<em class="pnd">'+x.fmt+'</em>':'')+'</div>'}).join(''):'<div class="dsess"><span class="mono">Session</span>登壇セッション調整中</div>';
     box.innerHTML='<div class="dlg-ph ph'+(s.photo?' real':'')+'">'+photoHTML(s)+'</div><div class="dlg-tx">'+
       '<span class="st-l '+(pend?'wait':'ok')+'">'+stLabel(s)+'</span>'+
       '<span class="org">'+s.org+'</span><h3 class="nm jp">'+s.name+(s.alias?'<small>'+s.alias+'</small>':'')+'</h3>'+
-      '<span class="en mono">'+s.en+'</span><p class="rl">'+(s.role||'')+'</p>'+
+      (s.en?'<span class="en mono">'+s.en+'</span>':'')+'<p class="rl">'+(s.role||'')+'</p>'+
       (s.bio.length?'<p class="mono lbl">Profile　経歴・実績</p><ul>'+s.bio.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>':'')+
       sesHTML+'</div>';
     if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open','');
