@@ -868,6 +868,8 @@ window.PROGRAM = [
   /* 12/10 調整案（榎並氏追加後は 10:55 開始）: 各セッション30分（開会挨拶のみ5分）、休憩・転換15分（開会後は休憩なしで次へ）、昼休憩なし。上野氏（サイバーエージェント）は15時以降のみ登壇可 → 15:45の枠 */
   /* 榎並氏追加（社内検討用の仮案）: 開会を10:55へ移動し、11:00–11:30にスペシャルセッション（30分・質疑なし・両トラック共通）、11:30–12:00は30分の休憩（現地参加者向けに軽食）。12:00以降は不変 */
   /* 12/26 追加: 1月追加予定の登壇者の枠（氏名・所属・役職は非公開のため記載しない。決定後に who・title・note を差し替え）。それに伴い開始を 10:10 へ前倒し（開会5分→30分→休憩15分→榎並氏 11:00） */
+  /* 12/26: 現地は9:30に受付開始（受付兼ネットワーキング。軽食・ドリンク）。配信・本編は10:10開始のため、時間割の開始時刻（timeRange）には含めない（type:'note'） */
+  { t:'9:30', type:'note', title:'現地受付開始・ネットワーキング（現地参加者向け・軽食とドリンクを用意予定）　9:30–10:10' },
   { t:'10:10', e:'10:15', type:'break-less', id:'open', tag:'OPENING', title:'開会挨拶・趣旨説明', who:['tbd:主催協会 理事による開会挨拶'] },
   { t:'10:15', e:'10:45', id:'ms0', tag:'SPECIAL SESSION', title:'Coming Soon（登壇者・題目は調整中）', who:['tbd:決定後にお知らせします'], slotStatus:'調整中', note:'追加の登壇者を調整中です。決定次第お知らせします。', fmt:'30分／Enterprise・Growth 共通セッション（予定）' },
   { t:'10:45', e:'11:00', type:'break', title:'休憩・転換' },
@@ -908,7 +910,7 @@ window.PROGRAM = [
 
 /* 時刻・題目などを、本データから画面の各所へ反映（開催概要・ファーストビュー・申込欄・注目セッション） */
 window.bindSite = function(){
-  var PG = window.PROGRAM, first = PG[0], last = null, i, closing = null;
+  var PG = window.PROGRAM, first = PG.filter(function(p){ return p.type !== 'note'; })[0], last = null, i, closing = null;
   for(i = PG.length - 1; i >= 0; i--){ if(PG[i].type !== 'party' && PG[i].e){ last = PG[i]; break; } }
   PG.forEach(function(p){ if(p.id === 'closing') closing = p; });
   var og = (window.SPEAKERS || []).filter(function(x){ return x.id === 'ogata'; })[0];
