@@ -78,7 +78,7 @@ window.PROGRAM = [
     note:'生成AIの全社展開を進めるうえで、社内情報をどこまで扱わせるか、AIエージェントにどこまで業務を任せるか。企業のAI導入支援の経験から、安全性と業務活用を両立するための判断基準を考えます。',
     fmt:'30分・質疑なし／Enterprise・Growth 共通セッション' },
   { t:'11:30', e:'12:00', type:'break', title:'休憩・転換（現地参加者向けに軽食あり）' },
-  { t:'12:00', e:'12:30', id:'k2', tag:'KEYNOTE 1', title:'AIを事業変革につなぐ、実装と発注の判断', who:['kamoi'] },
+  { t:'12:00', e:'12:30', id:'k2', tag:'KEYNOTE 1', title:'AI駆動経営は組織AXから始まる', who:['kamoi'] },
   { t:'12:30', e:'12:45', type:'break', title:'休憩・転換' },
   { t:'12:45', e:'13:15', id:'common', tag:'COMMON SESSION', title:'AIを選ぶ・任せるための判断軸', who:['oda'] },
   { t:'13:15', e:'13:30', type:'break', title:'休憩・2トラックへの切り替え' },
