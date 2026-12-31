@@ -1,0 +1,145 @@
+// 席割の判定ルール。画面(index.html)とテスト(rules.test.js)の両方から使う。
+(function (root) {
+  // 座席の並びは支配人くんNEXTの席割画面(夕食会場・2F)に合わせている
+  const SEATS = [
+    ['リベH', 1, 3], ['リベG', 2, 3], ['リベB', 3, 1], ['リベD', 3, 2], ['リベF', 3, 3],
+    ['リベA', 4, 1], ['リベC', 4, 2], ['リベE', 4, 3],
+    ['栞9', 1, 5], ['栞1', 1, 6], ['栞8', 2, 5], ['栞2', 2, 6], ['栞3', 2, 7],
+    ['栞7', 3, 5], ['栞5', 3, 6], ['栞4', 3, 7], ['栞6', 4, 5],
+  ].map(([id, row, col]) => ({ id, row, col }));
+
+  // ★は現場に未確認の仮の値
+  const DEFAULTS = {
+    half: SEATS.filter(s => s.id.startsWith('栞')).map(s => s.id), // ★半個室の席
+    cap: Object.fromEntries(SEATS.map(s => [s.id, 6])),            // ★定員
+    premium: '高リビ,露付',   // この文字を含む部屋タイプの大人は2階を優先(先に書いたものほど優先)
+    groupOn: true,            // ★大人だけの大人数は1階
+    groupMin: 5,
+  };
+
+  const naturally = (a, b) => a.localeCompare(b, 'ja', { numeric: true });
+  const people = b => b.adults + b.children;
+
+  // 備考に個室の希望があるか(「個室は不要」「個室風呂」などは除く)
+  function wantsPrivate(note) {
+    return note.split(/[。\n]/).some(s => {
+      const t = s.replace(/個室(付き)?(の)?(露天|風呂|トイレ)/g, '');
+      if (!t.includes('個室')) return false;
+      return !/個室[^。]{0,8}(不要|なし|なく|いりません|要りません|いらない|必要ありません|必要ない)|個室は結構/.test(t);
+    });
+  }
+
+  // 備考から子どもの同行が読み取れるか
+  function mentionsChild(note) {
+    const t = note.normalize('NFKC');
+    if (/(子供|子ども|お子)[^。\n]{0,6}(いません|おりません|なし)/.test(t)) return false;
+    if (/赤ちゃん|乳児|幼児|子供|子ども|お子|\d+\s*(ヶ月|か月|カ月|ケ月)の?(子|児|娘|息子)/.test(t)) return true;
+    return [...t.matchAll(/(\d+)\s*(歳|才)/g)].some(m => +m[1] <= 12);
+  }
+
+  const seatCare = note => /車椅子|車いす|足が|膝|椅子席|窓側|窓際|隣の席|近くの席|離れた席|席を離/.test(note);
+
+  const grade = (b, cfg) => // 上位の部屋なら優先順位(0が最上位)、それ以外は -1
+    cfg.premium.split(/[,、]/).map(s => s.trim()).filter(Boolean).findIndex(w => b.type.includes(w));
+  const isPremium = (b, cfg) => grade(b, cfg) >= 0;
+
+  // 1件の予約の希望会場を決める。rank が小さいほど先に席を取る
+  function judge(b, cfg) {
+    if (b.fee > 0) return { floor: 2, half: true, rank: 0, reason: '半個室料の登録あり' };
+    if (wantsPrivate(b.note)) return { floor: 2, half: true, rank: 1, reason: '備考に個室の希望あり(仮押さえ)' };
+    if (b.children > 0) return { floor: 1, reason: '子連れで、半個室の指定なし' };
+    if (cfg.groupOn && b.adults >= cfg.groupMin) return { floor: 1, reason: `大人${cfg.groupMin}名以上` };
+    if (isPremium(b, cfg)) return { floor: 2, half: false, rank: 2, reason: '大人のみ・上位の部屋' };
+    return { floor: 2, half: false, rank: 3, reason: '大人のみ・2階に空きあり' };
+  }
+
+  // 全予約の席案を作る。manual(手で直した分)はそのまま残す
+  function assign(bookings, cfg, previous = {}) {
+    const plan = {}, used = new Set(), queue = [];
+    for (const b of bookings) {
+      const p = previous[b.id];
+      if (p && p.manual) {
+        plan[b.id] = { ...p };
+        if (p.seat) used.add(p.seat);
+      } else queue.push({ b, j: judge(b, cfg) });
+    }
+    queue.sort((x, y) => (x.j.rank ?? 9) - (y.j.rank ?? 9)
+      || (x.j.rank === 2 ? grade(x.b, cfg) - grade(y.b, cfg) : 0) || people(y.b) - people(x.b) || naturally(x.b.rooms[0], y.b.rooms[0]));
+    for (const { b, j } of queue) {
+      const old = previous[b.id] || {};
+      const put = (floor, seat, reason) => { plan[b.id] = { floor, seat, reason, manual: false, ok: old.ok || '' }; };
+      if (j.floor === 1) { put(1, null, j.reason); continue; }
+      const isHalf = s => cfg.half.includes(s.id);
+      let free = SEATS.filter(s => !used.has(s.id) && cfg.cap[s.id] >= people(b));
+      if (j.half) free = free.filter(isHalf);
+      // 上位の部屋は半個室から、それ以外の大人は通常席から埋める
+      const halfFirst = j.half || j.rank === 2;
+      free.sort((x, y) => (isHalf(x) === isHalf(y) ? 0 : isHalf(x) === halfFirst ? -1 : 1)
+        || cfg.cap[x.id] - cfg.cap[y.id] || naturally(x.id, y.id));
+      if (free[0]) { used.add(free[0].id); put(2, free[0].id, j.reason); }
+      else if (j.half) put(2, null, j.reason);
+      else put(1, null, j.rank === 2 ? '上位の部屋だが、2階に合う空席なし' : '2階に合う空席なし');
+    }
+    return plan;
+  }
+
+  // 今の割り当てに対する確認事項。fix=true は直さないと確定できないもの
+  function check(b, p, cfg) {
+    const out = [], add = (text, fix = false) => out.push({ text, fix });
+    if (p.floor === 2 && !p.seat) add('2階の席が決まっていません', true);
+    if (b.fee > 0 && p.floor === 1) add('半個室料をいただいているのに1階です', true);
+    if (b.fee > 0 && p.seat && !cfg.half.includes(p.seat)) add('半個室料をいただいているのに半個室ではありません', true);
+    if (p.seat && people(b) > cfg.cap[p.seat]) add(`${p.seat}の定員${cfg.cap[p.seat]}名を超えています`);
+    if (!b.fee && wantsPrivate(b.note)) add('個室の希望がありますが、半個室料の登録がありません');
+    if (!b.children && mentionsChild(b.note)) add('備考に子どもの記載がありますが、小人0名です');
+    if (seatCare(b.note)) add('備考に席への配慮の希望があります');
+    if (!p.manual && p.floor === 1 && !b.children && isPremium(b, cfg) && !(cfg.groupOn && b.adults >= cfg.groupMin))
+      add('上位の部屋ですが、2階に合う空席がありません');
+    return out;
+  }
+
+  // 引用符・改行入りのCSV/TSVを行と列に分ける
+  function cells(text) {
+    const sep = text.split('\n')[0].includes('\t') ? '\t' : ',';
+    const rows = [[]]; let cur = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"' && cur === '') q = true;
+      else if (c === sep) { rows.at(-1).push(cur); cur = ''; }
+      else if (c === '\n') { rows.at(-1).push(cur); cur = ''; rows.push([]); }
+      else cur += c;
+    }
+    rows.at(-1).push(cur);
+    return rows.filter(r => r.some(c => c.trim()));
+  }
+
+  const COLUMNS = ['予約番号', '部屋', '部屋タイプ', '代表者', '大人', '小人', '半個室料', '備考'];
+
+  function parse(text) {
+    const rows = cells(text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
+    if (rows.length < 2) throw new Error('見出し行と、1件以上の予約が必要です');
+    const head = rows[0].map(s => s.trim());
+    const missing = COLUMNS.filter(c => !head.includes(c));
+    if (missing.length) throw new Error(`見出しに「${missing.join('」「')}」がありません`);
+    const seen = new Set();
+    return rows.slice(1).map((r, i) => {
+      const get = c => (r[head.indexOf(c)] ?? '').trim();
+      const num = c => {
+        const v = get(c).normalize('NFKC').replace(/,/g, '');
+        if (v !== '' && !/^\d+$/.test(v)) throw new Error(`${i + 2}行目の「${c}」が数字ではありません`);
+        return +v;
+      };
+      const b = { id: get('予約番号'), rooms: get('部屋').split(/[\/・、\s]+/).filter(Boolean), type: get('部屋タイプ'),
+        name: get('代表者'), adults: num('大人'), children: num('小人'), fee: num('半個室料'), note: get('備考') };
+      if (!b.id || !b.rooms.length) throw new Error(`${i + 2}行目に予約番号か部屋がありません`);
+      if (!people(b)) throw new Error(`${i + 2}行目の人数が0名です`);
+      if (seen.has(b.id)) throw new Error(`予約番号「${b.id}」が重複しています`);
+      seen.add(b.id);
+      return b;
+    });
+  }
+
+  const api = { SEATS, DEFAULTS, COLUMNS, people, wantsPrivate, mentionsChild, judge, assign, check, parse };
+  if (typeof module !== 'undefined') module.exports = api; else root.Rules = api;
+})(this);
