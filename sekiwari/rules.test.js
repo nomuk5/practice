@@ -77,5 +77,5 @@ test('取り込み: 引用符・タブ・エラー', () => {
 test('サンプルは全件が割り当たる', () => {
   const list = R.parse(SAMPLE), plan = R.assign(list, cfg);
   assert.equal(list.length, 22);
-  for (const b of list) assert.ok(plan[b.id].floor === 1 || plan[b.id].seat, b.id);
+  for (const b of list) assert.ok(plan[b.id].floor === 1 || (plan[b.id].floor === 0 && !b.dinner && !b.breakfast) || plan[b.id].seat, b.id);
 });
