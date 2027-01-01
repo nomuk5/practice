@@ -79,3 +79,15 @@ test('サンプルは全件が割り当たる', () => {
   assert.equal(list.length, 22);
   for (const b of list) assert.ok(plan[b.id].floor === 1 || (plan[b.id].floor === 0 && !b.dinner && !b.breakfast) || plan[b.id].seat, b.id);
 });
+
+test('5名以上は子どもも数えて1階。半個室料があるときだけ2階', () => {
+  const b = o => ({ id: '1', rooms: ['201'], type: '和室', name: '見本', adults: 2, children: 0, fee: 0, note: '', ...o });
+  const floor = o => R.judge(b(o), R.DEFAULTS).floor;
+  assert.equal(floor({ adults: 4 }), 2);
+  assert.equal(floor({ adults: 5 }), 1);
+  assert.equal(R.judge(b({ adults: 3, children: 2 }), R.DEFAULTS).reason, '5名以上');
+  assert.equal(floor({ adults: 5, type: '高リビ' }), 1);
+  assert.equal(floor({ adults: 5, note: '個室を希望します' }), 1);
+  assert.equal(floor({ adults: 4, children: 1, note: '個室を希望します' }), 1);
+  assert.equal(floor({ adults: 4, children: 1, fee: 4 }), 2);
+});

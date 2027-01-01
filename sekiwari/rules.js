@@ -13,7 +13,7 @@
     half: SEATS.filter(s => s.id.startsWith('栞') || s.id === 'リベH').map(s => s.id), // 半個室の席(現場に確認済み)
     cap: Object.fromEntries(SEATS.map(s => [s.id, 6])),            // ★定員
     premium: '高リビ,露付',   // この文字を含む部屋タイプの大人は2階を優先(先に書いたものほど優先)
-    groupOn: true,            // ★大人だけの大人数は1階
+    groupOn: true,            // 大人数は1階(子どもも1人と数える)
     groupMin: 5,
     keep: true,               // 支配人くんNEXTで登録済みの席は動かさない
   };
@@ -44,12 +44,14 @@
     cfg.premium.split(/[,、]/).map(s => s.trim()).filter(Boolean).findIndex(w => b.type.includes(w));
   const isPremium = (b, cfg) => grade(b, cfg) >= 0;
 
+  const isGroup = (b, cfg) => cfg.groupOn && people(b) >= cfg.groupMin;
+
   // 1件の予約の希望会場を決める。rank が小さいほど先に席を取る
   function judge(b, cfg) {
     if (b.fee > 0) return { floor: 2, half: true, rank: 0, reason: '半個室料の登録あり' };
+    if (isGroup(b, cfg)) return { floor: 1, reason: `${cfg.groupMin}名以上` };
     if (wantsPrivate(b.note)) return { floor: 2, half: true, rank: 1, reason: '備考に個室の希望あり(仮押さえ)' };
     if (b.children > 0) return { floor: 1, reason: '子連れで、半個室の指定なし' };
-    if (cfg.groupOn && b.adults >= cfg.groupMin) return { floor: 1, reason: `大人${cfg.groupMin}名以上` };
     if (isPremium(b, cfg)) return { floor: 2, half: false, rank: 2, reason: '大人のみ・上位の部屋' };
     return { floor: 2, half: false, rank: 3, reason: '大人のみ・2階に空きあり' };
   }
@@ -110,7 +112,7 @@
     if (!b.fee && wantsPrivate(b.note)) add('個室の希望がありますが、半個室料の登録がありません');
     if (!b.children && mentionsChild(b.note)) add('備考に子どもの記載がありますが、小人0名です');
     if (seatCare(b.note)) add('備考に席への配慮の希望があります');
-    if (!p.manual && !(cfg.keep && b.reg) && p.floor === 1 && !b.children && isPremium(b, cfg) && !(cfg.groupOn && b.adults >= cfg.groupMin))
+    if (!p.manual && !(cfg.keep && b.reg) && p.floor === 1 && !b.children && isPremium(b, cfg) && !isGroup(b, cfg))
       add('上位の部屋ですが、2階に合う空席がありません');
     return out;
   }
