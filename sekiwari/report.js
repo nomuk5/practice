@@ -27,6 +27,8 @@
   function parseReport(rows) {
     const d = rows.find(r => r.some(c => c.trim() === '利用予定表')).filter(c => c.trim());
     const date = d.slice(0, d.indexOf('利用予定表')).join('').replace(/(日)(.)曜日$/, '$1($2)');
+    // 古いCSVの選び間違いに気づけるよう、作成日時も返す
+    const made = rows.flat().map(c => c.match(/作成日[：:]\s*(\d+)\/(\d+)\/(\d+)\s+(\d+:\d+)/)).find(Boolean)?.slice(1) || null;
     let heads = null; const groups = [];
     for (const r of rows) {
       const t = r.map(c => c.trim());
@@ -48,7 +50,7 @@
     }
     if (!groups.length) throw new Error('予約が1件も見つかりません');
     const seen = {};
-    return { date, bookings: groups.map(g => {
+    return { date, made, bookings: groups.map(g => {
       const all = k => g.rows.flatMap(r => r[k] || []);
       const lines = g.who.split('\n').map(s => s.trim()), count = lines.slice(1).join(' ').normalize('NFKC');
       const sum = k => [...count.matchAll(new RegExp(k + '(\\d+)', 'g'))].reduce((n, m) => n + +m[1], 0);

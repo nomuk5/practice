@@ -3,7 +3,7 @@ const R = require('./rules.js'), P = require('./report.js');
 // 実物と同じ列の位置で作った、架空の利用予定表
 const line = o => Array.from({ length: 54 }, (_, i) => o[i] === undefined ? '' : /[",\n]/.test(o[i]) ? `"${o[i].replace(/"/g, '""')}"` : o[i]).join(',');
 const HEAD = [
-  { 0: '1', 3: '月', 4: '23', 5: '日', 6: '土', 8: '曜日', 35: '利用予定表' }, { 52: '頁：1/1', 53: '帳票番号：11010004' }, { 52: '作成者：テスト' }, {},
+  { 0: '1', 3: '月', 4: '23', 5: '日', 6: '土', 8: '曜日', 35: '利用予定表' }, { 52: '頁：1/1', 53: '帳票番号：11010004' }, { 52: '作成者：テスト' }, { 52: '作成日：2027/01/01 13:17:16' },
   { 7: '泊目/', 12: '宿泊', 29: '日帰' },
   { 0: '親部屋', 2: '利用者名/人数(内女性)', 7: '到着', 10: '部屋', 12: '大人', 13: '小A', 15: '小B', 17: '小C', 19: '小D', 21: '添乗員', 23: '乗務員', 29: '大人', 31: '小人',
     33: '商品/入金', 37: '単価', 39: 'サ税入', 41: '宿', 43: '昼食', 45: '夕食', 47: '朝食', 49: '会場', 50: 'チャンネル', 51: '企画/フロント備考/料理備考/会計備考' }];
@@ -16,10 +16,10 @@ const BODY = [
   { 1: '410', 2: 'TEST FOUR\n　宿:大2', 7: '1/1', 9: '410', 32: '大人2食付', 34: '2', 36: '25,410', 44: '海', 46: '朝食', 51: '《企画》定番\n添い寝0才' },
   { 1: '999', 2: 'テスト五\n　宿:大2', 7: '1/1', 9: '999', 32: '大人2食付', 34: '2', 36: '25,410', 44: '海', 46: '朝食', 48: '1F海女笛(18:00～)' }];
 const read = (...rows) => P.parseReport(R.cells(rows.map(line).join('\n')));
-const { date, bookings } = read(...HEAD, ...BODY), by = Object.fromEntries(bookings.map(b => [b.id, b]));
+const { date, made, bookings } = read(...HEAD, ...BODY), by = Object.fromEntries(bookings.map(b => [b.id, b]));
 
 test('複数行・複数室を1組にまとめる', () => {
-  assert.equal(date, '1月23日(土)'); assert.equal(bookings.length, 5);
+  assert.equal(date, '1月23日(土)'); assert.deepEqual(made, ['2027', '01', '01', '13:17']); assert.equal(bookings.length, 5);
   const b = by['305'];
   assert.deepEqual([b.rooms, b.adults, b.children, b.fee, b.name], [['305', '306'], 4, 1, 4, 'テスト一']);
   assert.deepEqual(b.reg, { floor: 2, seat: '栞3' });

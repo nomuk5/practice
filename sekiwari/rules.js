@@ -139,7 +139,8 @@
     if (rows.length < 2) throw new Error('見出し行と、1件以上の予約が必要です');
     const head = rows[0].map(s => s.trim());
     const missing = COLUMNS.filter(c => !head.includes(c));
-    if (missing.length) throw new Error(`利用予定表（A3横）のCSVではないようです。貼り付けた表の場合は、見出しに「${missing.join('」「')}」がありません`);
+    if (missing.length === COLUMNS.length) throw new Error('別のファイルのようです。支配人くんNEXTの「利用予定表（A3横）」を「CSV ファイル」で保存し、そのファイルを選んでください。');
+    if (missing.length) throw new Error(`表に「${missing.join('」「')}」の欄がありません`);
     const seen = new Set();
     return rows.slice(1).map((r, i) => {
       const get = c => (r[head.indexOf(c)] ?? '').trim();

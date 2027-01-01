@@ -1,271 +1,296 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>席割の確認</title>
-<meta name="claude:search" content="旅館の食事会場の席割を自動で提案し、人が確認して直すための試作画面。予約一覧から1階か2階かと2階の席を決め、理由と要確認の予約を示す。座席図をクリックして席を変え、確定した一覧をコピーする。seating planner, table assignment, restaurant floor plan.">
+<meta name="claude:search" content="旅館の食事会場の席割を3つの画面で進める道具。予約システムのCSVを選ぶと席の案ができ、座席図で直し、入力する内容を1件ずつチェックしながら予約システムに入れる。seating planner, table assignment, restaurant floor plan, checklist.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191c);--ink:light-dark(#14262b,#e8f0ef);--sub:light-dark(#50646a,#a3b6b8);--line:light-dark(#cfd9da,#33464b);
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191c);--ink:light-dark(#14262b,#e8f0ef);--sub:light-dark(#4a5e64,#a9bbbd);--line:light-dark(#cfd9da,#33464b);
 --sea:light-dark(#0b4a57,#0a3640);--sea2:light-dark(#0f5e6e,#124956);--half:light-dark(#fdf1d8,#473816);--norm:light-dark(#fff,#1d2c31);--seatink:light-dark(#14262b,#f0f5f4);--red:light-dark(#b8321a,#ff9076);--redbg:light-dark(#fdece7,#3d1f18);--pick:light-dark(#e3f0f2,#1b343b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
-h1{font-size:32px;line-height:1.1;margin:0}h2{font-size:19px;margin:0}p{margin:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0}h2{font-size:22px;line-height:1.3;margin:0}p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
-button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
-button:disabled{opacity:.5;cursor:default}
+button{min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+button[aria-pressed=true]{background:var(--sea2);border-color:var(--sea2);color:#fff;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
 .main{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1b0d09);font-weight:700}
 :focus-visible{outline:3px solid light-dark(#e0772e,#ffb06b);outline-offset:2px}
-input,select,textarea{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--sea2);vertical-align:-4px;margin-right:6px}
-.g{padding-inline:max(16px,3vw)}
-header{padding-block:18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sub{color:var(--sub);font-size:14px}
+input,select,textarea{min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:var(--sea2);vertical-align:-4px;margin:0 8px 0 0}
+.g{padding-inline:max(16px,3vw)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sub{color:var(--sub);font-size:15px}
+nav{background:var(--sea);color:#fff}
+nav ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}
+nav button{width:100%;min-height:60px;border:0;border-radius:0;background:transparent;color:#fff;text-align:left;padding:8px 10px;border-bottom:5px solid transparent;line-height:1.25}
+nav button[aria-current=step]{border-color:#ffb35c;font-weight:700;background:var(--sea2)}nav button:disabled{opacity:.6}
+.head{padding-block:18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.note{background:var(--redbg);color:var(--red);font-weight:700;padding:12px 16px;border-radius:8px}
+#p1{max-width:1000px;padding-block:28px 40px;display:grid;gap:24px}
+.drop{background:var(--sea);color:#fff;border-radius:12px;padding:clamp(28px,6vw,60px) 20px;text-align:center;display:grid;gap:14px;justify-items:center;border:4px dashed transparent}
+.drop.over{border-color:#ffb35c}.drop .main{font-size:24px;min-height:72px;padding:12px 36px}.drop .sub{color:#c6dde0}
+.how{margin:0;padding:0;list-style:none;counter-reset:n}.how li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.how li::before{content:counter(n);font-size:26px;font-weight:700;color:var(--red)}
 .work{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-top:1px solid var(--line)}
-.plan{background:var(--sea);color:#fff;padding-block:18px 24px}
-.stick{position:sticky;top:12px}
-.plan .sub{color:#c6dde0}
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 10px repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
-.zone{font-size:14px;font-weight:700;grid-row:1}
-.seat{min-height:92px;padding:6px 7px;text-align:left;display:flex;flex-direction:column;gap:1px;background:var(--norm);color:var(--seatink);border:2px solid transparent;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
-.seat.half{background:var(--half)}.seat.empty{background:transparent;color:#fff;border:2px dashed #7fa9b0}
-.seat.empty.half{border-color:#efc878}
-.seat.warn{border-color:light-dark(#d8432a,#ff9076)}.seat.sel{outline:4px solid #ffb35c;outline-offset:0}
-.seat b{font-size:15px}
-.one{margin-top:18px;border-top:1px solid #4d818b;padding-top:12px}
-.one .row{margin-top:8px}.one button{color:#fff;background:var(--sea2);border-color:#4d818b;font-size:14px}
-.one button.sel{outline:4px solid #ffb35c}
-.list{padding-block:18px 24px}
-.tools{margin:12px 0}
-.tools input{flex:1 1 140px}
-.bk{border-top:1px solid var(--line)}
-.bk>button{width:100%;border:0;border-radius:0;text-align:left;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 8px;background:transparent}
-.bk.open{background:var(--pick)}
-.bk .rm{font-weight:700;font-size:17px;line-height:1.2}
-.to{font-weight:700;text-align:right;white-space:nowrap}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red);background:var(--redbg);border-radius:4px;padding:0 6px}
-.done{color:var(--sub);background:transparent;padding:0}
-.det{padding:2px 8px 16px;display:grid;gap:10px}
-.det blockquote{margin:0;padding:8px 12px;background:var(--bg);border-radius:6px;white-space:pre-wrap}
-.det ul{margin:0;padding-left:1.2em;color:var(--red);font-weight:500}
-.msg{min-height:24px;font-weight:500}
-section.more{border-top:1px solid var(--line);padding-block:22px}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-details{border-top:1px solid var(--line);padding-block:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}summary::before{content:"＋";margin-right:8px}details[open] summary::before{content:"−"}
-.set{display:grid;gap:14px;padding-bottom:16px;max-width:820px}
-.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 18px}.caps div{display:flex;gap:8px;align-items:center}.caps b{width:44px}.caps input[type=number]{width:66px}
-textarea{width:100%;min-height:150px;font-size:16px}
+.plan{background:var(--sea);color:#fff;padding-block:18px 24px}.stick{position:sticky;top:12px}.plan .sub{color:#c6dde0}
+.plan .row button{background:transparent;border-color:#7fa9b0}.plan .row button[aria-pressed=true]{background:#fff;color:#0b4a57}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 10px repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.zone{font-size:15px;font-weight:700;grid-row:1}
+.seat{min-height:96px;padding:6px 7px;text-align:left;display:flex;flex-direction:column;background:var(--norm);color:var(--seatink);border:3px solid transparent;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.seat.half{background:var(--half)}.seat.empty{background:transparent;color:#fff;border:2px dashed #7fa9b0}.seat.empty.half{border-color:#efc878}
+.seat.warn{border-color:light-dark(#d8432a,#ff9076)}.seat.sel{outline:5px solid #ffb35c;outline-offset:0}.seat b{font-size:17px}
+.moving .seat.empty{background:#ffffff2b}
+.one{margin-top:18px;border-top:1px solid #4d818b;padding-top:12px}.one .row{margin-top:8px}.one .row button{background:var(--sea2);font-size:15px}.one .row button.sel{outline:5px solid #ffb35c}
+.list{padding-block:18px 24px}.msg{min-height:28px;font-weight:700;margin-bottom:10px}
+.bk{border-top:1px solid var(--line)}.bk.open{background:var(--pick)}
+.bk>button{width:100%;border:0;border-radius:0;text-align:left;display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 8px;background:transparent}
+.rm{font-weight:700;font-size:19px;line-height:1.2}.to{font-weight:700;text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:15px;font-weight:700;color:var(--red);background:var(--redbg);border-radius:4px;padding:0 7px}
+.det{padding:2px 8px 18px;display:grid;gap:12px}.det blockquote{margin:0;padding:10px 14px;background:var(--bg);border-radius:8px;white-space:pre-wrap}
+.det ul{margin:0;padding-left:1.2em;color:var(--red);font-weight:700}
+#p3{max-width:1000px;padding-bottom:40px;display:grid;gap:30px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;flex:1 1 200px}.bar i{display:block;height:100%;background:var(--sea2)}
+.do{margin-top:12px}.do label{display:grid;grid-template-columns:36px minmax(70px,110px) minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 10px;border-top:1px solid var(--line);cursor:pointer}
+.do input{width:28px;height:28px}.do .val{font-size:22px;font-weight:700;text-align:right}.do label:has(:checked){opacity:.5;background:var(--pick)}
+details{border-top:1px solid var(--line);padding-block:6px}summary{min-height:48px;display:flex;align-items:center;cursor:pointer}summary::before{content:"＋";margin-right:8px}details[open] summary::before{content:"−"}
+.set{display:grid;gap:16px;padding-bottom:18px;max-width:860px}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px}.caps div{display:flex;gap:10px;align-items:center}.caps b{width:52px}.caps input[type=number]{width:76px}
+textarea{width:100%;min-height:130px}
 @media(max-width:860px){.work{grid-template-columns:minmax(0,1fr)}.stick{position:static}}
-@media(max-width:480px){.map{gap:4px;grid-template-columns:repeat(3,minmax(0,1fr)) 2px repeat(3,minmax(0,1fr))}.seat{padding:4px;min-height:84px}.seat .nm,.seat .ct{display:none}.bk>button{grid-template-columns:62px minmax(0,1fr) auto}}
+@media(max-width:520px){nav button{font-size:15px}.map{gap:4px;grid-template-columns:repeat(3,minmax(0,1fr)) 2px repeat(3,minmax(0,1fr))}.seat{padding:4px;min-height:84px}.seat .nm,.seat .ct{display:none}.bk>button{grid-template-columns:58px minmax(0,1fr) auto}.do label{grid-template-columns:32px 62px minmax(0,1fr) auto}}
 </style></head><body>
-<header class="g">
-  <div style="flex:1 1 260px"><h1>席割の確認</h1><p class="sub" id="src"></p></div>
-  <div class="row" role="group" aria-label="食事"><button id="m-dinner" data-meal="dinner">夕食</button><button id="m-breakfast" data-meal="breakfast">朝食</button></div>
-  <div class="row"><button id="open">CSVを読み込む</button><input type="file" id="file" accept=".csv,.tsv,.txt" hidden><button id="undo">元に戻す</button><button id="redo-plan">席案を作り直す</button><button id="fix" class="main">この席割で確定</button></div>
-</header>
-<div class="work">
-  <div class="plan g"><div class="stick">
-    <div class="row" style="justify-content:space-between"><h2>2階</h2><span class="sub" id="cnt2"></span></div>
-    <p class="sub" id="hint"></p>
-    <div class="map" id="map"></div>
-    <div class="one"><div class="row" style="justify-content:space-between"><h2>1階 宴会場</h2><span class="sub" id="cnt1"></span></div>
-    <p class="sub">席は現地で決めます</p><div class="row" id="one"></div></div>
-  </div></div>
-  <div class="list g">
-    <p class="msg" id="msg" role="status"></p><p class="sub" id="same" hidden></p><label id="keepbox" hidden><input type="checkbox" id="keep"><span id="keept"></span></label>
-    <div class="row tools"><span class="row" id="filters" role="group" aria-label="絞り込み"></span><input id="q" type="search" placeholder="部屋・名前・備考で検索" aria-label="検索"></div>
-    <div id="list"></div>
-  </div>
-</div>
-<section class="more g" id="out" hidden><div class="row" style="justify-content:space-between"><h2 id="outh"></h2><button id="copy">一覧をコピー</button></div>
-  <p class="sub">支配人くんNEXTへは、会場（1階か2階）、席の順に入力します。コピーした一覧はExcelに貼り付けられます。</p>
-  <div class="scroll"><table><thead><tr><th>部屋</th><th>代表者</th><th>人数</th><th>会場</th><th>席</th><th>支配人くんへの入力</th><th>決めた理由</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section class="more g">
-  <details id="d-set"><summary>判定の設定</summary><div class="set">
-    <p class="sub">半個室は栞の全席とリベHです。定員は、現場に確認するまでの仮の数字です。変更すると、手で直した予約以外の席案を作り直します。</p>
-    <label>2階を優先する部屋タイプ（この文字を含む部屋。先に書いたものほど優先）<br><input id="premium" style="width:100%"></label>
-    <div class="row"><label><input type="checkbox" id="groupOn">大人だけの大人数は1階にする</label><label><input type="number" id="groupMin" min="2" max="30" style="width:76px"> 名以上</label></div>
-    <div class="caps" id="caps"></div>
-    <div><button id="defaults">初期設定に戻す</button></div>
-  </div></details>
-  <details id="d-in"><summary>CSVの出し方・表の貼り付け</summary><div class="set">
-    <p>支配人くんNEXTの「台帳」→「予約管理台帳」で日付を選び、「利用予定表（A3横）」だけにチェックを入れて「印刷」を押します。プレビューの「ファイル」→「ドキュメントのエクスポート」→「CSV ファイル」で保存し、画面上の「CSVを読み込む」で選んでください。データはこの画面の中だけで処理し、外部へ送信しません。</p>
-    <p class="sub">Excelの表を貼り付けることもできます。見出しは、予約番号・部屋・部屋タイプ・代表者・大人・小人・半個室料（人数）・備考です。複数の部屋は「305/306」と書きます。</p>
-    <label>貼り付け<br><textarea id="paste" spellcheck="false"></textarea></label>
-    <p id="err" role="alert" style="color:var(--red);font-weight:700"></p>
-    <div class="row"><button id="load">この予約で席案を作る</button><button id="sample">架空データに戻す</button></div>
-  </div></details>
-  <p class="sub" style="padding-top:10px">試作品です。備考は決まった言葉を探して読み取るため、言い回しによっては見落とします。子連れは原則1階の案を出します。館の都合などで栞にする場合は、予約を選んで席を変更してください。</p>
-</section>
+<nav aria-label="手順"><ol class="g"><li><button id="n1" data-step="1">1 CSVを選ぶ</button></li><li><button id="n2" data-step="2">2 席を確認</button></li><li><button id="n3" data-step="3">3 入力する</button></li></ol></nav>
+
+<main id="p1" class="g">
+  <h1>席割をはじめる</h1>
+  <p class="note" id="err" role="alert" hidden></p>
+  <div class="drop" id="drop"><button class="main" id="open">CSVファイルを選ぶ</button><input type="file" id="file" hidden>
+    <p>選ぶと、席の案がすぐにできます</p><p class="sub">ファイルをここに置いても読み込めます。お客様の情報は外部へ送信しません。</p></div>
+  <section><h2>CSVの出し方（支配人くんNEXT）</h2><ol class="how" style="margin-top:10px">
+    <li><span>上のメニューの<b>「台帳」→「予約管理台帳」</b>を開く</span></li><li><span><b>日付</b>を選び、<b>「利用予定表（A3横）」</b>だけにチェックを入れて<b>「印刷」</b>を押す</span></li>
+    <li><span>開いた画面で<b>「ファイル」→「ドキュメントのエクスポート」→「CSV ファイル」</b>を選び、保存する</span></li></ol></section>
+  <div><button id="sample">練習用のデータで試す</button></div>
+  <div><details id="d-set"><summary>設定（ふだんは変更しません）</summary><div class="set">
+    <p class="sub">定員は、現場に確認するまでの仮の数字です。</p>
+    <label><input type="checkbox" id="keep">支配人くんNEXTで登録済みの席は動かさない</label>
+    <div class="row"><label><input type="checkbox" id="groupOn">大人だけの大人数は1階にする</label><label><input type="number" id="groupMin" min="2" max="30" style="width:84px"> 名以上</label></div>
+    <label>2階を優先する部屋タイプ（先に書いたものほど優先）<br><input id="premium" style="width:100%"></label>
+    <div class="caps" id="caps"></div><div><button id="defaults">最初の設定に戻す</button></div></div></details>
+  <details id="d-in"><summary>Excelの表を貼り付ける</summary><div class="set"><p class="sub">見出しは、予約番号・部屋・部屋タイプ・代表者・大人・小人・半個室料（人数）・備考です。複数の部屋は「305/306」と書きます。</p>
+    <textarea id="paste" aria-label="表の貼り付け" spellcheck="false"></textarea><div><button id="load">この表で席の案を作る</button></div></div></details></div>
+</main>
+
+<main id="p2" hidden>
+  <div class="head g"><div><h1 class="ttl"></h1><p class="sub" id="src"></p></div>
+    <div class="row"><button id="undo">元に戻す</button><button id="reset">最初の案に戻す</button><button id="next" class="main">入力に進む</button></div></div>
+  <p class="note g" id="old" hidden style="border-radius:0"></p>
+  <div class="work"><div class="plan g"><div class="stick">
+      <div class="row" style="justify-content:space-between"><div class="row" role="group" aria-label="食事"><button id="m-dinner" data-meal="dinner">夕食</button><button id="m-breakfast" data-meal="breakfast">朝食</button></div><span class="sub" id="same"></span></div>
+      <p id="hint" style="margin-top:12px;min-height:28px"></p>
+      <div class="map" id="map"></div>
+      <div class="one"><h2>1階 宴会場 <span class="sub" id="cnt1"></span></h2><p class="sub">席は現地で決めます</p><div class="row" id="one"></div></div>
+    </div></div>
+    <div class="list g"><p class="msg" id="msg" role="status"></p><div id="list"></div></div></div>
+</main>
+
+<main id="p3" class="g" hidden>
+  <div class="head" style="padding-bottom:0"><div><h1 class="ttl"></h1><p>支配人くんNEXTに入力したら、チェックを入れてください。</p></div><div class="row"><button id="back">席を直す</button><button id="copy">一覧をコピー</button></div></div>
+  <div class="row"><div class="bar"><i id="barin"></i></div><b id="prog" role="status"></b></div>
+  <section id="do1"><h2>まず、予約を開いて「会場」を入れる</h2><div class="do" id="doF"></div></section>
+  <section id="do2"><h2>次に、「席割」の画面で席を入れる</h2><div class="do" id="doS"></div></section>
+  <section id="do3"><h2>朝食だけ、夕食と違う予約</h2><div class="do" id="doB"></div></section>
+  <p class="sub" id="regd"></p>
+</main>
 <script src="rules.js"></script><script src="report.js"></script><script src="sample.js"></script>
 <script>
 {
 const R = Rules, $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const copyOf = o => JSON.parse(JSON.stringify(o));
-const MEALS = { dinner: '夕食', breakfast: '朝食' }, KEY = 'sekiwari-settings-2';
-let cfg = copyOf(R.DEFAULTS), S, undo = [], ui = { meal: 'dinner', sel: null, filter: 'all' };
-try {
-  const old = JSON.parse(localStorage.getItem('sekiwari-settings-1') || 'null'); // 前の版の設定。リベHは半個室と判明したので足す
-  if (old && !old.half.includes('リベH')) old.half.push('リベH');
-  cfg = { ...cfg, ...(JSON.parse(localStorage.getItem(KEY) || 'null') || old) };
-} catch {}
-const saveCfg = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch {} };
+const MEALS = { dinner: '夕食', breakfast: '朝食' }, KEY = 'sekiwari-settings-2', WORK = 'sekiwari-work-1';
+const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const old1 = read('sekiwari-settings-1'); // 最初の版の設定。リベHは半個室と判明したので足す
+if (old1?.half && !old1.half.includes('リベH')) old1.half.push('リベH');
+let cfg = { ...copyOf(R.DEFAULTS), ...(read(KEY) || old1) }, S = null, undo = [], ui = { step: 1, meal: 'dinner', sel: null };
 
 // 朝食は原則夕食と同じ席。朝食だけ変えた予約を S.over に持つ
 const isB = () => ui.meal === 'breakfast';
-const NONE = { floor: 0, seat: null, manual: false, ok: '', reason: '' };
-const plan = () => { const p = isB() ? { ...S.plan, ...S.over } : { ...S.plan };
-  for (const b of S.bookings) if (!R.eats(b, ui.meal)) p[b.id] = { ...NONE, ok: p[b.id].ok, reason: R.eats(b, isB() ? 'dinner' : 'breakfast') ? `${isB() ? '夕食' : '朝食'}のみの予約` : '食事なしの予約' };
+const planOf = meal => { const B = meal === 'breakfast', p = B ? { ...S.plan, ...S.over } : { ...S.plan };
+  for (const b of S.bookings) if (!R.eats(b, meal)) p[b.id] = { floor: 0, seat: null, manual: false, ok: p[b.id].ok, reason: R.eats(b, B ? 'dinner' : 'breakfast') ? `${B ? '夕食' : '朝食'}のみの予約` : '食事なしの予約' };
   return p; };
+const plan = () => planOf(ui.meal);
 const put = (id, a) => { (isB() ? S.over : S.plan)[id] = a; };
 const byId = id => S.bookings.find(b => b.id === id);
 const rooms = b => b.rooms.join('・');
 const count = b => `大${b.adults}${b.children ? ` 小${b.children}` : ''}`;
-const place = p => !p.floor ? `${MEALS[ui.meal]}なし` : p.floor === 1 ? '1階' : p.seat || '2階 席未定';
-const issues = b => { const p = plan(), a = p[b.id], is = R.check(b, a, cfg);
+const place = (p, meal = ui.meal) => !p.floor ? `${MEALS[meal]}なし` : p.floor === 1 ? '1階' : p.seat || '席未定';
+const issuesOf = (b, meal) => { const p = planOf(meal), a = p[b.id], is = R.check(b, a, cfg);
   const dup = a.seat && S.bookings.find(x => x.id !== b.id && p[x.id].seat === a.seat);
   return dup ? [{ text: `${a.seat}が${rooms(dup)}と重なっています`, fix: true }, ...is] : is; };
-const sig = b => issues(b).map(i => i.text).join('|');
+const sigOf = is => is.map(i => i.text).join('|');
 // 確認済みでも、確認事項の内容が変わったら再び要確認に戻す
-const pending = b => { const i = issues(b); return i.some(x => x.fix) || (i.length > 0 && plan()[b.id].ok !== sig(b)); };
+const todo = (b, meal = ui.meal) => { const is = issuesOf(b, meal); return is.some(i => i.fix) || (is.length > 0 && planOf(meal)[b.id].ok !== sigOf(is)); };
+const todos = meal => S.bookings.filter(b => todo(b, meal));
+// 支配人くんNEXTの登録と今の案が違うか(登録の会場は夕食のものとして扱う)
+const differs = (b, a) => !!b.reg && !!a.floor && (b.reg.floor !== a.floor || b.reg.seat !== a.seat);
 
+// 途中で閉じても続きから始められるよう、手で直した席と入力済みの印を残す。名前や備考は残さない
+const mark = b => [b.rooms.join('/'), b.adults, b.children, b.fee, b.dinner, b.breakfast].join();
+function keepWork() {
+  if (!S || S.sample || !S.date) return;
+  const pick = o => Object.fromEntries(Object.entries(o).filter(([, a]) => a.manual || a.ok).map(([id, { floor, seat, manual, ok }]) => [id, { floor, seat, manual, ok, mark: mark(byId(id)) }]));
+  const all = (read(WORK) || []).filter(w => w.date !== S.date);
+  all.unshift({ date: S.date, plan: pick(S.plan), over: pick(S.over), done: S.done });
+  write(WORK, all.slice(0, 30));
+}
 function start(text, sample) {
   const rows = R.cells(text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
-  const { bookings, date = '' } = Report.isReport(rows) ? Report.parseReport(rows) : { bookings: R.parse(text) };
-  S = { date, bookings, sample, plan: R.assign(bookings, cfg), over: {}, fixed: {} };
-  undo = []; ui.sel = null; ui.filter = 'all'; $('q').value = '';
+  const { bookings, date = '', made = null } = Report.isReport(rows) ? Report.parseReport(rows) : { bookings: R.parse(text) };
+  const w = !sample && date && (read(WORK) || []).find(w => w.date === date);
+  const same = o => Object.fromEntries(Object.entries(o || {}).filter(([id, a]) => { const b = bookings.find(b => b.id === id); return b && mark(b) === a.mark; })
+    .map(([id, a]) => [id, { ...a, reason: '手で変更' }]));
+  const over = w ? same(w.over) : {}; for (const a of Object.values(over)) a.reason = '朝食だけ変更';
+  S = { date, made, bookings, sample, plan: R.assign(bookings, cfg, w ? same(w.plan) : {}), over, done: w ? w.done : {} };
+  undo = []; ui = { step: 2, meal: 'dinner', sel: null };
+  return !!w;
 }
-function change(fn, msg = '') {
-  undo.push(copyOf({ plan: S.plan, over: S.over, fixed: S.fixed, cfg })); if (undo.length > 50) undo.shift();
-  fn(); draw(msg);
-}
-const edit = (fn, msg) => change(() => { S.fixed.breakfast = false; if (!isB()) S.fixed.dinner = false; fn(); }, msg);
-const rebuild = () => { S.plan = R.assign(S.bookings, cfg, S.plan); S.fixed = {}; };
-const setManual = (id, floor, seat) => { put(id, { floor, seat, manual: true, ok: '', reason: isB() ? '朝食だけ変更' : '手で変更' }); };
-
+function change(fn, msg) { undo.push(copyOf({ plan: S.plan, over: S.over })); if (undo.length > 50) undo.shift(); fn(); keepWork(); draw(msg); }
+const setManual = (id, floor, seat) => put(id, { floor, seat, manual: true, ok: '', reason: isB() ? '朝食だけ変更' : '手で変更' });
 function moveTo(id, seat) {
-  const p = plan(); if (!p[id].floor) return;
+  const p = plan(); if (!p[id].floor || p[id].seat === seat) return;
   const other = S.bookings.find(b => b.id !== id && p[b.id].seat === seat), from = p[id].seat;
-  if (from === seat) return;
-  edit(() => { setManual(id, 2, seat); if (other) setManual(other.id, 2, from); },
-    `${rooms(byId(id))}を${seat}にしました` + (other ? `。${rooms(other)}は${from || '席未定'}に移りました` : ''));
+  change(() => { setManual(id, 2, seat); if (other) { if (from || p[id].floor === 2) setManual(other.id, 2, from); else setManual(other.id, 1, null); } },
+    `${rooms(byId(id))}を${seat}にしました` + (other ? `。${rooms(other)}は${from || (p[id].floor === 1 ? '1階' : '席未定')}に移りました` : ''));
 }
-const clear = meal => { const m = ui.meal; ui.meal = meal; const r = !S.bookings.some(pending); ui.meal = m; return r; };
 const select = id => { ui.sel = ui.sel === id ? null : id; draw(); };
+const go = n => { ui.step = n; ui.sel = null; draw(); scrollTo(0, 0); };
 
 function draw(msg = '') {
-  const p = plan(), bs = S.bookings, regs = bs.filter(b => b.reg && (b.reg.seat || b.reg.floor === 1)), none = bs.filter(b => !p[b.id].floor), open = bs.filter(pending), sel = ui.sel && byId(ui.sel);
-  const f1 = bs.filter(b => p[b.id].floor === 1), f2 = bs.filter(b => p[b.id].floor === 2);
-  $('src').textContent = `${S.sample ? '架空の予約データ' : (S.date || '読み込んだ予約データ')} ${bs.length}組${none.length ? `（${MEALS[ui.meal]}なし ${none.length}組）` : ''}`;
-  $('keepbox').hidden = !regs.length; $('keep').checked = cfg.keep; $('keept').textContent = `支配人くんで登録済みの席（${regs.length}組）を動かさない`;
-  for (const m in MEALS) $('m-' + m).setAttribute('aria-pressed', m === ui.meal);
-  const ppl = l => l.reduce((n, b) => n + R.people(b), 0);
-  $('cnt2').textContent = `${f2.length}組 ${ppl(f2)}名・空席${R.SEATS.length - f2.filter(b => p[b.id].seat).length}`;
-  $('cnt1').textContent = `${f1.length}組 ${ppl(f1)}名`;
-  $('hint').textContent = sel ? `${rooms(sel)}を移す席を押してください。使用中の席を選ぶと入れ替わります。` : '予約を選ぶと、席を変更できます。';
-  const diff = Object.keys(S.over).length;
-  $('same').hidden = !isB();
-  $('same').textContent = diff ? `夕食と違う予約が${diff}組あります。` : '朝食は夕食と同じ席です。変えたい予約だけ直してください。';
-  $('redo-plan').textContent = isB() ? 'すべて夕食と同じにする' : '席案を作り直す';
-  $('redo-plan').disabled = isB() && !diff;
+  for (const n of [1, 2, 3]) { $('p' + n).hidden = ui.step !== n; const b = $('n' + n); b.disabled = n > 1 && !S; n === ui.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }
+  drawSettings(); if (!S) return;
+  const left = todos('dinner').length + todos('breakfast').filter(b => !todo(b, 'dinner')).length;
+  $('n3').disabled = $('next').disabled = left > 0;
+  document.querySelectorAll('.ttl').forEach(e => { e.textContent = S.sample ? '練習用のデータ' : S.date || '貼り付けた表'; });
+  ui.step === 2 ? drawSeats(msg, left) : ui.step === 3 && drawInput();
+}
+function drawSeats(msg, left) {
+  const p = plan(), bs = S.bookings, sel = ui.sel && byId(ui.sel), f1 = bs.filter(b => p[b.id].floor === 1), B = isB();
+  const m = S.made, now = new Date(), stale = m && !(+m[0] === now.getFullYear() && +m[1] === now.getMonth() + 1 && +m[2] === now.getDate());
+  $('src').textContent = `予約 ${bs.length}組${m ? `　CSV作成 ${+m[1]}月${+m[2]}日 ${m[3]}` : ''}`;
+  $('old').hidden = !stale; if (stale) $('old').textContent = `このCSVは${+m[1]}月${+m[2]}日に作られたものです。その後の予約の変更は入っていません。`;
+  for (const k in MEALS) $('m-' + k).setAttribute('aria-pressed', k === ui.meal);
+  const nb = todos('breakfast').length, diff = Object.keys(S.over).length;
+  $('same').textContent = B ? (diff ? `夕食と違う予約 ${diff}組` : '夕食と同じ席です') : '';
+  $('cnt1').textContent = `${f1.length}組 ${f1.reduce((n, b) => n + R.people(b), 0)}名`;
+  const can = sel && p[sel.id].floor; $('map').classList.toggle('moving', !!can);
+  $('hint').innerHTML = can ? `<b>${esc(rooms(sel))}</b> をどこに移しますか？ 席を押してください` : '席を変えるときは、まず予約を押してください';
   $('undo').disabled = !undo.length;
-  $('fix').disabled = open.length > 0 || S.fixed[ui.meal];
-  $('fix').textContent = S.fixed[ui.meal] ? '確定済み' : 'この席割で確定';
-  $('msg').textContent = msg || (open.length ? `要確認が${open.length}組あります。すべて確認すると確定できます。` : S.fixed[ui.meal] ? `${MEALS[ui.meal]}の席割は確定済みです。` : '要確認はありません。確定できます。');
+  const here = todos(ui.meal).length;
+  $('msg').textContent = msg || (here ? `「要確認」が${here}組あります。押して内容を見てください` : left ? `${B ? '夕食' : '朝食'}に「要確認」が残っています` : '確認が終わりました。「入力に進む」を押してください');
   $('map').innerHTML = `<span class="zone" style="grid-column:1/4">リベ</span><span class="zone" style="grid-column:5/8">栞</span>` + R.SEATS.map(s => {
     const b = bs.find(b => p[b.id].seat === s.id), half = cfg.half.includes(s.id);
-    return `<button class="seat ${half ? 'half' : ''} ${b ? '' : 'empty'} ${b && pending(b) ? 'warn' : ''} ${b && b.id === ui.sel ? 'sel' : ''}" id="s-${s.id}" data-seat="${s.id}" style="grid-area:${s.row + 1}/${s.col}"><span>${s.id}${half ? ' <span class="ct">半個室</span>' : ''}</span>${b ? `<b>${esc(rooms(b))}</b><span class="nm">${esc(b.name)}</span><span>${count(b)}</span>` : '<span>空き</span>'}</button>`;
+    return `<button class="seat ${half ? 'half' : ''} ${b ? '' : 'empty'} ${b && todo(b) ? 'warn' : ''} ${b && b.id === ui.sel ? 'sel' : ''}" id="s-${s.id}" data-seat="${s.id}" style="grid-area:${s.row + 1}/${s.col}"><span>${s.id}${half ? ' <span class="ct">半個室</span>' : ''}</span>${b ? `<b>${esc(rooms(b))}</b><span class="nm">${esc(b.name)}</span><span>${count(b)}</span>` : '<span>空き</span>'}</button>`;
   }).join('');
-  $('one').innerHTML = f1.map(b => `<button id="o-${esc(b.id)}" data-id="${esc(b.id)}" class="${b.id === ui.sel ? 'sel' : ''}"><b>${esc(rooms(b))}</b> ${esc(b.name)} ${count(b)}</button>`).join('') || '<span class="sub">該当なし</span>';
-  const F = { all: ['すべて', () => true], todo: ['要確認', pending], f2: ['2階', b => p[b.id].floor === 2], f1: ['1階', b => p[b.id].floor === 1] };
-  $('filters').innerHTML = Object.entries(F).map(([k, [t, fn]]) => `<button id="f-${k}" data-f="${k}" aria-pressed="${ui.filter === k}">${t} ${bs.filter(fn).length}</button>`).join('');
-  const q = $('q').value.trim().normalize('NFKC');
-  // 選択中の予約は、絞り込みから外れても操作できるよう残す
-  const shown = bs.filter(b => b.id === ui.sel || (F[ui.filter][1](b) && [rooms(b), b.name, b.note, b.type].join(' ').normalize('NFKC').includes(q)))
-    .sort((a, b) => pending(b) - pending(a) || !p[a.id].floor - !p[b.id].floor);
-  $('list').innerHTML = shown.map(b => {
-    const a = p[b.id], is = issues(b), on = b.id === ui.sel;
-    const tag = pending(b) ? '<span class="tag">要確認</span>' : is.length ? '<span class="tag done">確認済み</span>' : '';
-    return `<div class="bk ${on ? 'open' : ''}"><button id="b-${esc(b.id)}" data-id="${esc(b.id)}" aria-expanded="${on}"><span class="rm">${b.rooms.map(esc).join('<br>')}</span><span>${esc(b.name)}　${count(b)} ${tag}<br><span class="sub">${esc(a.reason)}${differs(b, a) ? `（登録は${place(b.reg)}）` : ''}</span></span><span class="to">${place(a)}</span></button>${on ? `
-    <div class="det"><p class="sub">${esc(b.type)}・半個室料 ${b.fee ? b.fee + '名分' : 'なし'}</p>${b.plan ? `<p class="sub">${esc(b.plan)}</p>` : ''}${b.note ? `<blockquote>${esc(b.note)}</blockquote>` : ''}
-    ${is.length ? `<ul>${is.map(i => `<li>${esc(i.text)}</li>`).join('')}</ul>` : ''}
-    ${!a.floor ? '' : `<div class="row"><button id="to1" data-act="f1" aria-pressed="${a.floor === 1}">1階</button><button id="to2" data-act="f2" aria-pressed="${a.floor === 2}">2階</button>
-    ${a.floor === 2 ? `<select id="pick" aria-label="席"><option value="">席を選ぶ</option>${R.SEATS.map(s => { const o = bs.find(x => p[x.id].seat === s.id); return `<option value="${s.id}" ${a.seat === s.id ? 'selected' : ''}>${s.id}${o ? (o.id === b.id ? '' : `（${esc(rooms(o))}と入れ替え）`) : '（空き）'}</option>`; }).join('')}</select>` : ''}
-    ${isB() ? (S.over[b.id] ? '<button id="auto" data-act="same">夕食と同じ席に戻す</button>' : '') : a.manual ? '<button id="auto" data-act="auto">元の案に戻す</button>' : ''}</div>`}
-    ${is.length && !is.some(i => i.fix) ? `<label><input type="checkbox" id="ok" ${a.ok === sig(b) ? 'checked' : ''}>内容を確認し、この席でよい</label>` : ''}</div>` : ''}</div>`;
-  }).join('') || '<p class="sub">該当する予約はありません。</p>';
-  $('out').hidden = !S.fixed[ui.meal];
-  if (S.fixed[ui.meal]) { $('outh').textContent = `${MEALS[ui.meal]}の確定した席割`;
-    $('rows').innerHTML = table().map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join(''); }
+  $('one').innerHTML = f1.map(b => `<button id="o-${esc(b.id)}" data-id="${esc(b.id)}" class="${b.id === ui.sel ? 'sel' : ''}"><b>${esc(rooms(b))}</b> ${esc(b.name)} ${count(b)}</button>`).join('') || '<span class="sub">なし</span>';
+  $('list').innerHTML = [...bs].sort((a, b) => todo(b) - todo(a) || !p[a.id].floor - !p[b.id].floor).map(b => {
+    const a = p[b.id], is = issuesOf(b, ui.meal), on = b.id === ui.sel, t = todo(b);
+    return `<div class="bk ${on ? 'open' : ''}"><button id="b-${esc(b.id)}" data-id="${esc(b.id)}" aria-expanded="${on}"><span class="rm">${b.rooms.map(esc).join('<br>')}</span><span>${esc(b.name)}　${count(b)} ${t ? '<span class="tag">要確認</span>' : ''}<br><span class="sub">${esc(a.reason)}</span></span><span class="to">${place(a)}</span></button>${on ? `
+    <div class="det">${is.length ? `<ul>${is.map(i => `<li>${esc(i.text)}</li>`).join('')}</ul>` : ''}${b.note ? `<blockquote>${esc(b.note)}</blockquote>` : ''}
+    <p class="sub">${esc(b.type)}・半個室料 ${b.fee ? b.fee + '名分' : 'なし'}${!isB() && differs(b, a) ? `・支配人くんの登録は${place(b.reg)}` : ''}</p>
+    <div class="row">${t && !is.some(i => i.fix) ? '<button id="ok" data-act="ok" class="main">このままでよい</button>' : ''}${a.floor ? `
+    ${a.floor === 2 ? '<button id="to1" data-act="f1">1階に移す</button>' : ''}<select id="pick" aria-label="席を選んで移す"><option value="">2階の席を選ぶ</option>${R.SEATS.map(s => { const o = bs.find(x => p[x.id].seat === s.id); return `<option value="${s.id}" ${a.seat === s.id ? 'selected' : ''}>${s.id}${o ? (o.id === b.id ? '' : `（${esc(rooms(o))}と入れ替え）`) : '（空き）'}</option>`; }).join('')}</select>` : ''}
+    ${isB() && S.over[b.id] ? '<button id="auto" data-act="same">夕食と同じ席に戻す</button>' : ''}</div></div>` : ''}</div>`;
+  }).join('');
+  $('m-breakfast').textContent = '朝食' + (nb && !B && nb > here ? '（要確認あり）' : '');
+}
+// 入力する内容。案を直して値が変わったら、チェックは自動で外れる
+function jobs() {
+  const d = planOf('dinner'), m = planOf('breakfast'), J = { F: [], S: [], B: [] };
+  const sorted = [...S.bookings].sort((a, b) => a.rooms[0].localeCompare(b.rooms[0], 'ja', { numeric: true }));
+  for (const b of sorted) {
+    const a = d[b.id], c = m[b.id];
+    if (a.floor && (!b.reg || b.reg.floor !== a.floor)) J.F.push({ b, k: b.id + ':F', v: a.floor + '階', was: b.reg && place(b.reg, 'dinner') });
+    if (a.floor === 2 && b.reg?.seat !== a.seat) J.S.push({ b, k: b.id + ':S', v: a.seat, was: b.reg?.seat });
+    if (c.floor && (c.floor !== a.floor || c.seat !== a.seat)) J.B.push({ b, k: b.id + ':B', v: place(c, 'breakfast') });
+  }
+  return J;
+}
+function drawInput() {
+  const J = jobs(), all = [...J.F, ...J.S, ...J.B], ok = all.filter(j => S.done[j.k] === j.v).length;
+  for (const [k, box, sec] of [['F', 'doF', 'do1'], ['S', 'doS', 'do2'], ['B', 'doB', 'do3']]) {
+    $(sec).hidden = !J[k].length;
+    $(box).innerHTML = J[k].map(j => `<label><input type="checkbox" id="j-${esc(j.k)}" data-k="${esc(j.k)}" data-v="${esc(j.v)}" ${S.done[j.k] === j.v ? 'checked' : ''}><span class="rm">${esc(rooms(j.b))}</span><span>${esc(j.b.name)}　${count(j.b)}${j.was ? `<br><span class="sub">今の登録は${esc(j.was)}</span>` : ''}</span><span class="val">${esc(j.v)}</span></label>`).join('');
+  }
+  $('prog').textContent = !all.length ? '入力するものはありません' : ok === all.length ? 'すべて入力しました' : `残り ${all.length - ok}件`;
+  $('barin').style.width = all.length ? `${ok / all.length * 100}%` : '100%';
+  const d = planOf('dinner'), r = S.bookings.filter(b => b.reg && d[b.id].floor && !differs(b, d[b.id]));
+  $('regd').textContent = r.length ? `すでに登録済みで、入力がいらない予約：${r.map(b => `${rooms(b)}（${place(d[b.id], 'dinner')}）`).join('、')}` : '';
+}
+function drawSettings() {
   if (document.activeElement !== $('premium')) $('premium').value = cfg.premium;
-  $('groupOn').checked = cfg.groupOn; $('groupMin').value = cfg.groupMin;
+  $('keep').checked = cfg.keep; $('groupOn').checked = cfg.groupOn; $('groupMin').value = cfg.groupMin;
   $('caps').innerHTML = R.SEATS.map(s => `<div><b>${s.id}</b><label><input type="number" min="1" max="30" id="c-${s.id}" data-cap="${s.id}" value="${cfg.cap[s.id]}" aria-label="${s.id}の定員"> 名</label><label><input type="checkbox" id="h-${s.id}" data-half="${s.id}" ${cfg.half.includes(s.id) ? 'checked' : ''}>半個室</label></div>`).join('');
 }
-// 支配人くんの登録と今の案が違うか(登録の会場は夕食のものとして扱う)
-function differs(b, a) { return !isB() && !!b.reg && !!a.floor && (b.reg.floor !== a.floor || b.reg.seat !== a.seat); }
-const table = () => S.bookings.filter(b => plan()[b.id].floor).map(b => { const a = plan()[b.id]; return [rooms(b), b.name, count(b), a.floor === 1 ? '1階' : '2階', a.seat || '現地で決定', isB() || S.sample ? '―' : b.reg && !differs(b, a) ? '登録済み' : b.reg ? `変更（今は${place(b.reg)}）` : '入力が必要', a.reason]; });
 // 再描画で消えたキーボードの位置を戻す
-const keep = fn => { const id = document.activeElement?.id; fn(); if (id && document.activeElement?.id !== id) $(id)?.focus({ preventScroll: true }); };
-const on = (id, ev, fn) => $(id).addEventListener(ev, e => keep(() => fn(e)));
-
+const keepFocus = fn => { const id = document.activeElement?.id; fn(); if (id && document.activeElement?.id !== id) $(id)?.focus({ preventScroll: true }); };
+const on = (id, ev, fn) => $(id).addEventListener(ev, e => keepFocus(() => fn(e)));
+const fail = t => { ui.step = 1; draw(); $('err').hidden = false; $('err').textContent = t; scrollTo(0, 0); };
+const load = (text, sample) => { let back; try { back = start(text, sample); } catch (x) { return fail(x.message); }
+  $('err').hidden = true; draw(back ? '前回の続きから始めます' : ''); scrollTo(0, 0); };
+async function openFile(f) {
+  if (!f) return;
+  const buf = new Uint8Array(await f.arrayBuffer()), sig = String.fromCharCode(...buf.slice(0, 4));
+  if (sig === '%PDF') return fail('PDFが選ばれています。「CSV ファイル」で保存し直して、そのファイルを選んでください。');
+  if (sig.startsWith('PK') || sig.startsWith('\xD0\xCF')) return fail('Excelファイルが選ばれています。「CSV ファイル」で保存し直して、そのファイルを選んでください。');
+  let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { t = new TextDecoder('shift_jis').decode(buf); }
+  load(t, false);
+}
+document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => go(+b.dataset.step)));
 document.querySelectorAll('[data-meal]').forEach(b => b.addEventListener('click', () => { ui.meal = b.dataset.meal; ui.sel = null; draw(); }));
-on('undo', 'click', () => { const u = undo.pop(); if (!u) return; S.plan = u.plan; S.over = u.over; S.fixed = u.fixed; cfg = u.cfg; saveCfg(); draw('1つ前に戻しました'); });
-on('redo-plan', 'click', () => isB() ? edit(() => { S.over = {}; }, '朝食をすべて夕食と同じ席にしました')
-  : edit(() => { S.plan = R.assign(S.bookings, cfg, S.plan); }, '席案を作り直しました。手で直した予約はそのままです。'));
-on('fix', 'click', () => { const both = !isB() && !Object.keys(S.over).length && clear('breakfast'); // 朝食も同じ席なら、まとめて確定
-  change(() => { S.fixed[ui.meal] = true; if (both) S.fixed.breakfast = true; ui.sel = null; }, `${both ? '夕食と朝食' : MEALS[ui.meal]}の席割を確定しました。下に一覧があります。`); $('out').scrollIntoView({ block: 'start' }); });
+$('open').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', e => { const f = e.target.files[0]; openFile(f); e.target.value = ''; });
+for (const ev of ['dragover', 'drop', 'dragleave']) addEventListener(ev, e => { e.preventDefault(); $('drop').classList.toggle('over', ev === 'dragover'); if (ev === 'drop' && ui.step === 1) openFile(e.dataTransfer.files[0]); });
+on('sample', 'click', () => load(SAMPLE, true));
+on('load', 'click', () => load($('paste').value, false));
+on('undo', 'click', () => { const u = undo.pop(); if (!u) return; S.plan = u.plan; S.over = u.over; keepWork(); draw('1つ前に戻しました'); });
+on('reset', 'click', () => change(() => { S.plan = R.assign(S.bookings, cfg); S.over = {}; ui.sel = null; }, '最初の案に戻しました。間違えたときは「元に戻す」を押してください'));
+on('next', 'click', () => go(3)); on('back', 'click', () => go(2));
 on('map', 'click', e => { const s = e.target.closest('[data-seat]')?.dataset.seat; if (!s) return;
-  const b = S.bookings.find(b => plan()[b.id].seat === s);
-  if (ui.sel && b?.id !== ui.sel) moveTo(ui.sel, s); else if (b) select(b.id); });
+  const p = plan(), b = S.bookings.find(b => p[b.id].seat === s);
+  if (ui.sel && p[ui.sel].floor && b?.id !== ui.sel) { const id = ui.sel; ui.sel = null; moveTo(id, s); } else if (b) select(b.id); });
 on('one', 'click', e => { const b = e.target.closest('[data-id]'); if (b) select(b.dataset.id); });
-on('filters', 'click', e => { const b = e.target.closest('[data-f]'); if (b) { ui.filter = b.dataset.f; draw(); } });
-on('q', 'input', () => draw());
 on('list', 'click', e => {
   const row = e.target.closest('[data-id]'); if (row) return select(row.dataset.id);
   const act = e.target.closest('[data-act]')?.dataset.act, id = ui.sel; if (!act) return;
-  if (act === 'f1' && plan()[id].floor !== 1) edit(() => setManual(id, 1, null), `${rooms(byId(id))}を1階にしました`);
-  if (act === 'f2' && plan()[id].floor !== 2) edit(() => setManual(id, 2, null), '席を選んでください');
-  if (act === 'auto') edit(() => { const prev = copyOf(plan()); delete prev[id];
-    for (const k in prev) prev[k].manual = prev[k].manual || 'tmp'; // ほかの予約は動かさない
-    const next = R.assign(S.bookings, cfg, prev); for (const k in next) if (next[k].manual === 'tmp') next[k].manual = false;
-    S.plan = next; }, '元の案に戻しました');
-  if (act === 'same') edit(() => { delete S.over[id]; }, '夕食と同じ席に戻しました');
+  if (act === 'f1') change(() => setManual(id, 1, null), `${rooms(byId(id))}を1階にしました`);
+  if (act === 'same') change(() => { delete S.over[id]; }, '夕食と同じ席に戻しました');
+  if (act === 'ok') change(() => { const a = { ...plan()[id], ok: sigOf(issuesOf(byId(id), ui.meal)) };
+    // 食事なしの予約は、席の情報を変えずに確認済みの印だけ付ける
+    if (a.floor) put(id, a); else S.plan[id] = { ...S.plan[id], ok: a.ok };
+    ui.sel = todos(ui.meal)[0]?.id || null; }); // 次の要確認を開く
 });
-on('list', 'change', e => { const id = ui.sel;
-  if (e.target.id === 'pick' && e.target.value) moveTo(id, e.target.value);
-  if (e.target.id === 'ok') { const v = e.target.checked; edit(() => { put(id, { ...plan()[id], ok: v ? sig(byId(id)) : '' }); }); } });
-const setCfg = fn => change(() => { fn(); saveCfg(); rebuild(); }, '設定を変え、席案を作り直しました');
+on('list', 'change', e => { if (e.target.id === 'pick' && e.target.value) moveTo(ui.sel, e.target.value); });
+$('p3').addEventListener('change', e => { const { k, v } = e.target.dataset; if (!k) return; if (e.target.checked) S.done[k] = v; else delete S.done[k]; keepWork(); keepFocus(drawInput); });
+const setCfg = fn => { fn(); write(KEY, cfg); if (S) { S.plan = R.assign(S.bookings, cfg, S.plan); undo = []; keepWork(); } draw(); };
 on('keep', 'change', e => setCfg(() => { cfg.keep = e.target.checked; }));
 on('premium', 'change', e => setCfg(() => { cfg.premium = e.target.value; }));
 on('groupOn', 'change', e => setCfg(() => { cfg.groupOn = e.target.checked; }));
 const whole = (e, min) => { const n = Math.floor(+e.target.value); return n >= min && n <= 30 ? n : null; };
-on('groupMin', 'change', e => { const n = whole(e, 2); n ? setCfg(() => { cfg.groupMin = n; }) : draw('2〜30の数字を入れてください'); });
+on('groupMin', 'change', e => { const n = whole(e, 2); n ? setCfg(() => { cfg.groupMin = n; }) : draw(); });
 on('caps', 'change', e => { const { cap, half } = e.target.dataset;
-  if (cap) { const n = whole(e, 1); n ? setCfg(() => { cfg.cap[cap] = n; }) : draw('1〜30の数字を入れてください'); }
+  if (cap) { const n = whole(e, 1); n ? setCfg(() => { cfg.cap[cap] = n; }) : draw(); }
   if (half) { const v = e.target.checked; setCfg(() => { cfg.half = cfg.half.filter(x => x !== half).concat(v ? half : []); }); } });
 on('defaults', 'click', () => setCfg(() => { cfg = copyOf(R.DEFAULTS); }));
-const load = (text, sample) => { try { start(text, sample); $('err').textContent = ''; draw(`${S.bookings.length}組の席案を作りました`); scrollTo(0, 0); } catch (x) { $('err').textContent = x.message; $('msg').textContent = `読み込めませんでした。${x.message}`; } };
-on('load', 'click', () => load($('paste').value, false));
-on('sample', 'click', () => load(SAMPLE, true));
-$('file').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; const buf = await f.arrayBuffer();
-  let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { t = new TextDecoder('shift_jis').decode(buf); }
-  e.target.value = ''; load(t, false); });
-$('open').addEventListener('click', () => $('file').click());
 $('copy').addEventListener('click', async () => {
   // 表計算ソフトで数式として動かないよう、先頭の記号を無害化する
-  const safe = c => String(c).replace(/[\t\r\n]+/g, ' ').replace(/^[=+\-@]/, "'$&");
-  const text = [['部屋', '代表者', '人数', '会場', '席', '支配人くんへの入力', '決めた理由'], ...table()].map(r => r.map(safe).join('\t')).join('\n');
-  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'コピーしました'; } catch { $('copy').textContent = 'コピーできません。表を選択してください'; }
+  const safe = c => String(c).replace(/[\t\r\n]+/g, ' ').replace(/^[=+\-@]/, "'$&"), d = planOf('dinner'), m = planOf('breakfast');
+  const text = [['部屋', '代表者', '人数', '夕食', '朝食'], ...S.bookings.map(b => [rooms(b), b.name, count(b), place(d[b.id], 'dinner'), place(m[b.id], 'breakfast')])].map(r => r.map(safe).join('\t')).join('\n');
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'コピーしました'; } catch { $('copy').textContent = 'コピーできません'; }
   setTimeout(() => { $('copy').textContent = '一覧をコピー'; }, 2500); });
 
-const boot = d => { start(SAMPLE, true); if (d?.S?.plan) { S = d.S; ui = d.ui; undo = d.undo; }
-  else if (d?.S?.plans) { S = { bookings: d.S.bookings, sample: d.S.sample, plan: d.S.plans.dinner, over: {}, fixed: {} }; }
-  draw(); };
+const boot = d => { if (d?.v === 3 && d.S) { S = d.S; ui = d.ui; undo = d.undo; } draw(); };
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => S.sample ? { S, ui, undo } : {}); // 実際の予約データは画面の外へ渡さない
+hot?.snapshot?.(() => S?.sample ? { v: 3, S, ui, undo } : {}); // 実際の予約データは画面の外へ渡さない
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 }
 </script></body></html>

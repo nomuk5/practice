@@ -70,7 +70,7 @@ test('取り込み: 引用符・タブ・エラー', () => {
   const [b] = R.parse(h + '\r\n1,305/306,露付,"A,B",4,1,4,"一行目\n二行目"');
   assert.deepEqual(b.rooms, ['305', '306']); assert.equal(b.name, 'A,B'); assert.equal(b.note, '一行目\n二行目');
   assert.equal(R.parse(R.COLUMNS.join('\t') + '\n1\t305\t露付\tA\t2\t\t\t').length, 1);
-  assert.throws(() => R.parse('部屋,大人\n1,2'), /見出し/);
+  assert.throws(() => R.parse("部屋,大人\n1,2"), /予約番号/);
   assert.throws(() => R.parse(h + '\n1,305,露付,A,二,0,0,'), /大人/);
   assert.throws(() => R.parse(h + '\n1,305,露付,A,2,0,0,\n1,306,露付,A,2,0,0,'), /重複/);
 });
