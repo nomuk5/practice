@@ -41,11 +41,19 @@ test('上位の部屋どうしは設定に書いた順で優先', () => {
   assert.ok(cfg.half.includes(R.assign(list, cfg).top.seat));
 });
 test('半個室が足りなければ、通常席や1階に回さず止める', () => {
-  const list = Array.from({ length: 10 }, (_, i) => bk({ id: 'p' + i, fee: 2 }));
+  const list = Array.from({ length: 11 }, (_, i) => bk({ id: 'p' + i, fee: 2 }));
   const plan = R.assign(list, cfg), left = list.filter(b => !plan[b.id].seat);
   assert.equal(left.length, 1);
   assert.equal(plan[left[0].id].floor, 2);
   assert.ok(R.check(left[0], plan[left[0].id], cfg)[0].fix);
+});
+test('半個室は栞とリベH。有料は栞から埋め、リベHは最後', () => {
+  assert.equal(cfg.half.length, 10);
+  const list = Array.from({ length: 10 }, (_, i) => bk({ id: 'p' + i, fee: 2, rooms: [String(401 + i)] }));
+  assert.equal(R.assign(list, cfg).p9.seat, 'リベH');
+});
+test('子連れを手で栞にしても、料金なしを理由に止めない', () => {
+  assert.deepEqual(R.check(bk({ children: 1 }), { floor: 2, seat: '栞1', manual: true }, cfg), []);
 });
 test('手で直した予約は作り直しても残り、その席は空けておく', () => {
   const list = [bk({ id: 'm', children: 1 }), bk({ id: 'n', type: '露付' })];

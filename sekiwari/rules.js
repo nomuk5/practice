@@ -10,7 +10,7 @@
 
   // ★は現場に未確認の仮の値
   const DEFAULTS = {
-    half: SEATS.filter(s => s.id.startsWith('栞')).map(s => s.id), // ★半個室の席
+    half: SEATS.filter(s => s.id.startsWith('栞') || s.id === 'リベH').map(s => s.id), // 半個室の席(現場に確認済み)
     cap: Object.fromEntries(SEATS.map(s => [s.id, 6])),            // ★定員
     premium: '高リビ,露付',   // この文字を含む部屋タイプの大人は2階を優先(先に書いたものほど優先)
     groupOn: true,            // ★大人だけの大人数は1階
@@ -55,6 +55,7 @@
 
   // 全予約の席案を作る。manual(手で直した分)はそのまま残す
   function assign(bookings, cfg, previous = {}) {
+    const shiori = s => s.id.startsWith('栞');
     const plan = {}, used = new Set(), queue = [];
     for (const b of bookings) {
       const p = previous[b.id];
@@ -75,6 +76,7 @@
       // 上位の部屋は半個室から、それ以外の大人は通常席から埋める
       const halfFirst = j.half || j.rank === 2;
       free.sort((x, y) => (isHalf(x) === isHalf(y) ? 0 : isHalf(x) === halfFirst ? -1 : 1)
+        || shiori(y) - shiori(x) // ★半個室の中では栞を先に使う
         || cfg.cap[x.id] - cfg.cap[y.id] || naturally(x.id, y.id));
       if (free[0]) { used.add(free[0].id); put(2, free[0].id, j.reason); }
       else if (j.half) put(2, null, j.reason);
