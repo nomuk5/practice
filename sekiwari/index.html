@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>席割の確認</title>
-<meta name="claude:search" content="旅館の食事会場の席割を使い方の説明と3つの画面で進める道具。予約システムのCSVを選ぶと席の案ができ、座席図で直し、入力する内容を1件ずつチェックしながら予約システムに入れる。seating planner, table assignment, restaurant floor plan, checklist.">
+<meta name="claude:search" content="旅館の食事会場の席割を使い方の説明と3つの画面で進める道具。予約システムのCSVを選ぶと席の案ができ、座席図で直して席割表を印刷し、入力する内容を1件ずつチェックしながら予約システムに入れる。seating planner, table assignment, restaurant floor plan, checklist.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
@@ -62,29 +62,50 @@ details{border-top:1px solid var(--line);padding-block:6px}summary{min-height:48
 textarea{width:100%;min-height:130px}
 @media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:minmax(0,1fr)}.stick{position:static}}
 @media(max-width:520px){nav button{font-size:15px}.map{gap:4px;grid-template-columns:repeat(3,minmax(0,1fr)) 2px repeat(3,minmax(0,1fr))}.seat{padding:4px;min-height:84px}.seat .nm,.seat .ct{display:none}.bk>button{grid-template-columns:58px minmax(0,1fr) auto}.do label{grid-template-columns:32px 62px minmax(0,1fr) auto}}
-</style></head><body>
+
+.prt,#paper{display:none}
+/* 印刷。インクを減らすため、塗りつぶしをやめて白地に線と文字だけにする */
+@media print{
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--sub:#333;--line:#999;--sea:#fff;--sea2:#fff;--half:#fff;--norm:#fff;--seatink:#000;--red:#000;--redbg:#fff;--pick:#fff}
+nav,button,.scr,.noprint{display:none!important}.prt{display:block}.g{padding-inline:0}body{font-size:12pt;line-height:1.4}
+#p0{max-width:none;padding:0;font-size:12pt}#p0 h1{font-size:20pt}#p0 .sub{font-size:10pt;margin:2mm 0 0!important}
+.part{color:#000;border-radius:0;border-bottom:2pt solid #000;padding:0 0 1.5mm;margin:3mm 0 0}.part h2{font-size:16pt}#mb,.st.pg{break-before:page;margin-top:0}#mc{margin-top:9mm}
+.st{grid-template-columns:minmax(0,1fr) 82mm;gap:5mm;padding:2mm 0;break-inside:avoid}.st h3{font-size:14pt;grid-template-columns:10mm 1fr;margin-bottom:1mm}.st h3 i{background:none;color:#000;border:1.5pt solid #000;width:7.5mm;height:7.5mm;line-height:6.6mm;border-radius:1mm}
+.st img{width:auto;max-width:82mm;max-height:33mm;margin-left:auto;border:0;border-radius:0}.st p+p{margin-top:1mm}.st .tip{padding:0 0 0 3mm;border-left:1.5pt solid #000;border-radius:0;font-size:11pt}
+.st img.tall{max-height:47mm}.st .n{background:none;color:#000;border:1.2pt solid #000;width:5.6mm;height:5.6mm;line-height:4.9mm;font-size:10.5pt}.qa dt{font-size:14pt;margin-top:6mm}.qa dt,.qa dd{break-inside:avoid}
+#p2>:not(#paper){display:none}#paper{display:block;font-size:11pt}
+#paper header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2pt solid #000;padding-bottom:1.5mm;margin-bottom:3mm}#paper h1{font-size:22pt}#paper h2{font-size:13pt}
+.sheet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:7mm;align-items:start}
+.pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 3mm repeat(3,minmax(0,1fr));gap:1.5mm;margin-top:1mm}
+.pm div{border:1pt solid #000;min-height:22mm;padding:1mm 1.2mm;font-size:9.5pt;line-height:1.2;overflow-wrap:anywhere}.pm div.no{border:.6pt dashed #999;color:#555}.pm b{display:block;font-size:14pt;line-height:1.15}.pm b.l2{font-size:12pt}.pm b.ln{font-size:10.5pt}.pm i{font-style:normal;font-size:8pt;white-space:nowrap}
+#paper ul{list-style:none;margin:1mm 0 0;padding:0;columns:2;column-gap:5mm}#paper li{break-inside:avoid;border-bottom:.6pt solid #999;padding:1mm 0}
+#paper table{width:100%;border-collapse:collapse}#paper td,#paper th{border-bottom:.6pt solid #999;padding:.75mm 1mm;text-align:left;line-height:1.25;vertical-align:top}#paper th{border-bottom:1pt solid #000;font-size:10pt}#paper tr{break-inside:avoid}#paper td:first-child,#paper td:last-child{font-weight:700}#paper td:last-child{white-space:nowrap}
+#paper .many{font-size:9.5pt}#paper .many :is(td,th){padding-block:.35mm;line-height:1.2}#paper ul.many li{padding:.3mm 0}#paper .ck{break-inside:avoid;font-size:10pt;margin-top:3mm;border:1.5pt solid #000;padding:1.5mm 2mm}
+}
+</style><style id="page">@page{size:A4}</style></head><body>
 <nav aria-label="手順"><ol class="g"><li><button id="n0" data-step="0">0 使い方</button></li><li><button id="n1" data-step="1">1 CSVを選ぶ</button></li><li><button id="n2" data-step="2">2 席を確認</button></li><li><button id="n3" data-step="3">3 入力する</button></li></ol></nav>
 
 <main id="p0" class="g" hidden>
   <h1>使い方</h1>
   <p style="margin:10px 0 16px">前半は支配人くんNEXT、後半はこのサイトの操作です。番号の順に進めてください。</p>
-  <div class="row"><button data-to="ma">CSVの出し方（1〜6）</button><button data-to="mb">席割のしかた（7〜13）</button><button data-to="mc">困ったとき</button></div>
+  <div class="row"><button data-to="ma">CSVの出し方（1〜6）</button><button data-to="mb">席割のしかた（7〜13）</button><button data-to="mc">困ったとき</button><button class="print">使い方を印刷（A4で3枚）</button></div>
+  <p class="sub noprint where" style="margin-top:8px">印刷するときは、パソコンに置いた「席割.html」を開いてください。このページからは印刷できません。</p>
   <div class="part" id="ma"><h2>支配人くんNEXTで、CSVを出す</h2></div>
-  <div class="st"><div><h3><i>1</i>「台帳」を開く</h3><p>支配人くんNEXTの上のほうにある <span class="n">1</span><b>「台帳」</b>を押します。</p><p>下に出てくる <span class="n">2</span><b>「予約管理台帳」</b>を押します。</p></div><img src="img/a1.png" width="1386" height="411" alt="支配人くんNEXTのメニューで台帳と予約管理台帳を押す場所"></div>
-  <div class="st"><div><h3><i>2</i>日付を合わせる</h3><p>赤い枠の<b>「開始日」</b>を、席割をしたい日にします。</p><p>右の「1 日間」は、そのままにします。</p></div><img src="img/a2.png" width="1386" height="765" alt="予約管理台帳の開始日の場所"></div>
-  <div class="st"><div><h3><i>3</i>「利用予定表（A3横）」にチェック</h3><p>赤い枠の<b>「利用予定表（A3横）」だけ</b>にチェックを入れます。</p><p class='tip'>すぐ下の「A4縦」と間違えやすいので、気をつけてください。ほかにチェックがあれば外します。</p></div><img src="img/a3.png" width="1386" height="765" alt="利用予定表A3横のチェックの場所"></div>
-  <div class="st"><div><h3><i>4</i>「印刷」を押す</h3><p><span class="n">1</span><b>「プレビュー表示」</b>にチェックが入っているのを見てから、<span class="n">2</span><b>「印刷」</b>を押します。</p><p class='tip'>画面に表が出るだけで、紙は出ません。</p></div><img src="img/a4.png" width="1386" height="765" alt="プレビュー表示と印刷ボタンの場所"></div>
-  <div class="st"><div><h3><i>5</i>「CSV ファイル」を選ぶ</h3><p>表が出たら、左上の <span class="n">1</span><b>「ファイル」</b>を押します。</p><p><span class="n">2</span><b>「ドキュメントのエクスポート」</b>に矢印を合わせ、右に出る <span class="n">3</span><b>「CSV ファイル」</b>を押します。</p><p class='tip'>一番上の「PDF」ではありません。小さな設定画面が出たら、何も変えずに「OK」を押します。</p></div><img src="img/a5.png" width="1386" height="666" alt="ファイル、ドキュメントのエクスポート、CSVファイルの順に押す場所"></div>
-  <div class="st"><div><h3><i>6</i>デスクトップに保存する</h3><p>左の <span class="n">1</span><b>「デスクトップ」</b>を押してから、<span class="n">2</span><b>「保存」</b>を押します。</p><p class='tip'>「上書きしますか」と出たら「はい」を押します。Excelで表が開いたら、右上の×で閉じます。「保存しますか」と出たら「保存しない」です。</p></div><img src="img/a6.png" width="1386" height="598" alt="保存画面のデスクトップと保存ボタンの場所"></div>
+  <div class="st"><div><h3><i>1</i>「台帳」を開く</h3><p>支配人くんNEXTの上のほうにある <span class="n">1</span><b>「台帳」</b>を押します。</p><p>下に出てくる <span class="n">2</span><b>「予約管理台帳」</b>を押します。</p></div><img class="scr" src="img/a1.png" width="1386" height="411" alt="支配人くんNEXTのメニューで台帳と予約管理台帳を押す場所"><img class="prt" src="img/a1p.png" width="1386" height="411" alt="支配人くんNEXTのメニューで台帳と予約管理台帳を押す場所"></div>
+  <div class="st"><div><h3><i>2</i>日付を合わせる</h3><p>太い枠の<b>「開始日」</b>を、席割をしたい日にします。</p><p>右の「1 日間」は、そのままにします。</p></div><img class="scr" src="img/a2.png" width="1386" height="765" alt="予約管理台帳の開始日の場所"><img class="prt" src="img/a2p.png" width="1386" height="766" alt="予約管理台帳の開始日の場所"></div>
+  <div class="st"><div><h3><i>3</i>「利用予定表（A3横）」にチェック</h3><p>太い枠の<b>「利用予定表（A3横）」だけ</b>にチェックを入れます。</p><p class='tip'>すぐ下の「A4縦」と間違えやすいので、気をつけてください。ほかにチェックがあれば外します。</p></div><img class="scr" src="img/a3.png" width="1386" height="765" alt="利用予定表A3横のチェックの場所"><img class="prt" src="img/a3p.png" width="1386" height="766" alt="利用予定表A3横のチェックの場所"></div>
+  <div class="st"><div><h3><i>4</i>「印刷」を押す</h3><p><span class="n">1</span><b>「プレビュー表示」</b>にチェックが入っているのを見てから、<span class="n">2</span><b>「印刷」</b>を押します。</p><p class='tip'>画面に表が出るだけで、紙は出ません。</p></div><img class="scr" src="img/a4.png" width="1386" height="765" alt="プレビュー表示と印刷ボタンの場所"><img class="prt" src="img/a4p.png" width="1386" height="766" alt="プレビュー表示と印刷ボタンの場所"></div>
+  <div class="st"><div><h3><i>5</i>「CSV ファイル」を選ぶ</h3><p>表が出たら、左上の <span class="n">1</span><b>「ファイル」</b>を押します。</p><p><span class="n">2</span><b>「ドキュメントのエクスポート」</b>に矢印を合わせ、右に出る <span class="n">3</span><b>「CSV ファイル」</b>を押します。</p><p class='tip'>一番上の「PDF」ではありません。小さな設定画面が出たら、何も変えずに「OK」を押します。</p></div><img class="scr" src="img/a5.png" width="1386" height="666" alt="ファイル、ドキュメントのエクスポート、CSVファイルの順に押す場所"><img class="prt" src="img/a5p.png" width="1386" height="666" alt="ファイル、ドキュメントのエクスポート、CSVファイルの順に押す場所"></div>
+  <div class="st"><div><h3><i>6</i>デスクトップに保存する</h3><p>左の <span class="n">1</span><b>「デスクトップ」</b>を押してから、<span class="n">2</span><b>「保存」</b>を押します。</p><p class='tip'>「上書きしますか」と出たら「はい」を押します。Excelで表が開いたら、右上の×で閉じます。「保存しますか」と出たら「保存しない」です。</p></div><img class="scr" src="img/a6.png" width="1386" height="598" alt="保存画面のデスクトップと保存ボタンの場所"><img class="prt" src="img/a6p.png" width="1386" height="599" alt="保存画面のデスクトップと保存ボタンの場所"></div>
   <p class="sub" style="margin-top:10px">支配人くんNEXTの画面は、実物をもとに描いた絵です。色や細かい所は少し違います。</p>
   <div class="part" id="mb"><h2>このサイトで、席割をする</h2></div>
-  <div class="st"><div><h3><i>7</i>赤いボタンを押す</h3><p>このサイトの上にある<b>「1 CSVを選ぶ」</b>を開き、<b>「CSVファイルを選ぶ」</b>を押します。</p></div><img src="img/b1.png" width="1590" height="660" alt="CSVファイルを選ぶボタンの場所"></div>
-  <div class="st"><div><h3><i>8</i>保存したファイルを選ぶ</h3><p>左の <span class="n">1</span><b>「デスクトップ」</b>を押し、<span class="n">2</span><b>「帳票_11010004」</b>を選んで、<span class="n">3</span><b>「開く」</b>を押します。</p></div><img src="img/b2.png" width="1386" height="471" alt="ファイルを選ぶ画面の押す場所"></div>
-  <div class="st"><div><h3><i>9</i>日付を確かめる</h3><p>席の案が出ます。まず、左上の<b>日付が合っているか</b>を見てください。</p><p class='tip'>違う日だったら、手順1からCSVを作り直します。</p></div><img src="img/b3.png" width="1080" height="600" alt="席の案の画面で日付が出る場所"></div>
-  <div class="st"><div><h3><i>10</i>「要確認」を見る</h3><p><span class="n">1</span><b>「要確認」</b>が付いた予約を押すと、気をつけることが赤い字で出ます。</p><p>席がそのままでよければ、<span class="n">2</span><b>「このままでよい」</b>を押します。</p></div><img src="img/b4.png" width="931" height="750" alt="要確認の予約と、このままでよいボタンの場所"></div>
-  <div class="st"><div><h3><i>11</i>席を変えたいとき</h3><p>変えたい予約を <span class="n">1</span> のように押すと、オレンジの枠が付きます。次に、移したい席 <span class="n">2</span> を押します。</p><p>人がいる席を押すと、入れ替わります。1階にするときは、右の<b>「1階に移す」</b>を押します。</p><p class='tip'>間違えても大丈夫です。上の「元に戻す」で戻せます。変えなくてよければ、この手順は飛ばします。</p></div><img src="img/b5.png" width="953" height="885" alt="席の図で、移す予約と移す先を押す場所"></div>
-  <div class="st"><div><h3><i>12</i>「入力に進む」を押す</h3><p>席が決まったら、右上の赤い<b>「入力に進む」</b>を押します。</p></div><img src="img/b6.png" width="1020" height="495" alt="入力に進むボタンの場所"></div>
-  <div class="st"><div><h3><i>13</i>支配人くんNEXTに入力する</h3><p>いつものやり方で、<span class="n">1</span> に出ている会場や席を支配人くんNEXTに入れます。</p><p>入れ終わったら、<span class="n">2</span> の四角を押してチェックを付けます。上から順に進め、<b>「すべて入力しました」</b>と出たら終わりです。</p><p class='tip'>先に全員の「会場」（1階・2階）を入れ、そのあと「席割」の画面で席を入れます。</p></div><img src="img/b7.png" width="1590" height="840" alt="入力する内容の一覧とチェックの場所"></div>
+  <div class="st"><div><h3><i>7</i>「CSVファイルを選ぶ」を押す</h3><p>このサイトの上にある<b>「1 CSVを選ぶ」</b>を開き、<b>「CSVファイルを選ぶ」</b>を押します。</p></div><img class="scr" src="img/b1.png" width="1590" height="660" alt="CSVファイルを選ぶボタンの場所"><img class="prt" src="img/b1p.png" width="1590" height="660" alt="CSVファイルを選ぶボタンの場所"></div>
+  <div class="st"><div><h3><i>8</i>保存したファイルを選ぶ</h3><p>左の <span class="n">1</span><b>「デスクトップ」</b>を押し、<span class="n">2</span><b>「帳票_11010004」</b>を選んで、<span class="n">3</span><b>「開く」</b>を押します。</p></div><img class="scr" src="img/b2.png" width="1386" height="471" alt="ファイルを選ぶ画面の押す場所"><img class="prt" src="img/b2p.png" width="1386" height="472" alt="ファイルを選ぶ画面の押す場所"></div>
+  <div class="st"><div><h3><i>9</i>日付を確かめる</h3><p>席の案が出ます。まず、左上の<b>日付が合っているか</b>を見てください。</p><p class='tip'>違う日だったら、手順1からCSVを作り直します。</p></div><img class="scr" src="img/b3.png" width="1080" height="600" alt="席の案の画面で日付が出る場所"><img class="prt" src="img/b3p.png" width="1080" height="600" alt="席の案の画面で日付が出る場所"></div>
+  <div class="st"><div><h3><i>10</i>「要確認」を見る</h3><p><span class="n">1</span><b>「要確認」</b>が付いた予約を押すと、気をつけることが出ます。</p><p>席がそのままでよければ、<span class="n">2</span><b>「このままでよい」</b>を押します。</p></div><img class="scr" src="img/b4.png" width="931" height="750" alt="要確認の予約と、このままでよいボタンの場所"><img class="prt tall" src="img/b4p.png" width="931" height="750" alt="要確認の予約と、このままでよいボタンの場所"></div>
+  <div class="st"><div><h3><i>11</i>席を変えたいとき</h3><p>変えたい予約を <span class="n">1</span> のように押すと、枠が付きます。次に、移したい席 <span class="n">2</span> を押します。</p><p>人がいる席を押すと、入れ替わります。1階にするときは、右の<b>「1階に移す」</b>を押します。</p><p class='tip'>間違えても大丈夫です。上の「元に戻す」で戻せます。変えなくてよければ、この手順は飛ばします。</p></div><img class="scr" src="img/b5.png" width="953" height="885" alt="席の図で、移す予約と移す先を押す場所"><img class="prt tall" src="img/b5p.png" width="953" height="885" alt="席の図で、移す予約と移す先を押す場所"></div>
+  <div class="st"><div><h3><i>12</i>「入力に進む」を押す</h3><p>席が決まったら、右上の<b>「入力に進む」</b>を押します。</p><p class="tip">紙で見たいときは、先に「席割を印刷」を押します。A4で1枚です。</p></div><img class="scr" src="img/b6.png" width="1020" height="495" alt="入力に進むボタンの場所"><img class="prt" src="img/b6p.png" width="1020" height="495" alt="入力に進むボタンの場所"></div>
+  <div class="st pg"><div><h3><i>13</i>支配人くんNEXTに入力する</h3><p>いつものやり方で、<span class="n">1</span> に出ている会場や席を支配人くんNEXTに入れます。</p><p>入れ終わったら、<span class="n">2</span> の四角を押してチェックを付けます。上から順に進め、<b>「すべて入力しました」</b>と出たら終わりです。</p><p class='tip'>先に全員の「会場」（1階・2階）を入れ、そのあと「席割」の画面で席を入れます。</p></div><img class="scr" src="img/b7.png" width="1590" height="840" alt="入力する内容の一覧とチェックの場所"><img class="prt" src="img/b7p.png" width="1590" height="840" alt="入力する内容の一覧とチェックの場所"></div>
   <p class="sub" style="margin-top:10px">絵の中の名前と予約は、架空のものです。</p>
   <div class="part" id="mc"><h2>困ったとき</h2></div>
   <dl class="qa"><dt>「別のファイルのようです」と出た</dt><dd>手順3で、「利用予定表（A3横）」以外を選んだのかもしれません。手順1からやり直してください。</dd>
@@ -116,7 +137,8 @@ textarea{width:100%;min-height:130px}
 
 <main id="p2" hidden>
   <div class="head g"><div><h1 class="ttl"></h1><p class="sub" id="src"></p></div>
-    <div class="row"><button id="undo">元に戻す</button><button id="reset">最初の案に戻す</button><button id="next" class="main">入力に進む</button></div></div>
+    <div class="row"><button id="undo">元に戻す</button><button id="reset">最初の案に戻す</button><button class="print">席割を印刷</button><button id="next" class="main">入力に進む</button></div></div>
+  <p class="sub g noprint where" style="padding-bottom:12px">印刷するときは、パソコンに置いた「席割.html」を開いてください。このページからは印刷できません。</p>
   <p class="note g" id="old" hidden style="border-radius:0"></p>
   <div class="work"><div class="plan g"><div class="stick">
       <h2>2階</h2><p id="hint" style="min-height:28px"></p>
@@ -124,6 +146,7 @@ textarea{width:100%;min-height:130px}
       <div class="one"><h2>1階 宴会場 <span class="sub" id="cnt1"></span></h2><p class="sub">席は現地で決めます</p><div class="row" id="one"></div></div>
     </div></div>
     <div class="list g"><p class="msg" id="msg" role="status"></p><div id="list"></div></div></div>
+  <div id="paper"></div>
 </main>
 
 <main id="p3" class="g" hidden>
@@ -198,6 +221,7 @@ const go = n => {
 
 function draw(msg = '') {
   for (const n of [0, 1, 2, 3]) { $('p' + n).hidden = ui.step !== n; const b = $('n' + n); b.disabled = n > 1 && !S; n === ui.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }
+  $('page').textContent = `@page{size:A4${ui.step === 2 ? ' landscape' : ''};margin:${ui.step === 2 ? '9mm 10mm' : '11mm 13mm'}}`;
   drawSettings(); if (!S) return;
   document.querySelectorAll('.ttl').forEach(e => { e.textContent = S.sample ? '練習用のデータ' : S.date || '貼り付けた表'; });
   ui.step === 2 ? drawSeats(msg) : ui.step === 3 && drawInput();
@@ -226,12 +250,24 @@ function drawSeats(msg) {
     <div class="row">${t && !is.some(i => i.fix) ? '<button id="ok" data-act="ok" class="main">このままでよい</button>' : ''}${a.floor ? `
     ${a.floor === 2 ? '<button id="to1" data-act="f1">1階に移す</button>' : ''}<select id="pick" aria-label="席を選んで移す"><option value="">2階の席を選ぶ</option>${R.SEATS.map(s => { const o = bs.find(x => p[x.id].seat === s.id); return `<option value="${s.id}" ${a.seat === s.id ? 'selected' : ''}>${s.id}${o ? (o.id === b.id ? '' : `（${esc(rooms(o))}と入れ替え）`) : '（空き）'}</option>`; }).join('')}</select>` : ''}</div></div>` : ''}</div>`;
   }).join('');
+  drawPaper();
+}
+// 印刷用の席割表。A4横1枚に、座席図と部屋番号順の一覧を並べる
+const byRoom = () => [...S.bookings].sort((a, b) => a.rooms[0].localeCompare(b.rooms[0], 'ja', { numeric: true }));
+function drawPaper() {
+  const p = S.plan, all = byRoom(), f1 = all.filter(b => p[b.id].floor === 1), un = all.filter(todo), n = new Date(), m = S.made;
+  const memo = b => mealNote(b) ? `（${mealNote(b)}）` : '';
+  $('paper').innerHTML = `<header><h1>${S.sample ? '練習用のデータ　' : S.date ? esc(S.date) + '　' : ''}席割表</h1><span>予約 ${all.length}組${m ? `　CSV作成 ${+m[1]}/${+m[2]} ${m[3]}` : ''}　席割 ${n.getMonth() + 1}/${n.getDate()}</span></header>
+  <div class="sheet"><div><h2>2階</h2><div class="pm">${R.SEATS.map(s => { const b = all.find(b => p[b.id].seat === s.id);
+    return `<div class="${b ? '' : 'no'}" style="grid-area:${s.row}/${s.col}">${s.id}${cfg.half.includes(s.id) ? ' <i>半個室</i>' : ''}${b ? `<b class="${b.rooms.length > 2 ? 'ln' : b.rooms.length > 1 ? 'l2' : ''}">${esc(rooms(b))}</b>${esc(b.name)}<br>${count(b)}${memo(b)}` : '<br>空き'}</div>`; }).join('')}</div>
+  <h2 style="margin-top:4mm">1階 宴会場　${f1.length}組 ${f1.reduce((n, b) => n + R.people(b), 0)}名</h2><ul class="${f1.length > 10 ? 'many' : ''}">${f1.map(b => `<li><b>${esc(rooms(b))}</b> ${esc(b.name)} ${count(b)}${memo(b)}</li>`).join('') || '<li>なし</li>'}</ul>
+  ${un.length ? `<p class="ck"><b>★ まだ確認していない予約</b><br>${un.map(b => `${esc(rooms(b))}：${esc(issuesOf(b).map(i => i.text).join('、'))}`).join('<br>')}</p>` : ''}</div>
+  <div><table class="${all.length > 26 ? 'many' : ''}"><thead><tr><th>部屋</th><th>代表者</th><th>人数</th><th>席</th></tr></thead><tbody>${all.map(b => `<tr><td>${esc(rooms(b))}</td><td>${esc(b.name)}${memo(b)}</td><td>${count(b)}</td><td>${todo(b) ? '★' : ''}${place(p[b.id])}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 // 入力する内容。案を直して値が変わったら、チェックは自動で外れる
 function jobs() {
   const J = { F: [], S: [] };
-  const sorted = [...S.bookings].sort((a, b) => a.rooms[0].localeCompare(b.rooms[0], 'ja', { numeric: true }));
-  for (const b of sorted) {
+  for (const b of byRoom()) {
     const a = S.plan[b.id];
     if (a.floor && (!b.reg || b.reg.floor !== a.floor)) J.F.push({ b, k: b.id + ':F', v: a.floor + '階', was: b.reg && place(b.reg) });
     if (a.floor === 2 && b.reg?.seat !== a.seat) J.S.push({ b, k: b.id + ':S', v: a.seat, was: b.reg?.seat });
@@ -276,6 +312,10 @@ document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click'
 $('open').addEventListener('click', () => $('file').click());
 $('file').addEventListener('change', e => { const f = e.target.files[0]; openFile(f); e.target.value = ''; });
 for (const ev of ['dragover', 'drop', 'dragleave']) addEventListener(ev, e => { e.preventDefault(); $('drop').classList.toggle('over', ev === 'dragover'); if (ev === 'drop' && ui.step === 1) openFile(e.dataTransfer.files[0]); });
+// claude.aiの枠の中では印刷が止められているので、ボタンを出さずに案内を出す
+const framed = window.self !== window.top;
+document.querySelectorAll('.print').forEach(b => { b.hidden = framed; b.addEventListener('click', () => print()); });
+document.querySelectorAll('.where').forEach(e => { e.hidden = !framed; });
 $('howcsv').addEventListener('click', () => go(0));
 document.querySelectorAll('[data-to]').forEach(b => b.addEventListener('click', () => $(b.dataset.to).scrollIntoView()));
 on('sample', 'click', () => load(SAMPLE, true));

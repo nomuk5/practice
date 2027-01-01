@@ -27,17 +27,24 @@ const ring = (page, marks) => page.evaluate(marks => { scrollTo(0, 0);
     document.body.append(d); });
 }, marks);
 
-(async () => {
-  const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 1240, height: 860 }, deviceScaleFactor: 1.5, colorScheme: 'light' }), p = await ctx.newPage();
-  const shot = async (name, clip) => { await p.screenshot({ path: path.join(root, 'img', name + '.png'), clip, fullPage: !!clip }); };
+// 印刷用の絵は、塗りつぶしを白にしてインクを減らす
+const INK = `:root{--sea:#fff!important;--sea2:#fff!important;--half:#fff!important;--norm:#fff!important;--redbg:#fff!important;--pick:#fff!important;--red:#000!important;--sub:#222!important;--line:#888!important}
+nav,nav button,.plan,.plan .sub,.drop,.drop .sub,.seat.empty,.main{color:#000!important}nav{border-bottom:2px solid #000}nav button[aria-current=step],.seat,.one .row button,.main{border-color:#000!important}.main{background:#fff!important;border-width:3px!important}.seat.empty{border-color:#888!important;background:#fff!important}.drop{border:2px solid #888!important}.plan{border-right:1px solid #888}.seat.sel{outline-color:#000!important}
+.w,.w .t,.w .menu,.w .tabs,.w .tabs span,.w .b,.w .pop,.w th,.w tr,.w .win,.w .side .on,.w .file.on,.win{background:#fff!important;color:#000!important}.w .menu,.w .tabs,.w .t{border-bottom:1px solid #888}.w .on{background:#fff!important;font-weight:700}.w .tabs span{border:1px solid #888}.w .x{background:#fff;color:#000}.gray{background:#eee!important}`;
+
+(async () => { const br = await chromium.launch(); await make(br, ''); await make(br, 'p'); await br.close(); })().catch(e => { console.error(e); process.exit(1); });
+async function make(br, ink) {
+  const ctx = await br.newContext({ viewport: { width: 1240, height: 860 }, deviceScaleFactor: 1.5, colorScheme: 'light' }), p = await ctx.newPage();
+  const go = async f => { await p.goto(url(f)); if (ink) await p.addStyleTag({ content: INK }); };
+  const shot = async (name, clip) => { await p.screenshot({ path: path.join(root, 'img', name + ink + '.png'), clip, fullPage: !!clip }); };
   const box = async (sel, pad = 0) => { const b = await p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height }; }, sel);
     return { x: Math.max(0, b.x - pad), y: Math.max(0, b.y - pad), width: b.width + pad * 2, height: b.height + pad * 2 }; };
-  await p.goto(url('manual/screens.html'));
+  await go('manual/screens.html');
   for (const [name, win, marks] of [['a1', '#menu', [['#daicho', 't'], ['#kanri', 'r']]], ['a2', '#dialog', [['#date', 'r']]], ['a3', '#dialog', [['#a3', 'r']]], ['a4', '#dialog', [['#pv', 'l'], ['#print', 't']]],
     ['a5', '#preview', [['#fmenu', 'r'], ['#export', 't'], ['#csv', 'r']]], ['a6', '#save', [['#desk', 't'], ['#ok', 'l']]], ['b2', '#pick', [['#desk2', 't'], ['#thefile', 'r'], ['#openb', 'l']]]]) {
     await ring(p, marks); await shot(name, await box(win, 12));
   }
-  await p.goto(url('index.html')); await p.click('#n1');
+  await go('index.html'); await p.click('#n1');
   await ring(p, [['#open']]); await shot('b1', { x: 0, y: 0, width: 1060, height: 440 });
   await p.setInputFiles('#file', { name: 'x.csv', mimeType: 'text/csv', buffer: Buffer.from(fakeReport()) }); await p.waitForSelector('#p2:visible');
   await ring(p, [['#p2 .ttl']]); await shot('b3', { x: 0, y: 0, width: 720, height: 400 });
@@ -49,5 +56,5 @@ const ring = (page, marks) => page.evaluate(marks => { scrollTo(0, 0);
   await p.evaluate(() => document.querySelectorAll('.mk').forEach(e => e.remove()));
   while (await p.$('.tag')) { if (!await p.$('#ok')) await p.click('.bk>button:has(.tag)'); await p.click('#ok'); }
   await p.click('#next'); await p.click('#doF label >> nth=0'); await ring(p, [['#doF label:nth-child(2) .val', 'r'], ['#doF label:nth-child(2) input', 'l']]); await shot('b7', { x: 0, y: 0, width: 1060, height: 560 });
-  await br.close();
-})().catch(e => { console.error(e); process.exit(1); });
+  await ctx.close();
+}
