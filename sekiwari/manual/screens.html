@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>使い方の絵のもと</title>
+<!-- 支配人くんNEXTとWindowsの画面を、実物の写真をもとに描き直したもの。make.js が画像にする。お客様の情報は入れない -->
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:#fff;font:17px/1.4 "Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif;color:#1c2733}
+.w{position:relative;width:900px;margin-bottom:40px;border:2px solid #55657c;background:#aebbd0;overflow:hidden}
+.t{background:#dfe6f1;padding:6px 12px;display:flex;justify-content:space-between;font-size:15px}.x{background:#c9523f;color:#fff;padding:0 14px}
+.menu{background:#cfd9e8;padding:4px 8px;display:flex;gap:4px}.menu span{padding:4px 11px}.menu .on{background:#ffe9a8;outline:1px solid #c9a849}
+.pop{position:absolute;background:#f4f7fb;border:1px solid #7c8aa0;box-shadow:3px 3px 6px #0004;z-index:2}.pop div{padding:7px 40px 7px 18px;white-space:nowrap}.pop .on{background:#ffe08a}
+.tabs{background:#26344d;padding:6px 8px 0;display:flex;gap:4px}.tabs span{background:#45587a;color:#fff;padding:5px 18px;font-size:15px}.tabs .on{background:#ffe9a8;color:#222}
+.f{background:#fff;border:1px solid #7c8aa0;padding:4px 10px;display:inline-block}.b{background:#eef3fa;border:1px solid #6d7b92;border-radius:3px;padding:6px 26px;display:inline-block}
+table{border-collapse:collapse;background:#fff}td,th{border:1px solid #c3ccd9;padding:5px 12px;text-align:left;font-weight:400;white-space:nowrap}th{background:#d5deeb}
+.c{display:inline-block;width:19px;height:19px;border:1px solid #66758c;background:#fff;vertical-align:-3px;font-size:17px;line-height:17px;text-align:center;font-weight:700}
+.win{background:#f6f8fb}.win .t{background:#fff}.side div{padding:9px 16px;border-radius:5px}.side .on{background:#cfe4fa}
+.file{padding:9px 14px;border-radius:4px}.file.on{background:#cfe4fa}.gray{background:#dfe3e8;height:15px;border-radius:3px;margin:9px 0}
+</style>
+<div class="w" id="menu" style="height:250px"><div class="t"><span>支配人くんNEXT</span><span class="x">×</span></div>
+ <div class="menu"><span>予約</span><span>フロント会計</span><span>業務連絡</span><span class="on" id="daicho">台帳</span><span>日報</span><span>顧客</span><span>売掛管理</span><span>分析</span><span>システム</span></div>
+ <div class="pop" style="left:318px;top:76px"><div class="on" id="kanri">予約管理台帳</div></div>
+ <div class="tabs"><span>客室/会場</span><span class="on">利用者一覧</span><span>席割</span></div><div style="padding:16px"><span class="f" style="font-size:22px;font-weight:700">2027/02/06 (土) ▾</span></div></div>
+
+<div class="w" id="dialog"><div class="t"><span>予約管理台帳</span><span class="x">×</span></div><div style="padding:12px 16px">
+ <span class="b" style="background:#ffe9a8;padding:4px 18px">単日</span> <span class="b" style="padding:4px 18px">週間</span>
+ <div style="margin:12px 0">開始日 <span class="f" id="date">2027/02/06 ▾</span>　<span class="f">1</span> 日間</div>
+ <div style="display:flex;gap:16px"><table><tr><th></th><th>帳票名</th><th>帳票番号</th></tr>
+ <tr><td><i class="c"></i></td><td>部屋割り表</td><td>11010002</td></tr><tr><td><i class="c"></i></td><td>清掃管理表</td><td>11020001</td></tr>
+ <tr id="a3" style="background:#fff6d6"><td><i class="c">✓</i></td><td><b>利用予定表 (A3横)</b></td><td>11010004</td></tr><tr><td><i class="c"></i></td><td>利用予定表 (A4縦)</td><td>11010005</td></tr>
+ <tr><td><i class="c"></i></td><td>料理予定表 (単日)</td><td>11030001</td></tr><tr><td><i class="c"></i></td><td>手配表 (単日)</td><td>11010003</td></tr><tr><td><i class="c"></i></td><td>席割表</td><td>11010006</td></tr></table>
+ <div style="flex:1;border:1px solid #8d9bb1;padding:12px;color:#56637a;font-size:15px">標準3　席割　送迎管理<div class="gray"></div><div class="gray" style="width:70%"></div><div class="gray"></div><div class="gray" style="width:55%"></div><br>（ここは変えません）</div></div>
+ <div style="text-align:right;margin-top:16px"><span id="pv"><i class="c">✓</i> プレビュー表示</span>　<span class="b" id="print">印刷</span>　<span class="b">閉じる</span></div></div></div>
+
+<div class="w" id="preview" style="height:420px;background:#fff"><div class="t"><span>プレビュー</span><span class="x">×</span></div>
+ <div class="menu"><span class="on" id="fmenu" style="margin-right:42px">ファイル(F)</span><span>ビュー(V)</span><span>背景(B)</span></div>
+ <div class="pop" style="left:8px;top:76px"><div>ページ設定(U)...</div><div>印刷(P)</div><div>印刷(R)</div><div class="on" id="export">ドキュメントのエクスポート...　▶</div><div>電子メールで送信...　▶</div><div>終了(X)</div></div>
+ <div class="pop" style="left:334px;top:150px;font-size:15px;line-height:1.1"><div>PDFファイル</div><div>HTML ファイル</div><div>MHT ファイル</div><div>RTF ファイル</div><div>Excel ファイル</div><div class="on" id="csv" style="font-size:17px;font-weight:700">CSV ファイル</div><div>テキストファイル</div></div>
+ <div style="text-align:center;font-size:34px;margin:10px 0 0 400px;font-family:serif">利用予定表</div><div style="margin:14px 20px 0 560px"><div class="gray"></div><div class="gray"></div><div class="gray"></div><div class="gray"></div><div class="gray"></div><div class="gray"></div><div class="gray"></div></div></div>
+
+<div class="w win" id="save"><div class="t"><span>名前を付けて保存</span><span>×</span></div><div style="display:flex"><div class="side" style="width:220px;padding:10px"><div>ホーム</div><div class="on" id="desk">デスクトップ</div><div>ダウンロード</div><div>ドキュメント</div></div><div style="flex:1;padding:14px;background:#fff"><div class="file">📁 フォルダー</div><div class="file">📁 フォルダー</div></div></div>
+ <div style="padding:14px 20px;line-height:2.4">ファイル名(N)：<span class="f" style="width:560px;line-height:1.4">帳票_11010004</span><br>ファイルの種類(T)：<span class="f" style="width:526px;line-height:1.4">CSV</span><div style="text-align:right"><span class="b" id="ok" style="line-height:1.4">保存(S)</span>　<span class="b" style="line-height:1.4">キャンセル</span></div></div></div>
+
+<div class="w win" id="pick"><div class="t"><span>開く</span><span>×</span></div><div style="display:flex"><div class="side" style="width:220px;padding:10px"><div>ホーム</div><div class="on" id="desk2">デスクトップ</div><div>ダウンロード</div><div>ドキュメント</div></div><div style="flex:1;padding:14px;background:#fff"><div class="file">📁 フォルダー</div><div class="file on" id="thefile" style="width:360px">📄 帳票_11010004</div></div></div>
+ <div style="padding:14px 20px;text-align:right"><span class="b" id="openb">開く(O)</span>　<span class="b">キャンセル</span></div></div>
+</html>
