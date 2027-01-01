@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>料金ボード</title>
+<meta name="claude:search" content="鳥羽の5つの宿の料金と空きを、日付を横軸にした折れ線グラフとカレンダーで見比べる画面。高額帯の参考として2つの宿と自館の天空スイートも同じグラフに並ぶ。月ごとに過去と3か月先までを見られ、取得した日ごとの料金の動きもたどれる。宿の料金比較ボード。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c20);--ink:light-dark(#14282d,#e9f1f1);--sub:light-dark(#52666b,#9fb4b7);--line:light-dark(#d5dedf,#2a4046);--sea:light-dark(#0d4450,#0a323b);--soft:light-dark(#eaf2f1,#152b31);--sun:light-dark(#d2421c,#ff7d57);--on:light-dark(#fff,#14181a);--dot:light-dark(#fff,#0d1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.in{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--sea);color:#fff;padding-top:18px}
+header .top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between}
+header b{font-size:19px;font-weight:900}header small{font-size:13px;color:#c4dcdd}
+nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+nav a[hidden]{display:none}nav a{flex:none;color:#d3e6e6;text-decoration:none;padding:10px 14px;min-height:44px;border-radius:8px 8px 0 0;font-weight:700}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+.note{background:var(--soft);font-size:14px;padding-block:8px}
+section{padding-block:26px 44px}section[hidden]{display:none}
+h1{font-size:clamp(25px,3.6vw,38px);line-height:1.25;margin:0 0 8px;font-weight:900;text-wrap:balance}
+h2{font-size:20px;margin:36px 0 8px;font-weight:900}p{margin:0 0 14px;max-width:46em}
+.sub{color:var(--sub);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 14px;border:0;background:none;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.day{display:grid;grid-template-columns:96px minmax(0,1fr) 250px;gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
+.d{font-size:27px;font-weight:900;line-height:1.1}.d small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:4px}
+.strip{position:relative}.strip .ax{position:absolute;left:0;right:0;bottom:14px;height:2px;background:var(--line)}
+.pt{position:absolute;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--dot);display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1}
+.pt.me{background:var(--sun);border-color:var(--sun);color:var(--on)}
+.mp{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--sun);white-space:nowrap}
+.full{font-size:14px;color:var(--sub);margin-top:4px}
+.scale{display:grid;grid-template-columns:96px minmax(0,1fr) 250px;gap:18px;font-size:13px;color:var(--sub)}.scale div{position:relative;height:20px}.scale span{position:absolute;transform:translateX(-50%)}
+.v b{display:block;font-size:18px;font-weight:900}.v span{font-size:14px;color:var(--sub);display:block;line-height:1.5}
+.v.act b{color:var(--sun)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btns button{border:1px solid var(--line);border-radius:8px;font-size:14px;padding:4px 10px}.btns button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-size:14px;font-weight:700;color:var(--sub)}
+.name{text-align:left;font-weight:700;color:var(--ink);position:sticky;left:0;background:var(--bg)}
+td small{display:block;color:var(--sub);font-size:13px}tr.me td,tr.me th{background:var(--soft);font-weight:700}
+.cal td,.cal th{text-align:center;padding:7px 4px;min-width:32px}.cal .name{text-align:left;padding-right:12px}
+.cal .x{background:var(--ink);color:var(--bg);font-weight:900}.cal .t{background:var(--soft);font-weight:700}.cal .u{color:var(--sub)}.cal .hol{color:var(--sun)}
+:root{--c0:light-dark(#d2421c,#ff7d57);--c1:light-dark(#1f5fc4,#3987e5);--c2:light-dark(#1baf7a,#12a878);--c3:light-dark(#e377b8,#d86bb0);--c4:light-dark(#8f6a00,#b88a10);--c5:light-dark(#6d3fc0,#a888f5);--c6:light-dark(#52666b,#9fb4b7)}
+.seg span{display:grid;place-items:center;min-width:6.5em;padding:0 8px;font-weight:700;border-inline:1.5px solid var(--ink);font-size:15px}.seg button:disabled{opacity:.3;cursor:default}
+.sn{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}.sn select{min-height:44px;font:inherit;font-size:16px;font-weight:400;padding:6px 10px;color:var(--ink);background:var(--bg);border:1.5px solid var(--sub);border-radius:8px}
+.lg button{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:4px 6px}.lg button[aria-pressed=false]{opacity:.45;text-decoration:line-through}#hi h3{font-size:16px;margin:18px 0 4px}.up{color:var(--sun);font-weight:700}
+#ch{touch-action:pan-y;cursor:pointer;margin-top:6px}#ch svg{display:block;width:100%;height:auto;font:13px "Zen Kaku Gothic New",sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:10px}.lg span{display:inline-flex;align-items:center;gap:6px}
+.sel{background:var(--soft);border-radius:10px;padding:14px 18px;margin:10px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 28px;align-items:center}
+.sel h3{margin:0;font-size:20px;font-weight:900}.sel p{margin:2px 0 0;font-size:14px;color:var(--sub)}.sel strong{color:var(--ink);font-size:16px}
+.pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:13px}.pr b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.fm{display:grid;grid-template-columns:170px 130px 130px minmax(0,1fr) auto;gap:12px;align-items:end}.fm label{font-size:14px;font-weight:700}.fm input,.fm select{display:block;width:100%;min-height:44px;font:inherit;font-size:16px;font-weight:400;padding:6px 10px;margin-top:4px;color:var(--ink);background:var(--bg);border:1.5px solid var(--sub);border-radius:8px}#f-go{background:var(--ink);color:var(--bg);border-radius:8px;padding-inline:20px}.dec{font-size:15px;font-weight:700;margin-top:6px}.del{border:1px solid var(--line);border-radius:8px;font-size:14px}td.memo{white-space:normal;min-width:180px;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.big{font-size:40px;font-weight:900;line-height:1.1}
+.smp{display:inline-block;background:var(--sun);color:var(--on);font-weight:700;font-size:14px;padding:2px 10px;border-radius:6px;margin-bottom:10px}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}.hb i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--sea)}:root[data-theme=dark] .hb i{background:#4aa0ad}.hb.hi i{background:var(--sun)}.hb span:last-child{text-align:right;font-weight:700}
+ol{padding-left:1.4em;margin:0}li{margin-bottom:8px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hb i{background:#4aa0ad}:root:not([data-theme=light]) .hb.hi i{background:var(--sun)}}
+@media(max-width:820px){.fm{grid-template-columns:1fr 1fr}.fm .wide,#f-go{grid-column:1/-1}.sel{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:repeat(3,minmax(0,1fr))}.day{grid-template-columns:76px minmax(0,1fr);gap:8px 12px}.day .v{grid-column:1/-1}.scale{grid-template-columns:76px minmax(0,1fr);gap:12px}.scale div:last-child{display:none}.two{grid-template-columns:minmax(0,1fr)}.big{font-size:34px}}
+</style></head><body>
+<header><div class="in"><div class="top"><b>料金ボード</b><small>最終取得 <span id="lt"></span>（毎日自動）</small></div>
+<nav aria-label="画面"><a href="#today">料金</a><a href="#calendar">カレンダー</a><a href="#learn" id="nl" hidden>記録</a><a href="#status">取得状況</a></nav></div></header>
+<div class="note"><div class="in"><span id="nt"></span>毎日1回、自動で取り直します。最新の値は各館の公式予約で確かめてください。</div></div>
+<main class="in">
+<section id="s-today">
+<h1>鳥羽7館の、日ごとの料金</h1>
+<p>1人あたり、2名1室、夕朝食付、税込。標準の部屋どうしで比べています。</p>
+<div class="bar"><div class="seg" role="group" aria-label="表示する月"><button id="pv" aria-label="前の月">◀</button><span id="ml" aria-live="polite"></span><button id="nx" aria-label="次の月">▶</button></div><div class="seg" role="group" aria-label="期間"><button id="r0">1か月</button><button id="r1">3か月</button></div><label class="sn">料金を見た日<select id="sn"></select></label></div>
+<p class="sub" style="margin:10px 0 0">宿の名前を押すと、線を消したり戻したりできます。</p>
+<div class="lg" id="lg"></div><div id="ch"></div><div class="sel" id="sel" aria-live="polite"></div>
+<div id="hi"></div>
+<p class="sub" style="margin-top:10px">グラフの日付を押すと、その日の料金と、これまでの動きが出ます。薄い帯は土日。線が切れている日は、空きなしか、比べられる部屋の販売がない日です。</p>
+<p class="sub">標準の部屋は、訳あり、大部屋、部屋おまかせ、愛犬用を除いた中で安いもの。自館は基本の会席プランと和室10畳、刻は2食付プランの最安、天空スイートは自館の高額帯の部屋で、自館の線と同じ会席プランで84㎡の部屋を選んだ時の料金です。The Earthは日ごとの料金を取れないため、予約サイトの「58,080円〜」を目安の線で示しています。日付の指定がない料金なので、実際は日によって変わります。刻、天空スイート、The Earthは高額帯の参考で、「他館の真ん中」や見立てには入れていません。</p>
+<form id="rec" hidden><h2>残室と決めたことを記録する</h2><div class="fm">
+<label>泊まる日<input id="f-day" type="date" min="2027-01-01" required></label>
+<label>自館の残室<input id="f-rooms" type="number" inputmode="numeric" min="0" max="34" placeholder="0から34"></label>
+<label>決めたこと<select id="f-act"><option value="">なし</option><option>上げる</option><option>保つ</option><option>特典</option><option>下げる</option></select></label>
+<label class="wide">メモ<input id="f-note" type="text" maxlength="120" placeholder="変えた後の料金や理由。お客の名前は書かない"></label>
+<button id="f-go">記録する</button></div></form><p id="msg" class="sub" role="status"></p>
+<h2>主な日の比較</h2><p class="sub">丸の位置が料金です。</p>
+<div class="scale"><div></div><div id="sc"></div><div></div></div><div id="days"></div>
+<p class="sub">み＝みち潮、石＝石鏡第一、鳥＝鳥羽ビュー、一＝一井。「空きなし」は満室のほか、休館や受付停止も含みます。<span id="jn"></span></p>
+</section>
+<section id="s-calendar" hidden>
+<h1>空きのある日、ない日</h1>
+<div class="bar"><div class="seg" role="group" aria-label="表示する月"><button id="cp" aria-label="前の月">◀</button><span id="cl" aria-live="polite"></span><button id="cn" aria-label="次の月">▶</button></div></div><p class="sub">○ 空きあり、△ 残りわずか、× 空きなし、－ 販売なし、空欄は記録なし。△の基準は館ごとに違います。</p>
+<div class="scroll"><table class="cal" id="cal"></table></div>
+<h2>料金と残りの部屋</h2><p class="sub">金額は1人あたり、標準の部屋の料金（夕朝食付）。訳あり、大部屋、部屋おまかせ、愛犬用を除いた中で安いもの。自館は基本プラン。下の小さな字は、公式の画面に出ている残りの情報です。</p>
+<div class="scroll"><table id="tb"></table></div>
+</section>
+<section id="s-learn" hidden>
+<h1>残室の減り方を残し、来年の料金を決める</h1>
+<p>「料金」の画面で記録すると、ここにたまります。同じ泊まる日を何度か記録すると、いくらの時に何日前で何室残っていたかを振り返れます。</p>
+<div class="scroll"><table><thead><tr><th class="name">泊まる日</th><th>記録した日</th><th>何日前</th><th>自館の残室</th><th>その時の料金</th><th>決めたこと</th><th style="text-align:left">メモ</th><th></th></tr></thead><tbody id="log"></tbody></table></div><p id="lg0" class="sub" style="margin-top:12px">記録を読み込んでいます。</p>
+</section>
+<section id="s-status" hidden>
+<h1>毎日1回、自動で取り直す</h1>
+<p>近隣4館は、公式の予約画面で料金と空きを見られます。最新の値は、右のリンクから確かめてください。</p>
+<div class="scroll"><table><thead><tr><th class="name">宿</th><th>料金</th><th>空き</th><th>残りの部屋数</th><th>公式の画面</th></tr></thead><tbody id="st"></tbody></table></div>
+<h2>料金を見た日の記録</h2><p class="sub">過ぎた日や前に見た料金も消さずに残します。「料金」の画面の「料金を見た日」で切り替えられます。</p><div class="scroll"><table id="sl"></table></div>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),H=['みち潮','石鏡第一','鳥羽ビュー','一井'],S=['み','石','鳥','一'];
+// 取得するたびに1件ずつ足す記録。古い記録は消さない
+// t=見た日 s=最初の日（1/1からの日数） p=館ごとの1人料金（自館、H の順、刻） st=空き n=残りの情報
+// -9=読めなかった（前の記録を使う） 0=空きなし -1=販売なし -2=夕食付なし null=標準の部屋なし
+const SNAP=[
+{"t":"2026-12-31","s":0,"p":[[-1,31900,31900,25300,20900,-1,-1,18700,25300,25300,18700,18700,18700,18700,18700,24200,18700,18700,18700,18700,18700,18700,25300,18700,18700,18700,18700,18700,18700,24200,18700,18700,18700,18700,18700,18700,24200,18700,18700,18700,18700,18700,18700,24200,18700,18700,18700,18700,18700,20900,27500,20900,19800,18700,18700,18700,19800,25300,18700,18700],[-1,40500,0,0,16500,15500,0,15500,29000,26000,14500,14500,0,14500,14500,21500,14500,14500,0,14500,14500,16500,21500,14500,14500,0,0,14500,14500,20500,14500,14500,14500,0,14500,15500,23500,14500,14500,14500,14500,16500,20500,21500,14500,14500,14500,0,14500,15500,21500,17500,16500,14500,14500,14500,15500,21500,14500,14500],[-2,23040,20070,17100,17100,17100,0,17100,18090,20070,17100,17100,null,17100,17100,18090,17100,17100,17100,0,0,16110,19080,16110,16110,16110,16110,0,16110,17100,16110,16110,16110,0,0,16110,19080,16110,16110,16110,16110,19080,19080,21060,16110,16110,16110,16110,16110,16110,22050,19080,19080,16110,0,16110,16110,20070,16110,16110],[0,29700,null,0,17325,17325,17325,17820,0,25740,17325,17325,17325,17325,17820,24750,17820,17325,17325,17325,17325,17820,24750,17820,17325,17325,17325,17325,17820,27225,17820,17325,17325,17325,17325,17820,24750,17820,17325,17325,17325,17325,17820,24750,17820,0,0,17325,17325,17820,24750,17820,17325,17325,17325,17325,17820,24750,17820,20790],[-1,30100,28800,0,12980,12980,12980,16500,23400,23400,16500,0,0,12980,16500,22000,24500,12980,12980,12980,12980,16500,22000,16500,12980,12980,12980,12980,16500,22000,16500,12980,12980,12980,12980,16500,23400,16500,12980,0,0,19400,19400,23400,16500,12980,12980,12980,12980,12980,27835,27835,23400,19400,0,12980,16500,23400,19400,12980]],"st":["△○○○○－－○○○○○○○○○○○○○○○○○○○○○○○○","－○××○○×○○○○○×○○○○○×○○○○○○××○○○○","○○○○○○×○○○○○△○○○○○○××○○○○○○×○○○","×○○×○○○○×○○○○○○○○○○○○○○○○○○○○○○","－△△×○○△△△○○××○△○△△△△○△△△△△○○○△△"]},
+{"t":"2027-01-01","s":1,"p":[[31900,31900,25300,20900,-1,-1,18700,25300,25300,18700,18700,18700,18700,18700,24200,18700,18700,18700,18700,18700,18700,25300,18700,18700,18700,18700,18700,18700,24200,18700,18700,18700,18700,18700,18700,24200,18700,18700,18700,18700,18700,18700,24200,18700,18700,18700,18700,18700,20900,27500,20900,19800,18700,18700,18700,19800,25300,18700,18700,18700,18700,18700,18700,25300,18700,18700,18700,18700,18700,18700,25300,18700,18700,18700,18700,18700,20900,29700,29700,20900,20900,19800,20900,23100,27500,23100,19800,19800,18700,18700,18700],[35000,0,0,16500,15500,0,15500,29000,26000,14500,14500,0,14500,14500,21500,14500,14500,0,14500,14500,16500,21500,14500,14500,0,0,14500,14500,20500,14500,14500,14500,0,14500,15500,23500,14500,14500,14500,14500,16500,20500,21500,14500,14500,14500,0,14500,15500,21500,17500,16500,14500,14500,14500,15500,21500,14500,14500,14500,0,14500,15500,21500,15500,14500,14500,0,14500,17500,22500,15500,14500,14500,14500,14500,18500,23500,23500,16500,16500,16500,16500,19500,23500,19500,16500,16500,16500,0,14500],[23040,20070,17100,17100,17100,0,17100,17100,20070,17100,17100,null,17100,17100,17100,17100,17100,17100,0,0,16110,19080,16110,16110,16110,16110,0,16110,17100,16110,16110,16110,0,0,16110,19080,16110,16110,16110,16110,19080,19080,21060,16110,16110,16110,16110,16110,16110,22050,19080,19080,16110,16110,16110,16110,21060,16110,16110,16110,16110,0,17100,19080,16110,16110,16110,0,16110,16110,20070,16110,16110,16110,16110,16110,17100,22050,22050,17100,16110,16110,16110,17100,20070,17100,16110,16110,16110,16110,16110],[-2,null,0,17325,17325,17325,17820,0,25740,17325,17325,17325,17325,17820,24750,17820,17325,17325,17325,17325,17820,24750,17820,17325,17325,17325,17325,17820,27225,17820,17325,17325,17325,17325,17820,24750,17820,17325,17325,17325,17325,17325,24750,17325,0,0,17325,17325,17820,24750,17820,17325,17325,17325,17325,17820,24750,17820,20790,20790,20790,20790,20790,30195,20790,20790,20790,20790,20790,20790,25740,20790,20790,20790,20790,20790,20790,0,null,21780,21780,21780,21780,24750,26730,24750,21780,21780,21780,32670,20790],[-1,28800,12980,12980,12980,12980,16500,23400,23400,16500,0,0,12980,16500,22000,24500,12980,12980,12980,12980,16500,22000,16500,12980,12980,12980,12980,16500,22000,16500,12980,12980,12980,12980,16500,23400,16500,12980,0,0,19400,19400,23400,16500,12980,12980,12980,12980,12980,27835,27835,23400,19400,0,12980,16500,23400,19400,12980,12980,12980,12980,23040,22860,12980,12980,0,0,12980,12980,22860,12980,12980,12980,12980,12980,19260,26370,26370,21600,18090,18090,18090,0,22860,19260,19260,19260,19260,16500,16500],[86900,77000,0,57200,53900,53900,53900,67100,67100,59400,53900,59400,53900,53900,67100,59400,53900,56100,53900,56100,57200,62700,53900,53900,53900,53900,57200,53900,62700,53900,53900,53900,53900,53900,53900,64900,56100,53900,53900,64900,59400,57200,62700,57200,53900,53900,53900,53900,53900,67100,67100,53900,53900,53900,53900,53900,62700,53900,53900,53900,53900,53900,57200,62700,53900,53900,53900,53900,53900,53900,62700,53900,53900,53900,53900,53900,57200,67100,67100,53900,53900,53900,59400,53900,62700,53900,53900,53900,53900,53900,53900],[-1,-1,-1,39600,-1,-1,37400,44000,44000,37400,37400,37400,37400,37400,42900,37400,37400,37400,37400,37400,37400,48400,37400,37400,37400,37400,37400,37400,48400,37400,37400,37400,37400,37400,37400,42900,37400,37400,42900,37400,37400,37400,42900,37400,37400,37400,37400,37400,39600,46200,39600,38500,37400,37400,37400,38500,44000,37400,37400,37400,37400,37400,37400,44000,37400,37400,37400,37400,37400,37400,44000,37400,37400,37400,37400,37400,39600,53900,48400,39600,39600,38500,39600,41800,46200,41800,38500,38500,37400,37400,37400]],"st":["△○○○－－○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○","○××○○×○○○○○×○○○○○×○○○○○○××○○○○○○×○○○○○○○○○○○○○×○○○○○○○○○○○○○×○○○○○○×○○○○○○○○○○○○○○○○○○○○○×○","○○○○○×○○○○○△○○○○○○××○○○○○○×○○○○○××○○○○○○○○○○○○○○○○○○○○○○○○○○○×○○○○○×○○○○○○○○○○○○○○○○○○○○○○○","○○×○○○○×○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○××○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○×○○○○○○○○○○○○○","－△△○○△△△○○××○△○△△△△○△△△△△○○○△△○○△○○○○○××△○○△○○○○○△○○○×○△○○○○○○△△△○××○○○○○○○○○△○○○○△×○○○○○○○","△△×△△○○△△△○△○○△△△○○△△○○○○△△○△○○○○○△△○○○△△△○△○○○○△△△△○○○○○○○○○○△○○○○○○○○○○○○○△△△○○○△○○△○○○○○","－－－○－－○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○"],"n":[[],["1","","","2","3","","1","1","2","2","3","","","3","2","1","2","","2","1","1","2","3","3","","","3","2","3","3","3","3","","3","2","2","2","3","3","3","1","","3","3","2","3","","2","3","3","2","3","2","3","3","3","3","3","3","3","","3","3","2","3","3","3","","2","2","3","3","3","3","3","3","3","1","1","3","3","3","3","3","3","2","3","3","3","","3"],[2,6,7,11,10,"",15,15,6,13,14,2,16,16,16,16,16,15,"","",12,11,15,15,14,13,"",14,11,15,16,14,"","",15,12,14,16,15,14,11,14,13,16,15,16,15,16,16,13,14,14,14,14,16,16,13,16,15,16,16,"",15,14,16,16,16,"",14,15,15,16,15,15,15,14,15,10,11,16,16,15,16,15,13,14,16,16,15,15,15],[0,1,"",5,3,6,6,"",1,6,4,5,4,5,2,5,6,5,6,5,5,3,5,6,6,6,6,6,3,5,6,5,5,6,5,3,6,5,6,5,3,6,2,3,"","",5,5,5,3,5,5,6,6,6,4,6,6,6,6,6,6,6,3,6,6,6,6,6,5,6,5,6,6,5,6,5,"",1,6,6,6,5,6,6,5,6,6,6,2,5],[],[],[]]}
+],EARTH=58080;
+const T0=Date.UTC(2027,0,1),dt=i=>new Date(T0+i*864e5),md=i=>`${dt(i).getUTCMonth()+1}/${dt(i).getUTCDate()}`,wk=i=>'日月火水木金土'[dt(i).getUTCDay()],END=Math.max(...SNAP.map(s=>s.s+s.p[0].length));
+// 記録から1つの値を引く。f を省くと、その日についていちばん新しい記録
+const inS=(s,k,i)=>s.p[k]&&i>=s.s&&i<s.s+s.p[k].length&&s.p[k][i-s.s]!==-9,from=(k,i,f=-1)=>f>=0?(inS(SNAP[f],k,i)?SNAP[f]:null):SNAP.findLast(s=>inS(s,k,i))||null,val=(k,i,f)=>{const s=from(k,i,f);return s?s.p[k][i-s.s]:undefined};
+const sta=(k,i)=>{const s=SNAP.findLast(s=>s.st[k]&&i>=s.s&&i-s.s<s.st[k].length&&s.st[k][i-s.s]!=' ');return s?s.st[k][i-s.s]:''},inf=(k,i)=>{const s=from(k,i),v=s?.n?.[k]?.[i-s.s];return k==4?({'○':'空きあり','△':'残りわずか'})[sta(k,i)]||'':v?k==1?`あと${v}部屋`:`${v}種類の部屋`:''};
+// [日付,曜日,区分,自館,標準4館,残り情報4館]
+const HO='2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23 2028-01-01 2028-01-10'.split(' ').map(t=>Math.round((Date.parse(t)-T0)/864e5));
+// 主な日は、いちばん新しい記録の初日から先の、休前日6日と火曜3日。平日は休前日と日曜、祝日を除いた日
+const ST=SNAP.at(-1).s,eve=i=>wk(i)=='土'||HO.includes(i+1),wd=i=>!'土日'.includes(wk(i))&&!HO.includes(i)&&!eve(i)&&wk(i)!='金',AH=Array.from({length:END-ST},(_,q)=>ST+q);
+const D=[...AH.filter(eve).slice(0,6).map(i=>[md(i),i,wk(i),'休前日']),...AH.filter(i=>wk(i)=='火'&&wd(i)).slice(0,3).map(i=>[md(i),i,'火','平日'])].sort((a,b)=>a[1]-b[1]).map(([d,i,w,t])=>[d,w,t,Math.max(val(0,i),0),[1,2,3,4].map(k=>val(k,i)),[1,2,3,4].map(k=>inf(k,i))]);
+const yen=n=>n.toLocaleString('ja-JP')+'円',med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length?a.length%2?a[m]:(a[m-1]+a[m])/2:null};
+const LO=11000,HI=Math.max(33000,...D.flatMap(d=>[d[3],...d[4]]).map(v=>v+2000)),X=n=>(n-LO)/(HI-LO)*100;let LOG=[],edit=false;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),iso=m=>{const[a,b]=m.split('/');return`2027-${a.padStart(2,'0')}-${b.padStart(2,'0')}`},last=(m,k)=>LOG.find(r=>r.day==iso(m)&&r[k]!=null&&r[k]!==''),dm=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()}`};
+const vals=d=>d[4],real=a=>a.filter(v=>v>0);
+const usual=()=>med(D.filter(d=>d[2]=='平日'&&d[3]&&real(vals(d)).length).map(d=>d[3]-med(real(vals(d)))));
+let J=null; // 見立ての基準と文言。編集者だけが読める保存データから入る
+function judge(d){if(!J||!d[3])return null;const a=vals(d);if(!real(a).length)return null;const m=med(real(a)),full=a.filter(v=>v===0).length,gap=d[3]-m,off=gap-usual(),R=last(d[0],'rooms')?.rooms,t=J.text,base=`他館の真ん中より${yen(Math.round(Math.abs(gap)))}${gap<0?'安い':'高い'}。平日のふだんの差は${yen(Math.round(usual()))}`;
+if(full>=J.full&&!(R>=J.many))return off>=J.high?[t.keep,`${full}館に空きなし。${base}`,0]:[t.up,`${full}館に空きなし。${base}`,1];
+if(off>=J.high&&!(R<=J.few))return[t.down,base,1];if(off<=-J.low&&!(R>=J.many))return[t.up,base,1];return[t.keep,base,0]}
+const dec=m=>{const a=last(m,'act'),r=last(m,'rooms');return(a?`<div class="dec">決定：${esc(a.act)}（${dm(a.at)}）</div>`:'')+(r?`<div class="dec">自館の残室：${Number(r.rooms)}室（${dm(r.at)}）</div>`:'')};
+function draw(){chart();
+$('sc').innerHTML=[15000,20000,25000,30000,40000,50000,60000].filter(n=>n<HI).map(n=>`<span style="left:${X(n)}%">${n/10000}万</span>`).join('');
+const w=Math.max(180,$('sc').clientWidth||600),gapPct=30/w*100;
+$('days').innerHTML=D.map((d,i)=>{const a=vals(d),L=[];const p=a.map((v,k)=>v>0?{x:X(v),t:S[k],n:H[k],v}:null).filter(Boolean).concat(d[3]?{x:X(d[3]),t:'自',n:'自館',v:d[3],me:1}:[]).sort((x,y)=>x.x-y.x);
+p.forEach(q=>{let l=0;while(L[l]!=null&&q.x-L[l]<gapPct)l++;L[l]=q.x;q.l=l});const h=34+L.length*30,j=judge(d);
+const none=H.filter((_,k)=>a[k]===0),un=H.filter((_,k)=>a[k]===null);
+return`<div class="day"><div class="d">${d[0]}<small>${d[1]}曜、${d[2]}</small></div><div><div class="strip" style="height:${h}px"><div class="ax"></div>${p.map(q=>`<span class="pt ${q.me?'me':''}" style="left:${q.x}%;bottom:${1+q.l*30}px" title="${q.n} ${yen(q.v)}">${q.t}</span>${q.me?`<span class="mp" style="${q.x>70?`left:${Math.min(q.x,92)}%;bottom:${31+q.l*30}px`:`left:calc(${q.x}% + 20px);transform:none;bottom:${4+q.l*30}px`}">${yen(q.v)}</span>`:''}`).join('')}</div>${none.length||un.length?`<div class="full">${none.length?'空きなし：'+none.join('、'):''}${none.length&&un.length?'　':''}${un.length?un.map(n=>'標準の部屋なし：'+n).join('　'):''}</div>`:''}</div>
+<div class="v ${j?.[2]?'act':''}">${j?`<b>${esc(j[0])}</b><span>${j[1]}</span>`:''}${dec(d[0])}</div></div>`}).join('')}
+// 折れ線グラフ
+const NM=['自館',...H,'刻（高額帯）','天空スイート（自館）','The Earth（目安）'],SN=['自',...S,'刻','天'];
+let span=1,sel=ST,sf=-1;const off=new Set();
+const mi=m=>Math.round((Date.UTC(2027,m,1)-T0)/864e5),mn=m=>{const d=new Date(Date.UTC(2027,m,1));return`${d.getUTCFullYear()}年${d.getUTCMonth()+1}月`},LM=(d=>(d.getUTCFullYear()-2027)*12+d.getUTCMonth())(dt(END-1)),MO=(d=>(d.getUTCFullYear()-2027)*12+d.getUTCMonth()),A=()=>mi(mo),Z=()=>Math.min(END,mi(mo+span));let mo=MO(dt(ST)),cm=mo;
+// 色だけに頼らないよう、館ごとに印の形も変える（自=丸、み=丸、石=四角、鳥=大きいひし形、一=三角、刻=星、天空スイート=中抜きの丸、The Earth=点線）
+const mk=(k,a,b,r)=>{const c=`fill="var(--c${k})" stroke="var(--bg)" stroke-width="1.5"`;if(k==3)r*=1.6;if(k==6)return`<circle cx="${a}" cy="${b}" r="${r*.9}" fill="var(--bg)" stroke="var(--c0)" stroke-width="2.2"/>`;if(k==7)return`<path d="M${a-10} ${b}H${a+10}" stroke="var(--c6)" stroke-width="2.5" stroke-dasharray="5 4"/>`;if(k==5){r*=1.35;return`<path d="M${Array.from({length:10},(_,q)=>{const t=q*Math.PI/5,z=q%2?r*.5:r;return(a+Math.sin(t)*z).toFixed(1)+' '+(b-Math.cos(t)*z).toFixed(1)}).join('L')}Z" ${c}/>`}return k==2?`<rect x="${a-r*.85}" y="${b-r*.85}" width="${r*1.7}" height="${r*1.7}" ${c}/>`:k==3?`<path d="M${a} ${b-r}L${a+r} ${b}L${a} ${b+r}L${a-r} ${b}Z" ${c}/>`:k==4?`<path d="M${a} ${b-r}L${a+r} ${b+r*.8}L${a-r} ${b+r*.8}Z" ${c}/>`:`<circle cx="${a}" cy="${b}" r="${r}" ${c}/>`};
+const raw=(k,i)=>k==7?EARTH:val(k,i,sf),at=(k,i)=>raw(k,i)>0?raw(k,i):0,none=(k,i)=>raw(k,i)===0,show1=v=>v>0?yen(v):v===undefined?'記録なし':({0:'空きなし','-1':'販売なし','-2':'夕食付なし'})[v]??'標準なし';
+const day=i=>D.find(d=>d[0]==md(i))||(val(0,i)>0?[md(i),wk(i),'',val(0,i),[1,2,3,4].map(k=>val(k,i))]:null),jd=t=>{const[y,m,d]=t.split('-');return`${y}/${+m}/${+d}`};
+function chart(){
+const a0=A(),z0=Z(),days=z0-a0,big=days<32;sel=Math.max(a0,Math.min(z0-1,sel));
+$('r0').ariaPressed=span==1;$('r1').ariaPressed=span==3;$('ml').textContent=span==1?mn(mo):`${mn(mo)}から`;$('pv').disabled=mo<=0;$('nx').disabled=mo+span>LM;
+$('lg').innerHTML=NM.map((n,k)=>`<button data-k="${k}" aria-pressed="${!off.has(k)}"><svg width="${k==7?24:20}" height="20" aria-hidden="true">${mk(k,k==7?12:10,10,6)}</svg>${n}</button>`).join('')+'<span>× 空きなし</span>';
+const on=NM.map((_,k)=>k).filter(k=>!off.has(k)),R=on.filter(k=>k&&k<7),w=Math.max(300,$('ch').clientWidth||1000),L=46,Rr=w>700?84:12,top=14,mx=Math.max(35000,...on.flatMap(k=>Array.from({length:days},(_,i)=>at(k,a0+i)))),sp=mx>50000?10000:5000,hi=Math.ceil(mx/sp)*sp,ph=mx>50000?(w>700?460:400):w>700?290:240,st=(w-L-Rr)/days,x=i=>L+st*(i-a0+.5),y=v=>top+ph-(v-10000)/(hi-10000)*ph,ry=q=>top+ph+18+q*17,bt=ry(Math.max(R.length,1)),hh=bt+38;
+let g='';
+for(let i=a0;i<z0;i++)if('土日'.includes(wk(i)))g+=`<rect x="${L+st*(i-a0)}" y="${top}" width="${st}" height="${ph}" fill="var(--soft)"/>`;
+for(let v=10000;v<=hi;v+=sp)g+=`<line x1="${L}" x2="${w-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" fill="var(--sub)">${v/10000}万</text>`;
+g+=`<line x1="${x(sel)}" x2="${x(sel)}" y1="${top}" y2="${bt+4}" stroke="var(--ink)" stroke-width="1.5"/>`;
+if(!off.has(7))g+=`<line x1="${L}" x2="${w-Rr}" y1="${y(EARTH)}" y2="${y(EARTH)}" stroke="var(--c6)" stroke-width="2.5" stroke-dasharray="7 5"/>`+(Rr>50?`<text x="${w-Rr+6}" y="${y(EARTH)-7}" fill="var(--ink)" font-weight="700">The Earth</text>`:'');
+for(const k of[5,6,4,0,3,2,1]){if(off.has(k))continue;let p='',c=0,last=-1,dots='';for(let i=a0;i<z0;i++){const v=at(k,i);if(v){p+=(c?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);c=1;last=i;if(k||i==sel)dots+=mk(k,x(i),y(v),i==sel?7:big?4.5:3.2)}else c=0}
+g+=`<path d="${p}" fill="none" stroke="var(--c${k==6?0:k})" stroke-width="${k?2:3.5}" ${k==4?`stroke-dasharray="7 5"`:""} stroke-linejoin="round" stroke-linecap="round"/>${dots}`;
+if(Rr>50&&last>=0&&(k==0||k>4))g+=`<text x="${x(last)+10}" y="${y(at(k,last))+(k?4:-4)}" fill="var(--ink)" font-weight="700">${['自館',,,,,'刻','天空スイート'][k]}</text>`}
+R.forEach((k,q)=>{g+=`<text x="${L-6}" y="${ry(q)+5}" text-anchor="end" fill="var(--sub)">${SN[k]}</text>`;for(let i=a0;i<z0;i++)if(none(k,i))g+=`<text x="${x(i)}" y="${ry(q)+5}" text-anchor="middle" fill="var(--ink)" font-weight="900" ${!big&&w<700?'font-size="10"':''}>×</text>`});
+const step=big?(w>700?2:5):(w>700?7:14);for(let i=a0;i<z0;i+=step)g+=`<text x="${x(i)}" y="${bt+14}" text-anchor="middle" fill="var(--sub)">${md(i)}</text>${w>700?`<text x="${x(i)}" y="${bt+30}" text-anchor="middle" fill="var(--sub)">${wk(i)}</text>`:''}`;
+$('ch').innerHTML=`<svg viewBox="0 0 ${w} ${hh}" tabindex="0" role="img" aria-label="7館と天空スイートの日別料金の折れ線グラフ。左右の矢印キーで日付を選べます">${g}</svg>`;
+const d=sf<0&&day(sel),j=d&&judge(d);
+$('sel').innerHTML=`<div><h3>${md(sel)}（${wk(sel)}）</h3><p>${j?`<strong>${esc(j[0])}</strong><br>${j[1]}`:J&&sf<0?'比べる料金がないため、見立ては出ません':sf<0?'いちばん新しい記録の料金':jd(SNAP[sf].t)+'に見た料金'}</p>${dec(md(sel))}</div><div class="pr">${NM.map((n,k)=>`<div>${n}<b>${k==7?yen(EARTH)+'〜':show1(raw(k,sel))}</b></div>`).join('')}</div>`;
+const Q=SNAP.filter(s=>NM.some((_,k)=>k<7&&inS(s,k,sel)));
+$('hi').innerHTML=`<h3>${md(sel)}の料金の動き</h3><div class="scroll"><table><tr><th class="name">料金を見た日</th>${NM.slice(0,7).map(n=>`<th>${n}</th>`).join('')}</tr>${Q.map((s,q)=>`<tr><th class="name">${jd(s.t)}</th>${NM.slice(0,7).map((_,k)=>{const v=inS(s,k,sel)?s.p[k][sel-s.s]:undefined,b=Q.slice(0,q).findLast(o=>inS(o,k,sel)),u=b?.p[k][sel-b.s],e=v>0&&u>0?v-u:0;return`<td>${show1(v)}${e?`<small class="${e>0?'up':''}">${e>0?'+':'−'}${yen(Math.abs(e))}</small>`:''}</td>`}).join('')}</tr>`).reverse().join('')}</table></div>`}
+const pickDay=e=>{const r=$('ch').getBoundingClientRect(),w=r.width,Rr=w>700?84:12;days=Z()-A(),n=A()+Math.max(0,Math.min(days-1,Math.floor((e.clientX-r.left-46)/((w-46-Rr)/days))));if(n!=sel||e.type=='click'){sel=n;chart()}};
+$('ch').onclick=e=>{pickDay(e);$('f-day').value=iso(md(sel))};$('ch').onpointermove=e=>{if(e.pointerType=='mouse')pickDay(e)};
+$('ch').onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(!m)return;e.preventDefault();const n=sel+m;if(n<0||n>=END)return;sel=n;if(n<A())mo--;else if(n>=Z())mo++;chart();$('ch').firstChild.focus()};
+const go=m=>{mo=Math.max(0,Math.min(LM-span+1,m));sel=A();chart()};
+$('pv').onclick=()=>go(mo-1);$('nx').onclick=()=>go(mo+1);$('r0').onclick=()=>{span=1;mo=MO(dt(sel));chart()};$('r1').onclick=()=>{span=3;mo=Math.max(0,Math.min(LM-2,mo));chart()};
+$('lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;off.has(k)?off.delete(k):off.add(k);chart();$('lg').querySelector(`[data-k="${k}"]`).focus()};
+$('sn').innerHTML='<option value="-1">いちばん新しい記録</option>'+SNAP.map((s,q)=>`<option value="${q}">${jd(s.t)}</option>`).reverse().join('');$('sn').onchange=e=>{sf=+e.target.value;chart()};
+// 取得の記録
+const LS=SNAP.at(-1);$('lt').textContent=jd(LS.t);$('nt').textContent=`料金と空きは${jd(LS.t)}に見た値です。それより前に過ぎた日は、最後に見た値を残しています。`;
+$('sl').innerHTML='<tr><th class="name">見た日</th><th>記録した宿泊日</th><th>宿</th></tr>'+SNAP.map(s=>`<tr><th class="name">${jd(s.t)}</th><td>${md(s.s)}から${md(s.s+s.p[0].length-1)}</td><td>${NM.slice(0,7).filter((_,k)=>s.p[k]).join('、')}</td></tr>`).reverse().join('');
+// 月ごとの空き
+function cal(){const a=mi(cm),n=mi(cm+1)-a,I=Array.from({length:n},(_,i)=>a+i);$('cl').textContent=mn(cm);$('cp').disabled=cm<=0;$('cn').disabled=cm>=LM;
+$('cal').innerHTML=`<tr><th class="name">${dt(a).getUTCMonth()+1}月</th>`+I.map(i=>`<th class="${'土日'.includes(wk(i))||HO.includes(i)?'hol':''}">${i-a+1}<br>${wk(i)}</th>`).join('')+'</tr>'+NM.slice(0,7).map((m,k)=>`<tr class="${k?'':'me'}"><th class="name">${m}</th>${I.map(i=>{const c=sta(k,i);return`<td class="${{'×':'x','△':'t','－':'u'}[c]||''}">${c}</td>`}).join('')}</tr>`).join('')}
+$('cp').onclick=()=>{cm--;cal()};$('cn').onclick=()=>{cm++;cal()};cal();
+const cell=(v,s)=>!(v>0)?`<td>${show1(v)}</td>`:`<td>${yen(v)}<small>${s||'&nbsp;'}</small></td>`;
+$('tb').innerHTML='<tr><th class="name">宿</th>'+D.map(d=>`<th>${d[0]}（${d[1]}）</th>`).join('')+'</tr><tr class="me"><th class="name">自館</th>'+D.map(d=>cell(d[3]||-1,'')).join('')+'</tr>'+H.map((h,k)=>`<tr><th class="name">${h}</th>${D.map(d=>cell(d[4][k],d[5][k])).join('')}</tr>`).join('');
+function logs(){$('log').innerHTML=LOG.map(r=>{const[y,m,d]=r.day.split('-').map(Number),t=new Date(r.at),n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+return`<tr><th class="name">${m}/${d}</th><td>${dm(r.at)}</td><td>${n>0?n+'日前':n==0?'当日':-n+'日後'}</td><td>${r.rooms!=null?Number(r.rooms)+'室':''}</td><td>${r.price?yen(Number(r.price)):''}</td><td>${esc(r.act)}</td><td class="memo">${esc(r.note)}</td><td>${edit?`<button class="del" data-id="${esc(r.id)}">消す</button>`:''}</td></tr>`}).join('');$('lg0').textContent=LOG.length?'':'まだ記録がありません。'}
+const say=t=>{$('msg').textContent=t},redraw=()=>{logs();if(!$('s-today').hidden)draw();$('tb').querySelectorAll('tr.me td').forEach((c,i)=>{const e=c.querySelector('small');if(!e)return;const r=last(D[i][0],'rooms');e.textContent=r?`残り${Number(r.rooms)}室`:edit?'残室は未記録':''})};
+(async()=>{const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):null,[db,user]=await Promise.all([use('db'),use('user')]);
+if(!db){return}
+edit=(await user?.canEdit())??false;if(!edit)return;$('rec').hidden=$('nl').hidden=false;show();db.doc('settings/judge').get().then(x=>{if(x.exists){J=x.data();$('jn').textContent=J.note;redraw()}}).catch(()=>say('見立ての基準を読み込めません。開き直してください。'));
+const slow=setTimeout(()=>{$('lg0').textContent='記録がまだ読み込めません。通信を確認してください。'},1e4);
+db.collection('log').orderBy('at','desc').limit(1000).onSnapshot(q=>{if(!q.metadata.fromCache||q.size)clearTimeout(slow);LOG=q.docs.map(x=>({...x.data(),id:x.id})).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.day)&&Number.isFinite(r.at));redraw();if(q.metadata.fromCache&&!q.size)$('lg0').textContent='記録を読み込んでいます。'},()=>{clearTimeout(slow);$('lg0').textContent='記録を読み込めません。開き直してください。'});
+let busy=0;const fail=()=>say('保存できませんでした。編集できる人としてログインしているか、通信を確認してください。');
+$('rec').onsubmit=async e=>{e.preventDefault();if(busy)return;const day=$('f-day').value,rv=$('f-rooms').value,act=$('f-act').value,note=$('f-note').value.trim();if(rv===''&&!act&&!note){say('残室、決めたこと、メモのどれかを入れてください。');return}
+const i=Math.round((Date.parse(day)-T0)/864e5),row={day,at:Date.now()};if(rv!=='')row.rooms=Number(rv);if(act)row.act=act;if(note)row.note=note;if(val(0,i)>0)row.price=val(0,i);
+busy=1;$('f-go').disabled=true;say('保存しています。');try{await db.collection('log').add(row);say(`${Number(day.slice(5,7))}/${Number(day.slice(8))}の記録を保存しました。`);$('f-rooms').value='';$('f-act').value='';$('f-note').value=''}catch{fail()}busy=0;$('f-go').disabled=false};
+$('log').onclick=async e=>{const b=e.target.closest('.del');if(!b||busy)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='本当に消す';return}busy=1;try{await db.doc('log/'+b.dataset.id).delete()}catch{$('lg0').textContent='消せませんでした。'}busy=0}})();
+const FF=['f-day','f-rooms','f-act','f-note'],hot=window.claude?.hot;hot?.snapshot?.(()=>FF.map(i=>$(i).value));hot?.ready?.(v=>{if(Array.isArray(v))FF.forEach((i,k)=>{if(v[k])$(i).value=v[k]})});
+const B='https://reserve.489ban.net/client/';
+$('st').innerHTML=[['自館','日別','○△×','出ない',B+'soranokaze/0/plan/availability/daily','予約番'],['みち潮','日別','あり、なし','「あと2部屋」など、部屋の種類ごと','https://www.hpdsp.net/michishio/hw/hwp3100/hww3101.do?yadNo=333318&stayYear='+dt(ST).getUTCFullYear()+'&stayMonth='+(dt(ST).getUTCMonth()+1)+'&stayDay='+dt(ST).getUTCDate()+'&stayCount=1&adultNum=2&roomCount=1','公式予約'],['石鏡第一','日別','○△×','出ない。選べる部屋の種類の数で推測',B+'ijikajyo/0/plan/availability/daily','予約番'],['鳥羽ビュー','日別','○×','出ない。選べる部屋の種類の数で推測',B+'tvh-hana/0/plan/availability/daily','予約番'],['一井','日別','○△×','出ない。部屋の種類ごとの○△×で推測','https://d-reserve.jp/calendar?hotelCode=0000000867','公式予約']].concat([['天空スイート（自館）','日別','あり、なし','出ない',B+'soranokaze/0/plan/availability/daily','予約番'],['刻（高額帯）','日別','○△×','出ない',B+'kisara-toki/0/plan/availability/daily','予約番'],['The Earth（高額帯）','日付なしの目安','未確認','未確認','https://www.the-earth.in/','公式サイト']]).map(r=>`<tr class="${r[0]=='自館'?'me':''}"><th class="name">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><a href="${r[4].replace(/&/g,'&amp;')}" style="color:inherit">${r[5]}を開く</a></td></tr>`).join('');
+function show(){const v=['today','calendar','learn','status'].find(x=>'#'+x==location.hash&&(x!='learn'||edit))||'today';document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!='s-'+v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v=='today')draw();scrollTo(0,0)}
+addEventListener('hashchange',show);let rw=0;const ro=new ResizeObserver(()=>{const w=$('sc').clientWidth;if(w&&w!=rw){rw=w;draw()}});ro.observe($('sc'));show();
+}</script></body></html>
