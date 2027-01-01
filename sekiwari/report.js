@@ -16,12 +16,13 @@
   const isReport = rows => rows.some(r => r.some(c => c.trim() === '利用予定表'));
 
   function venue(texts) {
-    let floor = 0, seat = null;
+    let floor = 0, seat = null, place = ''; // place は「部屋食」「はまべ」など、1階・2階以外の会場
     for (const t of texts.join('\n').normalize('NFKC').split('\n')) {
       const m = t.match(/^\s*(栞[1-9]|リベ[A-H])/);
       if (m) { seat = m[1]; floor = 2; } else if (/^\s*1F/.test(t)) floor = floor || 1; else if (/^\s*2F/.test(t)) floor = 2;
+      else if (/^[^\d(]+\(\d/.test(t.trim())) place = place || t.trim().split('(')[0];
     }
-    return floor ? { floor, seat } : null;
+    return floor ? { floor, seat } : place ? { floor: 0, seat: null, place } : null;
   }
 
   function parseReport(rows) {
@@ -44,7 +45,7 @@
       if (!Object.keys(row).length) continue;
       const who = row['利用者名/人数(内女性)'];
       // 親部屋の値は、見出しのずれで利用者名と同じ組に入る
-      if (who) groups.push({ id: [...(row['親部屋'] || []), ...who][0], who: who.at(-1), rows: [] });
+      if (who) groups.push({ id: [...(row['親部屋'] || []), ...who][0].split('\n')[0].trim(), who: who.at(-1), rows: [] });
       if (!groups.length) throw new Error('予約の始まりの行が見つかりません');
       groups.at(-1).rows.push(row);
     }
@@ -60,18 +61,22 @@
       const meal = (k, other) => all(k).some(c => !/なし/.test(c)) || has('2食') || (!!other && has(other));
       const text = all('企画/フロント備考/料理備考/会計備考').join('\n').split('\n').map(s => s.trim()).filter(Boolean);
       const rooms = [...new Set(all('部屋').flatMap(c => c.match(/\d+/g) || []))];
-      if (!rooms.length) rooms.push(g.id);
+      // 日帰りのお客様は部屋がない。食事の記載がなければ席を取らない
+      const day = !rooms.length && !/^\d+$/.test(g.id) && /日[:：]/.test(count) && !/宿[:：]/.test(count);
+      if (!rooms.length) rooms.push(day ? '日帰り' : g.id);
       const types = [...new Set(rooms.map(r => ROOM_TYPES[r] || ''))];
-      const b = { rooms, type: types.filter(Boolean).join('・') || '不明', name: lines[0], adults: sum('大'), children: sum('小'),
+      const b = { rooms, type: day ? '日帰り' : types.filter(Boolean).join('・') || '不明', name: lines[0], adults: sum('大'), children: sum('小'),
         fee: items.filter(i => i.name.startsWith('半個室料')).reduce((n, i) => n + (i.qty || 1), 0),
-        plan: text.filter(l => l.startsWith('《企画》')).map(l => l.slice(4)).join(' '), // 宣伝文なので判定には使わない
+        plan: text.filter(l => l.startsWith('《企画》')).map(l => l.slice(4)).join(' '), // 宣伝文。判定に使うのは「半個室」「赤ちゃん」「部屋食」の記載だけ
         note: text.filter(l => !l.startsWith('《企画》')).join('\n'),
         dinner: meal('夕食'), breakfast: meal('朝食', '朝食'), reg: venue(all('会場')), warn: [] };
       seen[g.id] = (seen[g.id] || 0) + 1;
       b.id = seen[g.id] > 1 ? `${g.id}-${seen[g.id]}` : g.id;
-      if (types.includes('')) b.warn.push('部屋タイプが分からない部屋があります');
+      if (!day && types.includes('')) b.warn.push('部屋タイプが分からない部屋があります');
       if (!b.adults && !b.children) b.warn.push('人数を読み取れませんでした');
-      if (!b.dinner && !b.breakfast && !has('素泊')) b.warn.push('食事の有無を読み取れませんでした');
+      if (day && !b.dinner && !b.breakfast) {
+        if (b.reg || /夕食|昼食|会席|宴会|お食事/.test(b.note + b.plan)) { b.dinner = true; b.warn.push('日帰りのお食事です。会場を確認してください'); }
+      } else if (!b.dinner && !b.breakfast && !has('素泊')) b.warn.push('食事の有無を読み取れませんでした');
       return b;
     }) };
   }

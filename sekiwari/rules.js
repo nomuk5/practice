@@ -8,27 +8,57 @@
     ['栞7', 3, 5], ['栞5', 3, 6], ['栞4', 3, 7], ['栞6', 4, 5],
   ].map(([id, row, col]) => ({ id, row, col }));
 
+  // 12月の実際の席割(会場が分かる250組)で、各席に座った最大の人数。リベFは12月に一度も使われていないので、自動では選ばない(★定員は仮に2名)
+  const CAP = { リベA: 4, リベB: 4, リベC: 2, リベD: 3, リベE: 2, リベF: 2, リベG: 3, リベH: 5,
+    栞1: 4, 栞2: 2, 栞3: 5, 栞4: 5, 栞5: 2, 栞6: 3, 栞7: 2, 栞8: 3, 栞9: 4 };
+  // 人数ごとの、席を使う順番。12月によく使われた順
+  const ORDER = {
+    half: { 1: '栞8 栞7 栞2 栞5 栞6 リベH 栞1 栞9 栞4 栞3', 3: '栞9 栞1 リベH 栞3 栞4 栞6 栞8', 4: '栞3 栞4 リベH 栞1 栞9' },
+    norm: { 1: 'リベE リベG リベD リベB リベC リベA', 2: 'リベG リベD リベB リベE リベC リベA', 3: 'リベA リベB リベD リベG', 4: 'リベA リベB' },
+  };
+  const order = (kind, n) => { const o = ORDER[kind], k = Object.keys(o).map(Number).filter(k => k <= Math.max(n, 1)).at(-1); return o[k].split(' '); };
+
   // ★は現場に未確認の仮の値
   const DEFAULTS = {
     half: SEATS.filter(s => s.id.startsWith('栞') || s.id === 'リベH').map(s => s.id), // 半個室の席(現場に確認済み)
-    cap: Object.fromEntries(SEATS.map(s => [s.id, 6])),            // ★定員
+    cap: CAP,
     premium: '高リビ,露付',   // この文字を含む部屋タイプの大人は2階を優先(先に書いたものほど優先)
     groupOn: true,            // 大人数は1階(子どもも1人と数える)
     groupMin: 5,
+    baby: false,              // 2歳以下の子を連れた3名までの予約を、半個室が空いていれば2階にするか。「子連れは指定がなければ1階」と食い違うので、現場が選ぶまでオフ
+    busy: 25,                 // 予約がこの組数以上の日は、大人4名(上位の部屋を除く)も1階
     keep: true,               // 支配人くんNEXTで登録済みの席は動かさない
   };
 
   const naturally = (a, b) => a.localeCompare(b, 'ja', { numeric: true });
   const people = b => b.adults + b.children;
 
-  // 備考に個室の希望があるか(「個室は不要」「個室風呂」などは除く)
-  function wantsPrivate(note) {
-    return note.split(/[。\n]/).some(s => {
+  // 備考の「個室」を、指定あり(fixed)・希望(wish)・なし('')に分ける。「不要」「個室風呂」などは数えない
+  function privateIn(note) {
+    let found = '';
+    for (const s of note.split(/[。\n]/)) {
       const t = s.replace(/個室(付き)?(の)?(露天|風呂|トイレ)/g, '');
-      if (!t.includes('個室')) return false;
-      return !/個室[^。]{0,8}(不要|なし|なく|いりません|要りません|いらない|必要ありません|必要ない)|個室は結構/.test(t);
-    });
+      if (!t.includes('個室') || /個室[^。]{0,14}(不要|不可|なし|なく|いりません|要りません|いらない|必要ありません|必要ない)|個室は結構/.test(t)) continue;
+      // 「和室、半個室、海」のように書いてあれば指定。「可能であれば」「希望」などのお願いは希望として扱う
+      if (/半個室/.test(t) && !/可能|希望|お願い|できれば|出来れば|たいです|でしょうか|大丈夫/.test(t)) return 'fixed';
+      found = 'wish';
+    }
+    return found;
   }
+  const wantsPrivate = note => privateIn(note) !== '';
+  // 「一人旅応援」「赤ちゃん歓迎」など、半個室が含まれる企画。企画の宣伝文のうち、ここだけは判定に使う
+  const planPrivate = b => /半個室/.test(b.plan || '') || /一人旅応援|赤ちゃん(歓迎|旅)/.test(b.note);
+
+  // 2歳以下の子がいるか。添い寝は、年齢の記載がなければ2歳以下とみなす
+  function hasBaby(b) {
+    if (!b.children) return false;
+    const t = `${b.note}\n${b.plan || ''}`.normalize('NFKC');
+    if (/\d+\s*(ヶ月|か月|カ月|ケ月)|赤ちゃん|乳児/.test(t)) return true;
+    const ages = [...t.matchAll(/(\d+)\s*(歳|才)/g)].map(m => +m[1]);
+    return ages.length ? Math.min(...ages) <= 2 : /添い寝/.test(t);
+  }
+  // 夕食を部屋でとる予約。会場の席は取らない
+  const roomMeal = b => /部屋食|夕食はお部屋/.test(`${b.note}\n${b.plan || ''}`);
 
   // 備考から子どもの同行が読み取れるか
   function mentionsChild(note) {
@@ -47,12 +77,16 @@
   const isGroup = (b, cfg) => cfg.groupOn && people(b) >= cfg.groupMin;
 
   // 1件の予約の希望会場を決める。rank が小さいほど先に席を取る
-  function judge(b, cfg) {
+  function judge(b, cfg, busy = false) {
     if (b.fee > 0) return { floor: 2, half: true, rank: 0, reason: '半個室料の登録あり' };
+    if (planPrivate(b)) return { floor: 2, half: true, rank: 0, reason: '半個室付きのプラン' };
+    if (privateIn(b.note) === 'fixed') return { floor: 2, half: true, rank: 0, reason: '備考に半個室の指定あり' };
     if (isGroup(b, cfg)) return { floor: 1, reason: `${cfg.groupMin}名以上` };
     if (wantsPrivate(b.note)) return { floor: 2, half: true, rank: 1, reason: '備考に個室の希望あり(仮押さえ)' };
+    if (cfg.baby && people(b) <= 3 && hasBaby(b)) return { floor: 2, half: true, orFloor1: true, rank: 2.5, reason: '2歳以下のお子様連れ・半個室に空きあり' };
     if (b.children > 0) return { floor: 1, reason: '子連れで、半個室の指定なし' };
     if (isPremium(b, cfg)) return { floor: 2, half: false, rank: 2, reason: '大人のみ・上位の部屋' };
+    if (busy && people(b) >= 4) return { floor: 1, reason: `予約${cfg.busy}組以上の日の大人4名` };
     return { floor: 2, half: false, rank: 3, reason: '大人のみ・2階に空きあり' };
   }
 
@@ -65,19 +99,20 @@
     const m = t.match(new RegExp('^' + M, 'u')) || t.match(new RegExp(M + '$', 'u'));
     return m ? m[0].replace(/[〇◯]/g, '○') : '';
   }
+  // 2階・1階のどちらの席も使わない予約。部屋食と、「はまべ」など別の会場で登録済みのもの
+  const elsewhere = b => b.reg?.place || (!b.reg && roomMeal(b) ? '部屋食' : '');
   // b と同じグループの予約(b 自身を含む)。食事をとらない予約は数えない
   function groupOf(bookings, b) {
-    const k = markOf(b.name), any = x => eats(x, 'dinner') || eats(x, 'breakfast');
+    const k = markOf(b.name), any = x => (eats(x, 'dinner') || eats(x, 'breakfast')) && !elsewhere(x);
     return k && any(b) ? bookings.filter(x => any(x) && markOf(x.name) === k) : [b];
   }
   // グループを1件の予約のように扱うため、人数や備考を合わせる
-  const merge = g => g.length === 1 ? g[0] : { ...g[0], rooms: g.flatMap(b => b.rooms), type: g.map(b => b.type).join('・'), note: g.map(b => b.note).filter(Boolean).join('\n'),
+  const merge = g => g.length === 1 ? g[0] : { ...g[0], rooms: g.flatMap(b => b.rooms), type: g.map(b => b.type).join('・'), note: g.map(b => b.note).filter(Boolean).join('\n'), plan: g.map(b => b.plan || '').join(' '),
     adults: g.reduce((n, b) => n + b.adults, 0), children: g.reduce((n, b) => n + b.children, 0), fee: g.reduce((n, b) => n + b.fee, 0),
     dinner: g.some(b => eats(b, 'dinner')), breakfast: g.some(b => eats(b, 'breakfast')) };
 
   // 全予約の席案を作る。manual(手で直した分)はそのまま残す
   function assign(bookings, cfg, previous = {}) {
-    const shiori = s => s.id.startsWith('栞');
     const plan = {}, used = new Set(), queue = [], seen = new Set();
     const okOf = b => previous[b.id]?.ok || '';
     for (const first of bookings) {
@@ -89,6 +124,7 @@
         const p = previous[b.id], reg = cfg.keep && b.reg;
         if (!eats(b, 'dinner') && !eats(b, 'breakfast')) plan[b.id] = { floor: 0, seat: null, reason: '食事なし', manual: false, ok: okOf(b) };
         else if (p && p.manual) plan[b.id] = { ...p };
+        else if (elsewhere(b)) plan[b.id] = { floor: 0, seat: null, place: elsewhere(b), reason: b.reg ? '支配人くんで登録済み' : 'お部屋での食事', manual: false, ok: okOf(b) };
         else if (reg && (reg.seat || reg.floor === 1)) plan[b.id] = { ...reg, reason: '支配人くんで登録済み', manual: false, ok: okOf(b) };
         else { rest.push(b); continue; }
         if (plan[b.id].seat) used.add(plan[b.id].seat);
@@ -101,7 +137,7 @@
         continue;
       }
       const b = merge(group), stay = cfg.keep && group.some(x => x.reg);
-      let j = judge(b, cfg);
+      let j = judge(b, cfg, group.length === 1 && bookings.length >= cfg.busy);
       if (stay && j.floor === 1) j = { floor: 2, half: false, rank: 3, reason: '2階で登録済み' };
       if (!eats(b, 'dinner') && j.rank > 1) j = { ...j, rank: 4 };
       queue.push({ b, j, stay, group });
@@ -111,15 +147,16 @@
     for (const { b, j, stay, group } of queue) {
       const put = (floor, seat, reason) => { for (const x of group) plan[x.id] = { floor, seat, reason, manual: false, ok: okOf(x) }; };
       if (j.floor === 1) { put(1, null, j.reason); continue; }
-      const isHalf = s => cfg.half.includes(s.id);
-      let free = SEATS.filter(s => !used.has(s.id) && cfg.cap[s.id] >= people(b));
-      if (j.half) free = free.filter(isHalf);
-      // 上位の部屋は半個室から、それ以外の大人は通常席から埋める
-      const halfFirst = j.half || j.rank === 2;
-      free.sort((x, y) => (isHalf(x) === isHalf(y) ? 0 : isHalf(x) === halfFirst ? -1 : 1)
-        || shiori(y) - shiori(x) // ★半個室の中では栞を先に使う
-        || cfg.cap[x.id] - cfg.cap[y.id] || naturally(x.id, y.id));
-      if (free[0]) { used.add(free[0].id); put(2, free[0].id, j.reason); }
+      const n = people(b), free = kind => {
+        const ids = order(kind, n), open = SEATS.map(s => s.id).filter(id => !used.has(id) && id !== 'リベF' && cfg.half.includes(id) === (kind === 'half') && cfg.cap[id] >= n);
+        return open.sort((x, y) => (ids.indexOf(x) + 1 || 99) - (ids.indexOf(y) + 1 || 99));
+      };
+      // 上位の部屋は半個室から、それ以外の大人は通常席から埋める。4名以上の大人は、上位の部屋でなければ半個室を使わない
+      let list = j.half ? free('half') : j.rank === 2 ? [...free('half'), ...free('norm')] : [...free('norm'), ...(n >= 4 ? [] : free('half'))];
+      // 指定のある大人数で、入る席がどこにもないときは、いちばん大きい半個室にして定員の確認を出す
+      if (!list.length && j.half && !j.orFloor1) { const big = Math.max(...cfg.half.map(id => cfg.cap[id])); if (n > big) list = cfg.half.filter(id => !used.has(id) && cfg.cap[id] === big); }
+      if (list[0]) { used.add(list[0]); put(2, list[0], j.reason); }
+      else if (j.orFloor1) put(1, null, '子連れ・半個室に空きなし');
       else if (j.half || stay) put(2, null, j.reason);
       else put(1, null, j.rank === 2 ? '上位の部屋だが、2階に合う空席なし' : '2階に合う空席なし');
     }
@@ -132,6 +169,7 @@
     const all = merge(group.map(x => x.b)), first = group[0].b.id === b.id;
     const out = [], add = (text, fix = false) => out.push({ text, fix });
     for (const w of b.warn || []) add(w);
+    if (p.place && !b.reg) add('お部屋での食事とみて、席を取っていません');
     if (p.floor === 0) return out;
     if (p.floor === 2 && !p.seat) add('2階の席が決まっていません', true);
     if (b.fee > 0 && p.floor === 1) add('半個室料をいただいているのに1階です', true);
@@ -140,7 +178,7 @@
     if (first && apart.length) add(`同じマークの${apart.map(x => x.b.rooms.join('・')).join('、')}と席が別です`);
     const heads = group.filter(x => x.p.seat === p.seat).reduce((n, x) => n + people(x.b), 0);
     if (first && p.seat && heads > cfg.cap[p.seat]) add(`${p.seat}の定員${cfg.cap[p.seat]}名を超えています（${heads}名）`);
-    if (!all.fee && wantsPrivate(b.note)) add('個室の希望がありますが、半個室料の登録がありません');
+    if (!all.fee && !planPrivate(b) && wantsPrivate(b.note)) add(`個室の${privateIn(b.note) === 'fixed' ? '指定' : '希望'}がありますが、半個室料の登録がありません`);
     if (!b.children && mentionsChild(b.note)) add('備考に子どもの記載がありますが、小人0名です');
     if (seatCare(b.note)) add('備考に席への配慮の希望があります');
     if (!p.manual && !(cfg.keep && b.reg) && p.floor === 1 && !all.children && isPremium(b, cfg) && !isGroup(all, cfg))
@@ -193,6 +231,6 @@
     });
   }
 
-  const api = { cells, eats, markOf, groupOf, SEATS, DEFAULTS, COLUMNS, people, wantsPrivate, mentionsChild, judge, assign, check, parse };
+  const api = { privateIn, hasBaby, roomMeal, cells, eats, markOf, groupOf, SEATS, DEFAULTS, COLUMNS, people, wantsPrivate, mentionsChild, judge, assign, check, parse };
   if (typeof module !== 'undefined') module.exports = api; else root.Rules = api;
 })(this);

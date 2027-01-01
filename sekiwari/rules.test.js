@@ -10,10 +10,12 @@ test('子連れは指定がなければ1階', () => {
   assert.equal(one({ children: 1 }).seat, null);
 });
 test('半個室料があれば子連れ・大人数でも2階の半個室', () => {
-  for (const o of [{ children: 1, fee: 2 }, { adults: 6, fee: 6 }]) {
+  for (const o of [{ children: 1, fee: 2 }, { adults: 5, fee: 5 }]) {
     const p = one(o);
     assert.equal(p.floor, 2); assert.ok(cfg.half.includes(p.seat)); assert.deepEqual(p.issues, []);
   }
+  const big = one({ adults: 6, fee: 6 }); // 実績より多い人数は、いちばん大きい半個室にして確認を出す
+  assert.equal(cfg.cap[big.seat], 5); assert.match(big.issues.join(), /定員5名を超えています（6名）/);
 });
 test('料金の登録がない個室希望は仮押さえして要確認', () => {
   const p = one({ children: 1, note: '個室料金がかかっても大丈夫です' });
@@ -32,8 +34,8 @@ test('有料の半個室が先に席を取り、席は重複しない', () => {
   list.push(bk({ id: 'paid', fee: 2 }));
   const plan = R.assign(list, cfg), seats = Object.values(plan).map(p => p.seat).filter(Boolean);
   assert.ok(cfg.half.includes(plan.paid.seat));
-  assert.equal(seats.length, 17); assert.equal(new Set(seats).size, 17);
-  assert.equal(Object.values(plan).filter(p => p.floor === 1).length, 4);
+  assert.equal(seats.length, 16); assert.equal(new Set(seats).size, 16); assert.ok(!seats.includes('リベF')); // リベFは自動では選ばない
+  assert.equal(Object.values(plan).filter(p => p.floor === 1).length, 5);
 });
 test('上位の部屋どうしは設定に書いた順で優先', () => {
   const list = Array.from({ length: 17 }, (_, i) => bk({ id: 'p' + i, type: '露付' }));
@@ -47,10 +49,10 @@ test('半個室が足りなければ、通常席や1階に回さず止める', (
   assert.equal(plan[left[0].id].floor, 2);
   assert.ok(R.check(left[0], plan[left[0].id], cfg)[0].fix);
 });
-test('半個室は栞とリベH。有料は栞から埋め、リベHは最後', () => {
+test('半個室は栞とリベHの10席。有料2名が10組なら全部使う', () => {
   assert.equal(cfg.half.length, 10);
   const list = Array.from({ length: 10 }, (_, i) => bk({ id: 'p' + i, fee: 2, rooms: [String(401 + i)] }));
-  assert.equal(R.assign(list, cfg).p9.seat, 'リベH');
+  assert.deepEqual(Object.values(R.assign(list, cfg)).map(p => p.seat).sort(), [...cfg.half].sort());
 });
 test('子連れを手で栞にしても、料金なしを理由に止めない', () => {
   assert.deepEqual(R.check(bk({ children: 1 }), { floor: 2, seat: '栞1', manual: true }, cfg), []);
@@ -125,4 +127,45 @@ test('食事なしの予約はグループに数えない。定員はグルー�
   assert.equal(R.assign(g, R.DEFAULTS)[1].floor, 2);
   const p = { floor: 2, seat: '栞1', manual: true }, two = [mk('1', '●甲', { adults: 4 }), mk('2', '●乙', { adults: 4 })];
   assert.match(R.check(two[0], p, R.DEFAULTS, two.map(b => ({ b, p }))).map(i => i.text).join(), /8名/);
+});
+
+// ここから、12月の実際の席割をもとに足したルール
+test('備考の個室は「指定」と「希望」を分け、不要・不可は数えない', () => {
+  for (const s of ['和室、半個室、海', '半個室確約', '半個室。4号ケーキ']) assert.equal(R.privateIn(s), 'fixed', s);
+  for (const s of ['可能であれば半個室でお願いします', '半個室希望です']) assert.equal(R.privateIn(s), 'wish', s);
+  for (const s of ['車2台 半個室は不要', '半個室を有料で案内したが、不要', 'メールにて半個室不可で回答済み']) assert.equal(R.privateIn(s), '', s);
+});
+test('備考に半個室の指定、または半個室付きのプランなら、人数・子連れによらず半個室', () => {
+  for (const o of [{ note: '和室、半個室、海' }, { plan: '角部屋確約・半個室食事処で安心' }, { note: '【一人旅応援】' }]) {
+    assert.ok(cfg.half.includes(one({ adults: 4, children: 1, ...o }).seat), JSON.stringify(o));
+  }
+  assert.equal(one({ note: '和室、半個室、海' }).issues.length, 1); // 料金の登録がないことは知らせる
+  assert.deepEqual(one({ plan: '半個室食事処' }).issues, []);      // プランに含まれるので知らせない
+});
+test('予約の多い日は、大人4名を1階にする。上位の部屋と同じマークのグループは除く', () => {
+  const fill = n => Array.from({ length: n }, (_, i) => mk('x' + i, '', { adults: 5 }));
+  const four = o => mk('f', '', { adults: 4, ...o }), floor = (n, o) => R.assign([four(o), ...fill(n - 1)], cfg).f.floor;
+  assert.equal(floor(24), 2); assert.equal(floor(25), 1);
+  assert.equal(floor(25, { type: '高リビ' }), 2);
+  const g = [mk('a', '●甲'), mk('b', '●乙'), ...fill(23)];
+  assert.equal(R.assign(g, cfg).a.floor, 2);
+});
+test('席は人数に合う大きさから、よく使われる順に選ぶ', () => {
+  const s = o => one(o).seat;
+  assert.equal(s({ adults: 1 }), 'リベE'); assert.equal(s({ adults: 2 }), 'リベG');
+  assert.equal(s({ adults: 3 }), 'リベA'); assert.equal(s({ adults: 4 }), 'リベA');
+  assert.equal(s({ adults: 2, fee: 2 }), '栞8'); assert.equal(s({ adults: 4, fee: 4 }), '栞3');
+});
+test('2歳以下のお子様連れを半個室にする設定は、はじめはオフ', () => {
+  const on = { ...cfg, baby: true }, o = { children: 1, note: '添い寝 1歳10か月' };
+  assert.equal(one(o).floor, 1); assert.ok(cfg.half.includes(one(o, on).seat));
+  assert.equal(one({ children: 1, note: '5歳' }, on).floor, 1);
+  assert.equal(one({ children: 2, note: '1歳' }, on).floor, 1); // 4名からは1階
+});
+test('部屋食と、別の会場で登録済みの予約は席を取らない。手で席を入れれば従う', () => {
+  const p = one({ plan: '【夕食はお部屋で】' });
+  assert.deepEqual([p.floor, p.seat, p.place, p.issues.length], [0, null, '部屋食', 1]);
+  assert.deepEqual(one({ reg: { floor: 0, seat: null, place: 'はまべ' } }).issues, []);
+  const b = bk({ note: '部屋食' });
+  assert.equal(R.assign([b], cfg, { a: { floor: 2, seat: 'リベB', manual: true, ok: '' } }).a.seat, 'リベB');
 });
