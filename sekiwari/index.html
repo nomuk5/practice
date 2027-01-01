@@ -103,7 +103,7 @@ nav,button,.scr,.noprint{display:none!important}.prt{display:block}.g{padding-in
   <div class="st"><div><h3><i>8</i>保存したファイルを選ぶ</h3><p>左の <span class="n">1</span><b>「デスクトップ」</b>を押し、<span class="n">2</span><b>「帳票_11010004」</b>を選んで、<span class="n">3</span><b>「開く」</b>を押します。</p></div><img class="scr" src="img/b2.png" width="1386" height="471" alt="ファイルを選ぶ画面の押す場所"><img class="prt" src="img/b2p.png" width="1386" height="472" alt="ファイルを選ぶ画面の押す場所"></div>
   <div class="st"><div><h3><i>9</i>日付を確かめる</h3><p>席の案が出ます。まず、左上の<b>日付が合っているか</b>を見てください。</p><p class='tip'>違う日だったら、手順1からCSVを作り直します。</p></div><img class="scr" src="img/b3.png" width="1080" height="600" alt="席の案の画面で日付が出る場所"><img class="prt" src="img/b3p.png" width="1080" height="600" alt="席の案の画面で日付が出る場所"></div>
   <div class="st"><div><h3><i>10</i>「要確認」を見る</h3><p><span class="n">1</span><b>「要確認」</b>が付いた予約を押すと、気をつけることが出ます。</p><p>席がそのままでよければ、<span class="n">2</span><b>「このままでよい」</b>を押します。</p></div><img class="scr" src="img/b4.png" width="931" height="750" alt="要確認の予約と、このままでよいボタンの場所"><img class="prt tall" src="img/b4p.png" width="931" height="750" alt="要確認の予約と、このままでよいボタンの場所"></div>
-  <div class="st"><div><h3><i>11</i>席を変えたいとき</h3><p>変えたい予約を <span class="n">1</span> のように押すと、枠が付きます。次に、移したい席 <span class="n">2</span> を押します。</p><p>人がいる席を押すと、入れ替わります。1階にするときは、右の<b>「1階に移す」</b>を押します。</p><p class='tip'>間違えても大丈夫です。上の「元に戻す」で戻せます。変えなくてよければ、この手順は飛ばします。</p></div><img class="scr" src="img/b5.png" width="953" height="885" alt="席の図で、移す予約と移す先を押す場所"><img class="prt tall" src="img/b5p.png" width="953" height="885" alt="席の図で、移す予約と移す先を押す場所"></div>
+  <div class="st"><div><h3><i>11</i>席を変えたいとき</h3><p>変えたい予約を <span class="n">1</span> のように押すと、枠が付きます。次に、移したい席 <span class="n">2</span> を押します。</p><p>人がいる席を押すと、入れ替わります。1階にするときは、右の<b>「1階に移す」</b>を押します。</p><p>名前に同じマーク（●など）が付いた予約は、同じグループです。1つの席にまとまり、一緒に動きます。</p><p class='tip'>間違えても大丈夫です。上の「元に戻す」で戻せます。変えなくてよければ、この手順は飛ばします。</p></div><img class="scr" src="img/b5.png" width="953" height="938" alt="席の図で、移す予約と移す先を押す場所"><img class="prt tall" src="img/b5p.png" width="953" height="938" alt="席の図で、移す予約と移す先を押す場所"></div>
   <div class="st"><div><h3><i>12</i>「入力に進む」を押す</h3><p>席が決まったら、右上の<b>「入力に進む」</b>を押します。</p><p class="tip">紙で見たいときは、先に「席割を印刷」を押します。A4で1枚です。</p></div><img class="scr" src="img/b6.png" width="1020" height="495" alt="入力に進むボタンの場所"><img class="prt" src="img/b6p.png" width="1020" height="495" alt="入力に進むボタンの場所"></div>
   <div class="st pg"><div><h3><i>13</i>支配人くんNEXTに入力する</h3><p>いつものやり方で、<span class="n">1</span> に出ている会場や席を支配人くんNEXTに入れます。</p><p>入れ終わったら、<span class="n">2</span> の四角を押してチェックを付けます。上から順に進め、<b>「すべて入力しました」</b>と出たら終わりです。</p><p class='tip'>先に全員の「会場」（1階・2階）を入れ、そのあと「席割」の画面で席を入れます。</p></div><img class="scr" src="img/b7.png" width="1590" height="840" alt="入力する内容の一覧とチェックの場所"><img class="prt" src="img/b7p.png" width="1590" height="840" alt="入力する内容の一覧とチェックの場所"></div>
   <p class="sub" style="margin-top:10px">絵の中の名前と予約は、架空のものです。</p>
@@ -176,8 +176,16 @@ const byId = id => S.bookings.find(b => b.id === id);
 const rooms = b => b.rooms.join('・');
 const count = b => `大${b.adults}${b.children ? ` 小${b.children}` : ''}`;
 const place = p => !p.floor ? '食事なし' : p.floor === 1 ? '1階' : p.seat || '席未定';
-const issuesOf = b => { const p = S.plan, a = p[b.id], is = R.check(b, a, cfg);
-  const dup = a.seat && S.bookings.find(x => x.id !== b.id && p[x.id].seat === a.seat);
+// 同じマークの予約(同じグループ)。1つの席に一緒に座る
+const mates = b => R.groupOf(S.bookings, b);
+const joined = bs => bs.map(rooms).join('・');
+const sum = bs => count({ adults: bs.reduce((n, b) => n + b.adults, 0), children: bs.reduce((n, b) => n + b.children, 0) });
+const names = bs => bs.map(b => esc(b.name)).join('<br>');
+const groupNote = b => { const g = mates(b); return g.length > 1 ? `${joined(g.filter(x => x !== b))}と同じグループ（計${g.reduce((n, x) => n + R.people(x), 0)}名）` : ''; };
+// 1階の予約を、グループごとにまとめる
+const floor1 = bs => { const f = bs.filter(b => S.plan[b.id].floor === 1); return f.map(b => mates(b).filter(x => f.includes(x))).filter((g, i) => g[0] === f[i]); };
+const issuesOf = b => { const p = S.plan, a = p[b.id], is = R.check(b, a, cfg, mates(b).map(x => ({ b: x, p: p[x.id] })));
+  const dup = a.seat && S.bookings.find(x => !mates(b).includes(x) && p[x.id].seat === a.seat);
   return dup ? [{ text: `${a.seat}が${rooms(dup)}と重なっています`, fix: true }, ...is] : is; };
 const sigOf = is => is.map(i => i.text).join('|');
 // 確認済みでも、確認事項の内容が変わったら再び要確認に戻す
@@ -208,10 +216,11 @@ function start(text, sample) {
 function change(fn, msg) { undo.push(copyOf(S.plan)); if (undo.length > 50) undo.shift(); fn(); keepWork(); draw(msg); }
 const setManual = (id, floor, seat) => { S.plan[id] = { floor, seat, manual: true, ok: '', reason: '手で変更' }; };
 function moveTo(id, seat) {
-  const p = { ...S.plan }; if (!p[id].floor || p[id].seat === seat) return;
-  const other = S.bookings.find(b => b.id !== id && p[b.id].seat === seat), from = p[id].seat;
-  change(() => { setManual(id, 2, seat); if (other) { if (from || p[id].floor === 2) setManual(other.id, 2, from); else setManual(other.id, 1, null); } },
-    `${rooms(byId(id))}を${seat}にしました` + (other ? `。${rooms(other)}は${from || (p[id].floor === 1 ? '1階' : '席未定')}に移りました` : ''));
+  const p = { ...S.plan }, mine = mates(byId(id)), from = p[id].seat; // グループは全員一緒に動かす
+  if (!p[id].floor || mine.every(b => p[b.id].seat === seat)) return;
+  const hit = S.bookings.find(b => !mine.includes(b) && p[b.id].seat === seat), other = hit && mates(hit);
+  change(() => { for (const b of mine) setManual(b.id, 2, seat); for (const b of other || []) { if (from || p[id].floor === 2) setManual(b.id, 2, from); else setManual(b.id, 1, null); } },
+    `${joined(mine)}を${seat}にしました` + (other ? `。${joined(other)}は${from || (p[id].floor === 1 ? '1階' : '席未定')}に移りました` : ''));
 }
 const select = id => { ui.sel = ui.sel === id ? null : id; draw(); };
 const go = n => {
@@ -227,40 +236,40 @@ function draw(msg = '') {
   ui.step === 2 ? drawSeats(msg) : ui.step === 3 && drawInput();
 }
 function drawSeats(msg) {
-  const p = S.plan, bs = S.bookings, sel = ui.sel && byId(ui.sel), f1 = bs.filter(b => p[b.id].floor === 1);
+  const p = S.plan, bs = S.bookings, sel = ui.sel && byId(ui.sel), f1 = floor1(bs), inSel = b => sel && mates(sel).includes(b);
   const m = S.made, now = new Date(), stale = m && !(+m[0] === now.getFullYear() && +m[1] === now.getMonth() + 1 && +m[2] === now.getDate());
   $('src').textContent = `予約 ${bs.length}組${m ? `　CSV作成 ${+m[1]}月${+m[2]}日 ${m[3]}` : ''}`;
   $('old').hidden = !stale; if (stale) $('old').textContent = `このCSVは${+m[1]}月${+m[2]}日に作られたものです。その後の予約の変更は入っていません。`;
-  $('cnt1').textContent = `${f1.length}組 ${f1.reduce((n, b) => n + R.people(b), 0)}名`;
+  $('cnt1').textContent = `${f1.length}組 ${f1.flat().reduce((n, b) => n + R.people(b), 0)}名`;
   const can = sel && p[sel.id].floor; $('map').classList.toggle('moving', !!can);
-  $('hint').innerHTML = can ? `<b>${esc(rooms(sel))}</b> をどこに移しますか？ 席を押してください` : '席を変えるときは、まず予約を押してください';
+  $('hint').innerHTML = can ? `<b>${esc(joined(mates(sel)))}</b> をどこに移しますか？ 席を押してください` : '席を変えるときは、まず予約を押してください';
   $('undo').disabled = !undo.length;
   const here = bs.filter(todo).length;
   $('msg').textContent = msg || (here ? `「要確認」が${here}組あります。押して内容を見てください` : '確認が終わりました。「入力に進む」を押してください');
   $('map').innerHTML = `<span class="zone" style="grid-column:1/4">リベ</span><span class="zone" style="grid-column:5/8">栞</span>` + R.SEATS.map(s => {
-    const b = bs.find(b => p[b.id].seat === s.id), half = cfg.half.includes(s.id);
-    return `<button class="seat ${half ? 'half' : ''} ${b ? '' : 'empty'} ${b && todo(b) ? 'warn' : ''} ${b && b.id === ui.sel ? 'sel' : ''}" id="s-${s.id}" data-seat="${s.id}" style="grid-area:${s.row + 1}/${s.col}"><span>${s.id}${half ? ' <span class="ct">半個室</span>' : ''}</span>${b ? `<b>${esc(rooms(b))}</b><span class="nm">${esc(b.name)}</span><span>${count(b)}</span>` : '<span>空き</span>'}</button>`;
+    const at = bs.filter(b => p[b.id].seat === s.id), b = at[0], half = cfg.half.includes(s.id);
+    return `<button class="seat ${half ? 'half' : ''} ${b ? '' : 'empty'} ${at.some(todo) ? 'warn' : ''} ${at.some(inSel) ? 'sel' : ''}" id="s-${s.id}" data-seat="${s.id}" style="grid-area:${s.row + 1}/${s.col}"><span>${s.id}${half ? ' <span class="ct">半個室</span>' : ''}</span>${b ? `<b>${esc(joined(at))}</b><span class="nm">${names(at)}</span><span>${sum(at)}</span>` : '<span>空き</span>'}</button>`;
   }).join('');
-  $('one').innerHTML = f1.map(b => `<button id="o-${esc(b.id)}" data-id="${esc(b.id)}" class="${b.id === ui.sel ? 'sel' : ''}"><b>${esc(rooms(b))}</b> ${esc(b.name)} ${count(b)}</button>`).join('') || '<span class="sub">なし</span>';
+  $('one').innerHTML = f1.map(g => `<button id="o-${esc(g[0].id)}" data-id="${esc(g[0].id)}" class="${g.some(inSel) ? 'sel' : ''}"><b>${esc(joined(g))}</b> ${g.map(b => esc(b.name)).join('・')} ${sum(g)}</button>`).join('') || '<span class="sub">なし</span>';
   $('list').innerHTML = [...bs].sort((a, b) => todo(b) - todo(a) || !p[a.id].floor - !p[b.id].floor).map(b => {
     const a = p[b.id], is = issuesOf(b), on = b.id === ui.sel, t = todo(b);
-    return `<div class="bk ${on ? 'open' : ''}"><button id="b-${esc(b.id)}" data-id="${esc(b.id)}" aria-expanded="${on}"><span class="rm">${b.rooms.map(esc).join('<br>')}</span><span>${esc(b.name)}　${count(b)} ${t ? '<span class="tag">要確認</span>' : ''}<br><span class="sub">${[mealNote(b), esc(a.reason)].filter(Boolean).join('・')}</span></span><span class="to">${place(a)}</span></button>${on ? `
+    return `<div class="bk ${on ? 'open' : ''}"><button id="b-${esc(b.id)}" data-id="${esc(b.id)}" aria-expanded="${on}"><span class="rm">${b.rooms.map(esc).join('<br>')}</span><span>${esc(b.name)}　${count(b)} ${t ? '<span class="tag">要確認</span>' : ''}<br><span class="sub">${[esc(groupNote(b)), mealNote(b), esc(a.reason)].filter(Boolean).join('・')}</span></span><span class="to">${place(a)}</span></button>${on ? `
     <div class="det">${is.length ? `<ul>${is.map(i => `<li>${esc(i.text)}</li>`).join('')}</ul>` : ''}${b.note ? `<blockquote>${esc(b.note)}</blockquote>` : ''}
     <p class="sub">${esc(b.type)}・半個室料 ${b.fee ? b.fee + '名分' : 'なし'}${differs(b, a) ? `・支配人くんの登録は${place(b.reg)}` : ''}</p>
     <div class="row">${t && !is.some(i => i.fix) ? '<button id="ok" data-act="ok" class="main">このままでよい</button>' : ''}${a.floor ? `
-    ${a.floor === 2 ? '<button id="to1" data-act="f1">1階に移す</button>' : ''}<select id="pick" aria-label="席を選んで移す"><option value="">2階の席を選ぶ</option>${R.SEATS.map(s => { const o = bs.find(x => p[x.id].seat === s.id); return `<option value="${s.id}" ${a.seat === s.id ? 'selected' : ''}>${s.id}${o ? (o.id === b.id ? '' : `（${esc(rooms(o))}と入れ替え）`) : '（空き）'}</option>`; }).join('')}</select>` : ''}</div></div>` : ''}</div>`;
+    ${a.floor === 2 ? '<button id="to1" data-act="f1">1階に移す</button>' : ''}<select id="pick" aria-label="席を選んで移す"><option value="">2階の席を選ぶ</option>${R.SEATS.map(s => { const at = bs.filter(x => p[x.id].seat === s.id), o = at[0]; return `<option value="${s.id}" ${a.seat === s.id ? 'selected' : ''}>${s.id}${o ? (at.every(x => mates(b).includes(x)) ? '' : `（${esc(joined(at))}と入れ替え）`) : '（空き）'}</option>`; }).join('')}</select>` : ''}</div></div>` : ''}</div>`;
   }).join('');
   drawPaper();
 }
 // 印刷用の席割表。A4横1枚に、座席図と部屋番号順の一覧を並べる
 const byRoom = () => [...S.bookings].sort((a, b) => a.rooms[0].localeCompare(b.rooms[0], 'ja', { numeric: true }));
 function drawPaper() {
-  const p = S.plan, all = byRoom(), f1 = all.filter(b => p[b.id].floor === 1), un = all.filter(todo), n = new Date(), m = S.made;
+  const p = S.plan, all = byRoom(), f1 = floor1(all), un = all.filter(todo), n = new Date(), m = S.made;
   const memo = b => mealNote(b) ? `（${mealNote(b)}）` : '';
   $('paper').innerHTML = `<header><h1>${S.sample ? '練習用のデータ　' : S.date ? esc(S.date) + '　' : ''}席割表</h1><span>予約 ${all.length}組${m ? `　CSV作成 ${+m[1]}/${+m[2]} ${m[3]}` : ''}　席割 ${n.getMonth() + 1}/${n.getDate()}</span></header>
-  <div class="sheet"><div><h2>2階</h2><div class="pm">${R.SEATS.map(s => { const b = all.find(b => p[b.id].seat === s.id);
-    return `<div class="${b ? '' : 'no'}" style="grid-area:${s.row}/${s.col}">${s.id}${cfg.half.includes(s.id) ? ' <i>半個室</i>' : ''}${b ? `<b class="${b.rooms.length > 2 ? 'ln' : b.rooms.length > 1 ? 'l2' : ''}">${esc(rooms(b))}</b>${esc(b.name)}<br>${count(b)}${memo(b)}` : '<br>空き'}</div>`; }).join('')}</div>
-  <h2 style="margin-top:4mm">1階 宴会場　${f1.length}組 ${f1.reduce((n, b) => n + R.people(b), 0)}名</h2><ul class="${f1.length > 10 ? 'many' : ''}">${f1.map(b => `<li><b>${esc(rooms(b))}</b> ${esc(b.name)} ${count(b)}${memo(b)}</li>`).join('') || '<li>なし</li>'}</ul>
+  <div class="sheet"><div><h2>2階</h2><div class="pm">${R.SEATS.map(s => { const at = all.filter(b => p[b.id].seat === s.id), b = at[0], n = at.flatMap(x => x.rooms).length;
+    return `<div class="${b ? '' : 'no'}" style="grid-area:${s.row}/${s.col}">${s.id}${cfg.half.includes(s.id) ? ' <i>半個室</i>' : ''}${b ? `<b class="${n > 2 ? 'ln' : n > 1 ? 'l2' : ''}">${esc(joined(at))}</b>${names(at)}<br>${sum(at)}${at.length > 1 ? '' : memo(b)}` : '<br>空き'}</div>`; }).join('')}</div>
+  <h2 style="margin-top:4mm">1階 宴会場　${f1.length}組 ${f1.flat().reduce((n, b) => n + R.people(b), 0)}名</h2><ul class="${f1.length > 10 ? 'many' : ''}">${f1.map(g => `<li><b>${esc(joined(g))}</b> ${g.map(b => esc(b.name) + memo(b)).join('・')} ${sum(g)}</li>`).join('') || '<li>なし</li>'}</ul>
   ${un.length ? `<p class="ck"><b>★ まだ確認していない予約</b><br>${un.map(b => `${esc(rooms(b))}：${esc(issuesOf(b).map(i => i.text).join('、'))}`).join('<br>')}</p>` : ''}</div>
   <div><table class="${all.length > 26 ? 'many' : ''}"><thead><tr><th>部屋</th><th>代表者</th><th>人数</th><th>席</th></tr></thead><tbody>${all.map(b => `<tr><td>${esc(rooms(b))}</td><td>${esc(b.name)}${memo(b)}</td><td>${count(b)}</td><td>${todo(b) ? '★' : ''}${place(p[b.id])}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
@@ -278,7 +287,7 @@ function drawInput() {
   const J = jobs(), all = [...J.F, ...J.S], ok = all.filter(j => S.done[j.k] === j.v).length;
   for (const [k, box, sec] of [['F', 'doF', 'do1'], ['S', 'doS', 'do2']]) {
     $(sec).hidden = !J[k].length;
-    $(box).innerHTML = J[k].map(j => `<label><input type="checkbox" id="j-${esc(j.k)}" data-k="${esc(j.k)}" data-v="${esc(j.v)}" ${S.done[j.k] === j.v ? 'checked' : ''}><span class="rm">${esc(rooms(j.b))}</span><span>${esc(j.b.name)}　${count(j.b)}${mealNote(j.b) ? ` <span class="sub">${mealNote(j.b)}</span>` : ''}${j.was ? `<br><span class="sub">今の登録は${esc(j.was)}</span>` : ''}</span><span class="val">${esc(j.v)}</span></label>`).join('');
+    $(box).innerHTML = J[k].map(j => `<label><input type="checkbox" id="j-${esc(j.k)}" data-k="${esc(j.k)}" data-v="${esc(j.v)}" ${S.done[j.k] === j.v ? 'checked' : ''}><span class="rm">${esc(rooms(j.b))}</span><span>${esc(j.b.name)}　${count(j.b)}${mealNote(j.b) ? ` <span class="sub">${mealNote(j.b)}</span>` : ''}${groupNote(j.b) ? `<br><span class="sub">${esc(groupNote(j.b))}</span>` : ''}${j.was ? `<br><span class="sub">今の登録は${esc(j.was)}</span>` : ''}</span><span class="val">${esc(j.v)}</span></label>`).join('');
   }
   $('prog').textContent = !all.length ? '入力するものはありません' : ok === all.length ? 'すべて入力しました' : `残り ${all.length - ok}件`;
   $('barin').style.width = all.length ? `${ok / all.length * 100}%` : '100%';
@@ -327,12 +336,13 @@ on('reset', 'click', () => change(() => { // 「このままでよい」と確�
 on('next', 'click', () => go(3)); on('back', 'click', () => go(2));
 on('map', 'click', e => { const s = e.target.closest('[data-seat]')?.dataset.seat; if (!s) return;
   const p = S.plan, b = S.bookings.find(b => p[b.id].seat === s);
-  if (ui.sel && p[ui.sel].floor && b?.id !== ui.sel) { const id = ui.sel; ui.sel = null; moveTo(id, s); } else if (b) select(b.id); });
+  if (ui.sel && p[ui.sel].seat === s) return select(ui.sel);
+  if (ui.sel && p[ui.sel].floor) { const id = ui.sel; ui.sel = null; moveTo(id, s); } else if (b) select(b.id); });
 on('one', 'click', e => { const b = e.target.closest('[data-id]'); if (b) select(b.dataset.id); });
 on('list', 'click', e => {
   const row = e.target.closest('[data-id]'); if (row) return select(row.dataset.id);
   const act = e.target.closest('[data-act]')?.dataset.act, id = ui.sel; if (!act) return;
-  if (act === 'f1') change(() => setManual(id, 1, null), `${rooms(byId(id))}を1階にしました`);
+  if (act === 'f1') change(() => mates(byId(id)).forEach(b => setManual(b.id, 1, null)), `${joined(mates(byId(id)))}を1階にしました`);
   if (act === 'ok') change(() => { S.plan[id] = { ...S.plan[id], ok: sigOf(issuesOf(byId(id))) };
     ui.sel = S.bookings.find(todo)?.id || null; }); // 次の要確認を開く
 });

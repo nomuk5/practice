@@ -51,7 +51,7 @@ async function make(br, ink) {
   await p.click('#b-411'); await ring(p, [['#b-411 .tag', 'r'], ['#ok', 'l']]); // 411号室は、備考に子どもの記載がある架空の予約
   const l = await box('.list'); await shot('b4', { x: l.x - 16, y: l.y, width: l.width + 16, height: 500 });
   await p.click('#b-411'); await p.click('#b-210'); await ring(p, [['.seat.sel', 't'], ['.seat.empty', 'r']]);
-  const m = await box('.plan'); await shot('b5', { x: m.x, y: m.y, width: m.width, height: 590 });
+  const m = await box('.plan'); await shot('b5', { x: m.x, y: m.y, width: m.width, height: 625 });
   await p.click('#b-210'); await ring(p, [['#next']]); await shot('b6', { x: 560, y: 0, width: 680, height: 330 });
   await p.evaluate(() => document.querySelectorAll('.mk').forEach(e => e.remove()));
   while (await p.$('.tag')) { if (!await p.$('#ok')) await p.click('.bk>button:has(.tag)'); await p.click('#ok'); }

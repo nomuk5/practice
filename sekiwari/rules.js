@@ -59,31 +59,57 @@
   // 食事をとる予約か。朝食だけの予約は、夕食の席とぶつからない席に入れる
   const eats = (b, meal) => b[meal] !== false;
 
+  // 氏名の前か後ろに付いたマーク(●など)。同じマークの予約は1つのグループで、同じ席にする
+  function markOf(name) {
+    const t = name.trim(), M = '[\\p{So}\\p{Sm}※*＊〇]+';
+    const m = t.match(new RegExp('^' + M, 'u')) || t.match(new RegExp(M + '$', 'u'));
+    return m ? m[0].replace(/[〇◯]/g, '○') : '';
+  }
+  // b と同じグループの予約(b 自身を含む)。食事をとらない予約は数えない
+  function groupOf(bookings, b) {
+    const k = markOf(b.name), any = x => eats(x, 'dinner') || eats(x, 'breakfast');
+    return k && any(b) ? bookings.filter(x => any(x) && markOf(x.name) === k) : [b];
+  }
+  // グループを1件の予約のように扱うため、人数や備考を合わせる
+  const merge = g => g.length === 1 ? g[0] : { ...g[0], rooms: g.flatMap(b => b.rooms), type: g.map(b => b.type).join('・'), note: g.map(b => b.note).filter(Boolean).join('\n'),
+    adults: g.reduce((n, b) => n + b.adults, 0), children: g.reduce((n, b) => n + b.children, 0), fee: g.reduce((n, b) => n + b.fee, 0),
+    dinner: g.some(b => eats(b, 'dinner')), breakfast: g.some(b => eats(b, 'breakfast')) };
+
   // 全予約の席案を作る。manual(手で直した分)はそのまま残す
   function assign(bookings, cfg, previous = {}) {
     const shiori = s => s.id.startsWith('栞');
-    const plan = {}, used = new Set(), queue = [];
-    for (const b of bookings) {
-      const p = previous[b.id], reg = cfg.keep && b.reg;
-      if (!eats(b, 'dinner') && !eats(b, 'breakfast')) { plan[b.id] = { floor: 0, seat: null, reason: '食事なし', manual: false, ok: p?.ok || '' }; continue; }
-      if (!(p && p.manual) && reg && (reg.seat || reg.floor === 1)) {
-        plan[b.id] = { ...reg, reason: '支配人くんで登録済み', manual: false, ok: p?.ok || '' };
-        if (reg.seat) used.add(reg.seat);
-      } else if (p && p.manual) {
-        plan[b.id] = { ...p };
-        if (p.seat) used.add(p.seat);
-      } else {
-        let j = judge(b, cfg);
-        if (reg && j.floor === 1) j = { floor: 2, half: false, rank: 3, reason: '2階で登録済み' };
-        if (!eats(b, 'dinner') && j.rank > 1) j = { ...j, rank: 4 };
-        queue.push({ b, j, stay: !!reg });
+    const plan = {}, used = new Set(), queue = [], seen = new Set();
+    const okOf = b => previous[b.id]?.ok || '';
+    for (const first of bookings) {
+      if (seen.has(first)) continue;
+      const group = groupOf(bookings, first), rest = [];
+      let lead = null; // 席が決まっている人。手で直した席を、登録済みの席より優先する
+      for (const b of group) {
+        seen.add(b);
+        const p = previous[b.id], reg = cfg.keep && b.reg;
+        if (!eats(b, 'dinner') && !eats(b, 'breakfast')) plan[b.id] = { floor: 0, seat: null, reason: '食事なし', manual: false, ok: okOf(b) };
+        else if (p && p.manual) plan[b.id] = { ...p };
+        else if (reg && (reg.seat || reg.floor === 1)) plan[b.id] = { ...reg, reason: '支配人くんで登録済み', manual: false, ok: okOf(b) };
+        else { rest.push(b); continue; }
+        if (plan[b.id].seat) used.add(plan[b.id].seat);
+        if (!lead || (plan[b.id].manual && !plan[lead.id].manual)) lead = b;
       }
+      if (!rest.length) continue;
+      if (lead) { // グループの残りの人を、決まっている席に合わせる
+        const { floor, seat } = plan[lead.id];
+        for (const b of rest) plan[b.id] = { floor, seat, reason: `${lead.rooms.join('・')}に合わせました`, manual: false, ok: okOf(b) };
+        continue;
+      }
+      const b = merge(group), stay = cfg.keep && group.some(x => x.reg);
+      let j = judge(b, cfg);
+      if (stay && j.floor === 1) j = { floor: 2, half: false, rank: 3, reason: '2階で登録済み' };
+      if (!eats(b, 'dinner') && j.rank > 1) j = { ...j, rank: 4 };
+      queue.push({ b, j, stay, group });
     }
     queue.sort((x, y) => (x.j.rank ?? 9) - (y.j.rank ?? 9)
       || (x.j.rank === 2 ? grade(x.b, cfg) - grade(y.b, cfg) : 0) || people(y.b) - people(x.b) || naturally(x.b.rooms[0], y.b.rooms[0]));
-    for (const { b, j, stay } of queue) {
-      const old = previous[b.id] || {};
-      const put = (floor, seat, reason) => { plan[b.id] = { floor, seat, reason, manual: false, ok: old.ok || '' }; };
+    for (const { b, j, stay, group } of queue) {
+      const put = (floor, seat, reason) => { for (const x of group) plan[x.id] = { floor, seat, reason, manual: false, ok: okOf(x) }; };
       if (j.floor === 1) { put(1, null, j.reason); continue; }
       const isHalf = s => cfg.half.includes(s.id);
       let free = SEATS.filter(s => !used.has(s.id) && cfg.cap[s.id] >= people(b));
@@ -101,18 +127,23 @@
   }
 
   // 今の割り当てに対する確認事項。fix=true は直さないと確定できないもの
-  function check(b, p, cfg) {
+  // group は [{ b, p }] で、同じグループの全員。グループ全体の確認は先頭の予約だけに出す
+  function check(b, p, cfg, group = [{ b, p }]) {
+    const all = merge(group.map(x => x.b)), first = group[0].b.id === b.id;
     const out = [], add = (text, fix = false) => out.push({ text, fix });
     for (const w of b.warn || []) add(w);
     if (p.floor === 0) return out;
     if (p.floor === 2 && !p.seat) add('2階の席が決まっていません', true);
     if (b.fee > 0 && p.floor === 1) add('半個室料をいただいているのに1階です', true);
     if (b.fee > 0 && p.seat && !cfg.half.includes(p.seat)) add('半個室料をいただいているのに半個室ではありません', true);
-    if (p.seat && people(b) > cfg.cap[p.seat]) add(`${p.seat}の定員${cfg.cap[p.seat]}名を超えています`);
-    if (!b.fee && wantsPrivate(b.note)) add('個室の希望がありますが、半個室料の登録がありません');
+    const apart = group.filter(x => x.p.floor !== p.floor || x.p.seat !== p.seat);
+    if (first && apart.length) add(`同じマークの${apart.map(x => x.b.rooms.join('・')).join('、')}と席が別です`);
+    const heads = group.filter(x => x.p.seat === p.seat).reduce((n, x) => n + people(x.b), 0);
+    if (first && p.seat && heads > cfg.cap[p.seat]) add(`${p.seat}の定員${cfg.cap[p.seat]}名を超えています（${heads}名）`);
+    if (!all.fee && wantsPrivate(b.note)) add('個室の希望がありますが、半個室料の登録がありません');
     if (!b.children && mentionsChild(b.note)) add('備考に子どもの記載がありますが、小人0名です');
     if (seatCare(b.note)) add('備考に席への配慮の希望があります');
-    if (!p.manual && !(cfg.keep && b.reg) && p.floor === 1 && !b.children && isPremium(b, cfg) && !isGroup(b, cfg))
+    if (!p.manual && !(cfg.keep && b.reg) && p.floor === 1 && !all.children && isPremium(b, cfg) && !isGroup(all, cfg))
       add('上位の部屋ですが、2階に合う空席がありません');
     return out;
   }
@@ -162,6 +193,6 @@
     });
   }
 
-  const api = { cells, eats, SEATS, DEFAULTS, COLUMNS, people, wantsPrivate, mentionsChild, judge, assign, check, parse };
+  const api = { cells, eats, markOf, groupOf, SEATS, DEFAULTS, COLUMNS, people, wantsPrivate, mentionsChild, judge, assign, check, parse };
   if (typeof module !== 'undefined') module.exports = api; else root.Rules = api;
 })(this);

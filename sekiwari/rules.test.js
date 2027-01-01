@@ -91,3 +91,38 @@ test('5名以上は子どもも数えて1階。半個室料があるときだけ
   assert.equal(floor({ adults: 4, children: 1, note: '個室を希望します' }), 1);
   assert.equal(floor({ adults: 4, children: 1, fee: 4 }), 2);
 });
+
+const mk = (id, name, o = {}) => ({ id, rooms: [id], type: '和室', name, adults: 2, children: 0, fee: 0, note: '', ...o });
+test('氏名のマークを読み取る', () => {
+  assert.equal(R.markOf('●見本 花子'), '●');
+  assert.equal(R.markOf('見本 花子 ◆'), '◆');
+  assert.equal(R.markOf('〇見本'), R.markOf('○見本'));
+  for (const n of ['見本 花子', 'SAMPLE TARO', 'サンプル・ジョン', '(株)見本', '']) assert.equal(R.markOf(n), '');
+});
+test('同じマークの予約は同じ席。合計5名以上なら1階', () => {
+  const few = [mk('201', '●甲', { adults: 1 }), mk('202', '乙'), mk('203', '●丙', { adults: 1 }), mk('204', '◆丁')];
+  let p = R.assign(few, R.DEFAULTS);
+  assert.ok(p[201].seat); assert.equal(p[201].seat, p[203].seat);
+  assert.equal(new Set([p[201].seat, p[202].seat, p[204].seat]).size, 3);
+  p = R.assign([mk('201', '●甲', { adults: 3 }), mk('203', '●丙')], R.DEFAULTS);
+  assert.deepEqual([p[201].floor, p[203].floor], [1, 1]);
+  p = R.assign([mk('201', '●甲'), mk('203', '●丙', { adults: 1, children: 1 })], R.DEFAULTS); // 1人でも子連れなら全員1階
+  assert.deepEqual([p[201].floor, p[203].floor], [1, 1]);
+  p = R.assign([mk('201', '●甲', { adults: 3 }), mk('203', '●丙', { fee: 2 })], R.DEFAULTS); // 半個室料があれば全員半個室
+  assert.ok(R.DEFAULTS.half.includes(p[201].seat)); assert.equal(p[201].seat, p[203].seat);
+});
+test('グループの1件が登録済み・手で変更済みなら、残りを合わせる', () => {
+  const g = [mk('408', '●甲', { adults: 1, reg: { floor: 2, seat: 'リベE' } }), mk('410', '●乙', { adults: 1 }), mk('411', '丙')];
+  let p = R.assign(g, R.DEFAULTS);
+  assert.equal(p[410].seat, 'リベE'); assert.notEqual(p[411].seat, 'リベE');
+  p = R.assign(g, R.DEFAULTS, { 410: { floor: 1, seat: null, manual: true, ok: '', reason: '' } });
+  assert.deepEqual([p[408].floor, p[410].floor], [2, 1]); // 登録済みの席は動かさず、別々になったことを知らせる
+  const grp = [g[0], g[1]].map(b => ({ b, p: p[b.id] })), text = b => R.check(b, p[b.id], R.DEFAULTS, grp).map(i => i.text).join();
+  assert.match(text(g[0]), /410と席が別/); assert.equal(text(g[1]), '');
+});
+test('食事なしの予約はグループに数えない。定員はグループの合計で見る', () => {
+  const g = [mk('1', '●甲', { adults: 4 }), mk('2', '●乙', { adults: 4, dinner: false, breakfast: false })];
+  assert.equal(R.assign(g, R.DEFAULTS)[1].floor, 2);
+  const p = { floor: 2, seat: '栞1', manual: true }, two = [mk('1', '●甲', { adults: 4 }), mk('2', '●乙', { adults: 4 })];
+  assert.match(R.check(two[0], p, R.DEFAULTS, two.map(b => ({ b, p }))).map(i => i.text).join(), /8名/);
+});
